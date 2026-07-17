@@ -35,7 +35,7 @@ export const employees = pgTable(
     phone: varchar( { length: 20 }),
     department: varchar( { length: 100 }),
     designation: varchar({ length: 100 }),
-    salary: numeric(),
+    salary: integer(),
     joiningDate: timestamp(),
     status: employeeStatusEnum("status").default("ACTIVE").notNull(),
     role: employeeRoleEnum("role") .default("EMPLOYEE") .notNull(),

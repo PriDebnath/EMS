@@ -1,7 +1,7 @@
 import bcryptjs from "bcryptjs";
-import { eq, isNull } from "drizzle-orm";
 import { CreateEmployee } from "./schema";
 import { table } from "../../database/model";
+import { and, eq, isNull } from "drizzle-orm";
 import { db } from "../../database/connection";
 
 export const createEmployee = async (param: CreateEmployee) => {
@@ -33,22 +33,18 @@ export const getEmployeeById = async (id: number) => {
   const [employee] = await db
     .select()
     .from(table.employees)
-    .where(eq(table.employees.id, id));
-
-  return employee;
-};
-
-export const getEmployeeByEmployeeId = async (employeeId: string) => {
-  const [employee] = await db
-    .select()
-    .from(table.employees)
-    .where(eq(table.employees.employeeId, employeeId));
+    .where(
+      and(
+        eq(table.employees.id, id),
+        isNull(table.employees.deletedAt)
+      )
+    );
 
   return employee;
 };
 
 export const getEmployees = async () => {
-  return await db
+  return db
     .select({
       id: table.employees.id,
       employeeId: table.employees.employeeId,
@@ -67,5 +63,47 @@ export const getEmployees = async () => {
       updatedAt: table.employees.updatedAt,
     })
     .from(table.employees)
-  .where(isNull(table.employees.deletedAt));
+    .where(isNull(table.employees.deletedAt));
+};
+
+export const updateEmployee = async (
+  id: number,
+  data: Partial<CreateEmployee>
+) => {
+  if (data.password) {
+    data.password = await bcryptjs.hash(data.password, 8);
+  }
+
+  const [employee] = await db
+    .update(table.employees)
+    .set(data)
+    .where(
+      and(
+        eq(table.employees.id, id),
+        isNull(table.employees.deletedAt)
+      )
+    )
+    .returning();
+
+  if (!employee) return null;
+
+  const { password, ...result } = employee;
+  return result;
+};
+
+export const deleteEmployee = async (id: number) => {
+  const [employee] = await db
+    .update(table.employees)
+    .set({
+      deletedAt: new Date(),
+    })
+    .where(
+      and(
+        eq(table.employees.id, id),
+        isNull(table.employees.deletedAt)
+      )
+    )
+    .returning();
+
+  return employee;
 };
