@@ -32,13 +32,16 @@ export const useAuthSignIn = () => {
     },
     onSuccess: (data) => {
       setToken(data.token);
-      let user: Employee = parseJwt(data.token)
-      if (user?.role === "EMPLOYEE") {
+      let user: Employee = parseJwt(data?.token)
+console.log({user,data});
+      // setTimeout(() => {
+              if (user?.role === "EMPLOYEE") {
         navigate({ to: "/profile" });
       } else {
         navigate({ to: "/dashboard" });
       }
-      toast.success("Sign up successful", toastConfig)
+      // }, 1000);
+
     },
     onError: (error) => {      
       // toast.error(

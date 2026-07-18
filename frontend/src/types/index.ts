@@ -17,3 +17,5 @@ export type Employee = {
     updatedAt: Date;
     deletedAt: Date | null;
 }
+
+export type UpdateEmployee =Partial<Employee>

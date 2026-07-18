@@ -42,6 +42,8 @@ function RootComponent() {
     }
 
     // Protect all other pages
+    console.log({token,expired});
+    
     if (!token) {
       toast.info("Please sign in to continue.", toastConfig);
       navigate({ to: "/auth/sign-in" });

@@ -22,6 +22,14 @@ export const employeeSchema = employeeFullSchema.omit({
   password: true,
 });
 
+export const employeeRequestSchema = employeeFullSchema.omit({
+  password: true,
+    createdAt: true,
+  updatedAt: true,
+  deletedAt: true,
+});
+
+
 export type Employee = typeof employees.$inferSelect;
 export type CreateEmployee = z.infer<typeof createEmployeeSchema>;
 export type UpdateEmployee = z.infer<typeof updateEmployeeSchema>;
