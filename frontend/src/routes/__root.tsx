@@ -10,6 +10,7 @@ import { toast } from "sonner";
 import { toastConfig } from "@/components/ui/sonner";
 import { isTokenExpired } from "@/lib/utils";
 import { useAuthStore } from "@/store/auth.store";
+import Sidebar from "@/components/ui/sidebar";
 
 export const Route = createRootRoute({
   component: RootComponent,
@@ -65,5 +66,15 @@ function RootComponent() {
     return <div>Redirecting...</div>;
   }
 
-  return <Outlet />;
+  return isAuthRoute ? (
+  <Outlet />
+) : (
+  <div className="flex h-screen overflow-hidden bg-background">
+    <Sidebar />
+
+    <main className="flex-1 overflow-y-auto">
+      <Outlet />
+    </main>
+  </div>
+);
 }

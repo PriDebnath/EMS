@@ -1,4 +1,4 @@
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent } from "@/components/ui/card";
 import type { Employee } from "@/types";
 
@@ -16,6 +16,14 @@ export function ProfileCard({ employee }: Props) {
     <Card className="sticky top-6">
       <CardContent className="flex flex-col items-center gap-5 py-8">
         <Avatar className="size-24">
+            {
+                employee.profileImage && (
+                <AvatarImage
+    src={employee.profileImage}
+    alt={employee.name}
+  />    
+                )
+            }  
           <AvatarFallback>{initials}</AvatarFallback>
         </Avatar>
 

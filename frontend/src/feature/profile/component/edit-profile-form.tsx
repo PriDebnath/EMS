@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 
@@ -14,11 +14,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import type { Employee } from "@/types";
 import { useUpdateEmployee } from "../hook/use-update-employee.hook";
+import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 
 
 const schema = z.object({
-  name: z.string().min(2),
-  phone: z.string().min(10),
+  name: z.string(),
+  phone: z.string(),
+  profileImage: z.string(),
 });
 
 type FormValues = z.infer<typeof schema>;
@@ -38,6 +40,7 @@ export function EditProfileForm({
     defaultValues: {
       name: "",
       phone: "",
+      profileImage: "",
     },
   });
 
@@ -45,10 +48,13 @@ export function EditProfileForm({
     form.reset({
       name: employee.name,
       phone: employee.phone ?? "",
+     profileImage: employee.profileImage ?? "",
     });
   }, [employee, form]);
 
   async function onSubmit(values: FormValues) {
+    console.log({values,form});
+    
     await updateEmployee({
       id: employee.id,
       body: values,
@@ -64,34 +70,73 @@ export function EditProfileForm({
       <CardContent>
         <form
           onSubmit={form.handleSubmit(onSubmit)}
-          className="space-y-5"
-        >
-          <div className="space-y-2">
-            <label className="text-sm font-medium">
-              Name
-            </label>
-
-            <Input {...form.register("name")} />
-
-            <p className="text-destructive text-sm">
-              {form.formState.errors.name?.message}
-            </p>
-          </div>
-
-          <div className="space-y-2">
-            <label className="text-sm font-medium">
-              Phone
-            </label>
-
-            <Input {...form.register("phone")} />
-
-            <p className="text-destructive text-sm">
-              {form.formState.errors.phone?.message}
-            </p>
-          </div>
-
+          className="space-y-5">
+             <Controller
+          name="name"
+          control={form.control}
+          render={({ field, fieldState }) => (
+            <Field data-invalid={fieldState.invalid}>
+              <FieldLabel htmlFor={field.name} className="capitalize">
+                {field.name}
+              </FieldLabel>
+              <Input
+                {...field}
+                id={field.name}
+                aria-invalid={fieldState.invalid}
+                placeholder={`Enter ${field.name} here...`}
+                autoComplete="on"
+              />
+              {fieldState.invalid && (
+                <FieldError errors={[fieldState.error]} />
+              )}
+            </Field>
+          )}
+        />
+        <Controller
+          name="phone"
+          control={form.control}
+          render={({ field, fieldState }) => (
+            <Field data-invalid={fieldState.invalid}>
+              <FieldLabel htmlFor={field.name} className="capitalize">
+                {field.name}
+              </FieldLabel>
+              <Input
+                {...field}
+                id={field.name}
+                aria-invalid={fieldState.invalid}
+                placeholder={`Enter ${field.name} here...`}
+                autoComplete="on"
+              />
+              {fieldState.invalid && (
+                <FieldError errors={[fieldState.error]} />
+              )}
+            </Field>
+          )}
+        />
+                <Controller
+          name="profileImage"
+          control={form.control}
+          render={({ field, fieldState }) => (
+            <Field data-invalid={fieldState.invalid}>
+              <FieldLabel htmlFor={field.name} className="capitalize">
+                {field.name}
+              </FieldLabel>
+              <Input
+                {...field}
+                id={field.name}
+                aria-invalid={fieldState.invalid}
+                placeholder={`Enter ${field.name} here...`}
+                autoComplete="on"
+              />
+              {fieldState.invalid && (
+                <FieldError errors={[fieldState.error]} />
+              )}
+            </Field>
+          )}
+        />
           <Button
             className="w-full"
+            type="submit"
             disabled={isPending}
           >
             Save Changes
