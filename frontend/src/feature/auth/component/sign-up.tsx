@@ -15,12 +15,15 @@ import { useForm, Controller } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Eye, EyeOff, Loader, Loader2 } from "lucide-react"
 import { useAuthSignUp } from "@/feature/auth/hook/use-sign-up.auth.hook"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import type { Employee } from "@/types"
 
 const formSchema = z.object({
   employeeId: z.string().min(3, "Minimum 3 characters"),
   name: z.string().min(3, "Minimum 3 characters"),
   email: z.string().email("Invalid email"),
   password: z.string().min(4, "Minimum 4 characters"),
+  role: z.enum(["SUPER_ADMIN", "HR_MANAGER", "EMPLOYEE"]),
 })
 
 function SignUp() {
@@ -33,6 +36,7 @@ function SignUp() {
       name: "",
       email: "",
       password: "",
+      role: "SUPER_ADMIN" as const,
     },
   })
 
@@ -54,7 +58,36 @@ function SignUp() {
 
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
 
-  <Controller
+        <Controller
+          name="role"
+          control={form.control}
+          render={({ field, fieldState }) => (
+            <Field data-invalid={fieldState.invalid}>
+              <FieldLabel htmlFor={field.name}>Role</FieldLabel>
+
+              <Select
+                value={field.value}
+                onValueChange={field.onChange}
+              >
+                <SelectTrigger id={field.name}>
+                  <SelectValue placeholder="Select role" />
+                </SelectTrigger>
+
+                <SelectContent>
+                  <SelectItem value="SUPER_ADMIN">Super Admin</SelectItem>
+                  <SelectItem value="ADMIN">Admin</SelectItem>
+                  <SelectItem value="EMPLOYEE">Employee</SelectItem>
+                </SelectContent>
+              </Select>
+
+              {fieldState.invalid && (
+                <FieldError errors={[fieldState.error]} />
+              )}
+            </Field>
+          )}
+        />
+
+        <Controller
           name="employeeId"
           control={form.control}
           render={({ field, fieldState }) => (
@@ -75,7 +108,7 @@ function SignUp() {
             </Field>
           )}
         />
-  <Controller
+        <Controller
           name="name"
           control={form.control}
           render={({ field, fieldState }) => (
@@ -133,7 +166,7 @@ function SignUp() {
                   {...field}
                   id={field.name}
                   aria-invalid={fieldState.invalid}
-                placeholder={`Enter ${field.name} here...`}
+                  placeholder={`Enter ${field.name} here...`}
                   autoComplete="on"
                   type={showPassword ? "text" : "password"}
                   className="pr-10"

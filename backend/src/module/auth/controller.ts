@@ -12,7 +12,7 @@ export const signUpController = async (req: Request, res:Response)=>{
         const data = await createEmployeeSchema.parseAsync(req.body)
         const existingUser = await getEmployeeByEmail(data.email)
         if (existingUser) {
-            res.status(400).send("User already exists")
+            res.status(400).send({message: "User already exists"})
         }
         const newUser = await createEmployee(data)
         res.status(201).json(newUser)
@@ -35,10 +35,10 @@ export const signInController = async (req: Request, res:Response)=>{
             })
             res.status(200).json({token})
         }else{
-            res.status(400).send(errorMessage)
+            res.status(400).send({message: errorMessage})
         }
         }else{
-            res.status(400).send(errorMessage)
+            res.status(400).send({message: errorMessage})
         }
     } catch (error) {        
         errorHandler({ response: res, error})

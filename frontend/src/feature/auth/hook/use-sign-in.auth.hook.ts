@@ -4,6 +4,8 @@ import { useMutation } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { toastConfig } from "@/components/ui/sonner";
 import { useAuthStore } from "@/store/auth.store";
+import type { Employee } from "@/types";
+import { parseJwt } from "@/lib/utils";
 
 export type SignInParam = { email: string; password: string }
 
@@ -20,7 +22,7 @@ export const useAuthSignIn = () => {
     mutationFn: async (data: SignInParam) => {
       const promise = signIn(data);
       toast.promise(promise, {
-                ...toastConfig,
+        ...toastConfig,
         loading: "Signing in...",
         success: "Sign In successful",
         error: (err: any) => err?.message || "Something went wrong",
@@ -30,13 +32,19 @@ export const useAuthSignIn = () => {
     },
     onSuccess: (data) => {
       setToken(data.token);
-      navigate({ to: "/" });
-      // toast.success("Sign up successful",   toastConfig)
+      let user: Employee = parseJwt(data.token)
+      if (user?.role === "EMPLOYEE") {
+        navigate({ to: "/profile" });
+      } else {
+        navigate({ to: "/dashboard" });
+      }
+      toast.success("Sign up successful", toastConfig)
     },
-    onError: (error) => {
-      // toast.error(error?.message ? error?.message : error?.stack, {
-        // position: toastConfig.position
-      // })
+    onError: (error) => {      
+      // toast.error(
+      //   error?.message ?? error?.stack ?? String(error),
+      //   toastConfig
+      // );
     }
   });
   return {

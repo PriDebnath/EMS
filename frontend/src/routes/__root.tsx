@@ -1,14 +1,67 @@
-import * as React from 'react'
-import { Outlet, createRootRoute } from '@tanstack/react-router'
+import * as React from "react";
+import {
+  Outlet,
+  createRootRoute,
+  useNavigate,
+  useRouterState,
+} from "@tanstack/react-router";
+import { toast } from "sonner";
+
+import { toastConfig } from "@/components/ui/sonner";
+import { isTokenExpired } from "@/lib/utils";
+import { useAuthStore } from "@/store/auth.store";
 
 export const Route = createRootRoute({
   component: RootComponent,
-})
+});
 
 function RootComponent() {
-  return (
-    <React.Fragment>
-      <Outlet />
-    </React.Fragment>
-  )
+  const navigate = useNavigate();
+  const { token, clearToken } = useAuthStore();
+
+  const pathname = useRouterState({
+    select: (state) => state.location.pathname,
+  });
+
+  const isAuthRoute = pathname.startsWith("/auth");
+  const expired = token ? isTokenExpired(token) : false;
+
+  React.useEffect(() => {
+    // Allow all auth pages through
+    if (isAuthRoute) {
+      // Optional: redirect authenticated users away from auth pages
+      if (token && !expired) {
+        navigate({ to: "/" });
+      }
+
+      if (expired) {
+        clearToken();
+      }
+
+      return;
+    }
+
+    // Protect all other pages
+    if (!token) {
+      toast.info("Please sign in to continue.", toastConfig);
+      navigate({ to: "/auth/sign-in" });
+      return;
+    }
+
+    if (expired) {
+      clearToken();
+      toast.info(
+        "Your session has expired. Please sign in again.",
+        toastConfig
+      );
+      navigate({ to: "/auth/sign-in" });
+    }
+  }, [pathname, isAuthRoute, token, expired, clearToken, navigate]);
+
+  // Only block protected routes
+  if (!isAuthRoute && (!token || expired)) {
+    return <div>Redirecting...</div>;
+  }
+
+  return <Outlet />;
 }

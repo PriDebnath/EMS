@@ -23,20 +23,16 @@ export const useAuthSignUp = () => {
       toast.promise(promise, {
         ...toastConfig,
         loading: "Signing up...",
-        success: "Sign up successful",
+        success: "Sign up successful, Sign in now",
         error: (err: any) => err?.message || "Something went wrong",
       });
       const res = await promise;
       return res
     },
     onSuccess: (data) => {
-      setToken(data.token);
-      navigate({ to: "/" });
+      navigate({ to: "/auth/sign-in" });
     },
     onError: (error) => {
-      // toast.error(error?.message ? error?.message : error?.stack, {
-      // position: toastConfig.position
-      // })
     }
   });
 

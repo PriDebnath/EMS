@@ -41,12 +41,22 @@ export async function apiClient<T>(
       throw new Error("Not found");
     }
 
+
     if (!res.ok) {
       let message = "API Error";
+
       try {
         const error = await res.json();
-        message = error.message || message;
-      } catch { }
+        console.log({ error, res });
+
+        if (typeof error === "string") {
+          message = error;
+        } else {
+          message = error?.message ?? message;
+        }
+      } catch {
+        message = res.statusText || message;
+      }
 
       throw new Error(message);
     }

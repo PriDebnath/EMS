@@ -10,7 +10,7 @@ type Store = {
 
 const store = create<Store>()
 
-const key = "vedaz-assessment-2-token"
+const key = "playstack-assessment-token"
 
 export const useAuthStore = store(
     persist(
