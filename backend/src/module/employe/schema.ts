@@ -1,3 +1,4 @@
+import { z } from "zod";
 import { employees } from "./model";
 import { createInsertSchema, createSelectSchema } from "drizzle-zod";
 
@@ -10,6 +11,8 @@ export const createEmployeeSchema = createInsertSchema(employees).omit({
   deletedAt: true,
 });
 
+export const updateEmployeeSchema = createEmployeeSchema.partial();
+
 export const employeeSignInSchema = createEmployeeSchema.pick({
   email: true,
   password: true,
@@ -20,7 +23,7 @@ export const employeeSchema = employeeFullSchema.omit({
 });
 
 export type Employee = typeof employees.$inferSelect;
-export type CreateEmployee = typeof employees.$inferInsert;
-
-export type EmployeeDetail = typeof employeeSchema;
-export type EmployeeSignIn = typeof employeeSignInSchema;
+export type CreateEmployee = z.infer<typeof createEmployeeSchema>;
+export type UpdateEmployee = z.infer<typeof updateEmployeeSchema>;
+export type EmployeeSignIn = z.infer<typeof employeeSignInSchema>;
+export type EmployeeDetail = z.infer<typeof employeeSchema>;

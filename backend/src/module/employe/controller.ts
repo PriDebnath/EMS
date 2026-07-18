@@ -7,6 +7,7 @@ import {
   updateEmployee,
   deleteEmployee,
 } from "./service";
+import { createEmployeeSchema, updateEmployeeSchema } from "./schema";
 
 export const getEmployeesController = async (
   req: Request,
@@ -37,7 +38,8 @@ export const createEmployeeController = async (
   res: Response
 ) => {
   try {
-    const employee = await createEmployee(req.body);
+    const body =await createEmployeeSchema.parseAsync(req.body);
+    const employee = await createEmployee(body);
     res.status(201).json(employee);
   } catch (error) {
     errorHandler({ response: res, error });
@@ -49,9 +51,10 @@ export const updateEmployeeController = async (
   res: Response
 ) => {
   try {
+    const body = await updateEmployeeSchema.parseAsync(req.body);
     const employee = await updateEmployee(
       Number(req.params.id),
-      req.body
+      body
     );
 
     res.status(200).json(employee);
@@ -59,7 +62,6 @@ export const updateEmployeeController = async (
     errorHandler({ response: res, error });
   }
 };
-
 export const deleteEmployeeController = async (
   req: Request,
   res: Response
