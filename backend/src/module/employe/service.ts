@@ -1,7 +1,7 @@
 import bcryptjs from "bcryptjs";
 import { CreateEmployee } from "./schema";
 import { table } from "../../database/model";
-import { and, eq, isNull } from "drizzle-orm";
+import { and, count, eq, isNotNull, isNull, sql } from "drizzle-orm";
 import { db } from "../../database/connection";
 
 export const createEmployee = async (param: CreateEmployee) => {
@@ -107,3 +107,39 @@ export const deleteEmployee = async (id: number) => {
 
   return employee;
 };
+
+ 
+export async function getDashboardStats() {
+  const [
+    totalEmployees,
+    activeEmployees,
+    inactiveEmployees,
+    departments,
+  ] = await Promise.all([
+    db.select({ count: count() }).from(table.employees),
+
+    db
+      .select({ count: count() })
+      .from(table.employees)
+      .where(eq(table.employees.status, "ACTIVE")),
+
+    db
+      .select({ count: count() })
+      .from(table.employees)
+      .where(eq(table.employees.status, "INACTIVE")),
+
+    db
+      .select({
+        count: sql<number>`COUNT(DISTINCT ${table.employees.department})`,
+      })
+  .from(table.employees)
+  .where(isNotNull(table.employees.department))
+  ]);
+
+  return {
+    totalEmployees: totalEmployees[0].count,
+    activeEmployees: activeEmployees[0].count,
+    inactiveEmployees: inactiveEmployees[0].count,
+    departmentCount: departments[0].count,
+  };
+}

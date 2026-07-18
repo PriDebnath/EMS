@@ -6,6 +6,7 @@ import {
   createEmployee,
   updateEmployee,
   deleteEmployee,
+  getDashboardStats,
 } from "./service";
 import { createEmployeeSchema, updateEmployeeSchema } from "./schema";
 
@@ -74,5 +75,21 @@ export const deleteEmployeeController = async (
     });
   } catch (error) {
     errorHandler({ response: res, error });
+  }
+};
+
+
+export const getDashboardStatsController = async (
+  req: Request,
+  res: Response
+) => {
+  try {
+    const stats = await getDashboardStats();
+    res.status(200).json(stats);
+  } catch (error) {
+    errorHandler({
+      response: res,
+      error,
+    });
   }
 };

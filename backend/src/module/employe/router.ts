@@ -5,10 +5,21 @@ import {
   createEmployeeController,
   updateEmployeeController,
   deleteEmployeeController,
+  getDashboardStatsController,
 } from "./controller";
 import { validateJwt } from "../../middleware/validate-jwt";
 
 const router = Router();
+/**
+ * @swagger
+ * /api/employees/stats:
+ *   get:
+ *     summary: Get all employees stat
+ *     responses:
+ *       200:
+ *         description: Success
+ */
+router.get("/stats", validateJwt, getDashboardStatsController);
 
 /**
  * @swagger
@@ -64,5 +75,7 @@ router.put("/:id", validateJwt, updateEmployeeController);
  *         description: Deleted
  */
 router.delete("/:id", validateJwt, deleteEmployeeController);
+
+
 
 export { router };
