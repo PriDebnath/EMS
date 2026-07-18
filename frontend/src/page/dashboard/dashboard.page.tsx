@@ -6,7 +6,15 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, type FieldValues } from "react-hook-form";
 import { useLocation, useNavigate } from "@tanstack/react-router";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { DashboardOverview } from "@/feature/dashboard/dashboard-overview";
 import { useAuthSignIn, type SignInParam } from "@/feature/auth/hook/use-sign-in.auth.hook";
+ import {
+  Building2,
+  Users,
+  UserCheck,
+  UserX,
+} from "lucide-react";
+import type { DashboardCard } from "@/feature/dashboard/types";
 
 const authSchema = z.object({
   email: z.string().min(1, { message: "Email is required" }),
@@ -14,23 +22,56 @@ const authSchema = z.object({
 })
 
 function DashboardPage() {
-  const location = useLocation();
-  const navigate = useNavigate();
-  const currentPath = location.pathname;
-  const authPath = { signin: "sign-in", signup: "sign-up" }
-  const isSignIn = currentPath.includes(authPath.signin);
-
-  const handleTabChange = (value: string) => {
-    if (value === authPath.signin) {
-      navigate({ to: "/auth/sign-in" });
-    } else if (value === authPath.signup) {
-      navigate({ to: "/auth/sign-up" });
-    }
-  };
+const cards: DashboardCard[] = [
+  {
+    id: "employees",
+    title: "Total Employees",
+    value: 245,
+    description: "Across all departments",
+    icon: Users,
+    color: "blue",
+    trend: {
+      value: 12,
+      positive: true,
+    },
+  },
+  {
+    id: "active",
+    title: "Active Employees",
+    value: 221,
+    description: "Currently working",
+    icon: UserCheck,
+    color: "green",
+    trend: {
+      value: 8,
+      positive: true,
+    },
+  },
+  {
+    id: "inactive",
+    title: "Inactive Employees",
+    value: 24,
+    description: "On leave or resigned",
+    icon: UserX,
+    color: "red",
+    trend: {
+      value: 3,
+      positive: false,
+    },
+  },
+  {
+    id: "departments",
+    title: "Departments",
+    value: 8,
+    description: "Company-wide",
+    icon: Building2,
+    color: "purple",
+  },
+] 
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-background">
- Dashboard
+    <div className="p-8">
+      <DashboardOverview cards={cards} />
     </div>
   );
 }
