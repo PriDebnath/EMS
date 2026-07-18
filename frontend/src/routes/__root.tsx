@@ -10,7 +10,7 @@ import { toast } from "sonner";
 import { toastConfig } from "@/components/ui/sonner";
 import { isTokenExpired } from "@/lib/utils";
 import { useAuthStore } from "@/store/auth.store";
-import Sidebar from "@/components/ui/sidebar";
+import Sidebar from "@/components/ui/sidebar/sidebar";
 
 export const Route = createRootRoute({
   component: RootComponent,
