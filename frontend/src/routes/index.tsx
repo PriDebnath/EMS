@@ -2,10 +2,10 @@ import { useEffect, useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { toastConfig } from "@/components/ui/sonner";
-import ChatPage from "@/page/chat/chat.page";
+import DashboardPage from "@/page/dashboard/dashboard.page";
 import { useAuthStore } from "@/store/auth.store";
 import { isTokenExpired, parseJwt } from "@/lib/utils";
-import type { User } from "@/feature/chat/hook/use-get-users.hook";
+// import type { User } from "@/feature/dashboard/hook/use-get-users.hook";
 
 function RootComponent() {
   const navigate = useNavigate();
@@ -31,7 +31,7 @@ function RootComponent() {
       return <div>Redirecting...</div>;
     }
 
-  return <ChatPage />;
+  return <DashboardPage />;
 }
 export const Route = createFileRoute("/")({
   component: RootComponent,

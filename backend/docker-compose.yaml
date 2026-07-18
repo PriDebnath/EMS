@@ -11,6 +11,6 @@ services:
     ports: 
       - "5432:5432"
     volumes: # map volume to /var/lib/postgresql/data
-      - postgres_data:/var/lib/postgresql/data
+      - playstack-assessment-data:/var/lib/postgresql/data
 volumes: # create volume
-  postgres_data:
+  playstack-assessment-data:

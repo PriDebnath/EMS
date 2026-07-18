@@ -17,6 +17,7 @@ import { Eye, EyeOff, Loader, Loader2 } from "lucide-react"
 import { useAuthSignUp } from "@/feature/auth/hook/use-sign-up.auth.hook"
 
 const formSchema = z.object({
+  employeeId: z.string().min(3, "Minimum 3 characters"),
   name: z.string().min(3, "Minimum 3 characters"),
   email: z.string().email("Invalid email"),
   password: z.string().min(4, "Minimum 4 characters"),
@@ -28,6 +29,7 @@ function SignUp() {
   const form = useForm({
     resolver: zodResolver(formSchema),
     defaultValues: {
+      employeeId: "EMP-",
       name: "",
       email: "",
       password: "",
@@ -52,6 +54,27 @@ function SignUp() {
 
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
 
+  <Controller
+          name="employeeId"
+          control={form.control}
+          render={({ field, fieldState }) => (
+            <Field data-invalid={fieldState.invalid}>
+              <FieldLabel htmlFor={field.name} className="capitalize">
+                {field.name}
+              </FieldLabel>
+              <Input
+                {...field}
+                id={field.name}
+                aria-invalid={fieldState.invalid}
+                placeholder={`Enter ${field.name} here...`}
+                autoComplete="on"
+              />
+              {fieldState.invalid && (
+                <FieldError errors={[fieldState.error]} />
+              )}
+            </Field>
+          )}
+        />
   <Controller
           name="name"
           control={form.control}

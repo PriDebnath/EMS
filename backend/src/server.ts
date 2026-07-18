@@ -11,7 +11,7 @@ async function startServer() {
    const httpServer = http.createServer(app);
 
   httpServer.listen(PORT || 8000, () => {
-    console.log(`🟩 Express + Socket.IO running on port ${PORT}`);
+    console.log(`🟩 Express  running on port ${PORT}`);
   });
 }
 
