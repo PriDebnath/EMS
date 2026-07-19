@@ -4,6 +4,7 @@ import express, { Express,  } from "express"
 import { logger } from "./utils/config/logger.config";
 import { router as routerAuth } from "./module/auth/router";
 import { router as routerEmployees} from "./module/employe/router";
+import { router as routerOrganization} from "./module/organization/router";
 import { swaggerUiApp } from "./utils/config/swagger.config";
 import {  rateLimit } from "./utils/config/rate-limiter.config";
 
@@ -20,6 +21,8 @@ app.use("/docs", swaggerUi.serve, swaggerUiApp);
 // Routers
 app.use("/api/auth", routerAuth);
 app.use("/api/employees", routerEmployees);
+app.use("/api/organization", routerOrganization);
+
 
 app.get("/", (req, res) => {
     res.send({ message: "🟩 Server is up and running" })
