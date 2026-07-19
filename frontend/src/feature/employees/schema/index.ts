@@ -24,7 +24,7 @@ export const employeeFormSchema = z.object({
     password: z
     .string()
     .trim(),
-    
+
   department: z
     .string()
     .trim()
@@ -58,3 +58,14 @@ export const employeeFormSchema = z.object({
 export type EmployeeForm = z.infer<
   typeof employeeFormSchema
 >;
+
+export type EmployeeFilters = {
+  page: number;
+  limit: number;
+  search: string;
+  department?: string;
+  role?: string;
+  status?: string;
+  sortBy: "name" | "joiningDate";
+  order: "asc" | "desc";
+};

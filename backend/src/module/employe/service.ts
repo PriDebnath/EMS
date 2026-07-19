@@ -74,16 +74,13 @@ export async function getEmployees({
 
   if (department) {
     where.push(
-      eq(
-        table.employees.department,
-        department
-      )
+      ilike(table.employees.department, `%${department}%`)
     );
   }
 
   if (role) {
     where.push(
-      eq(table.employees.role, role)
+  sql`${table.employees.role}::text ILIKE ${`%${role}%`}`
     );
   }
 
@@ -177,7 +174,7 @@ export const deleteEmployee = async (id: number) => {
   return employee;
 };
 
- 
+
 export async function getDashboardStats() {
   const [
     totalEmployees,
@@ -201,8 +198,8 @@ export async function getDashboardStats() {
       .select({
         count: sql<number>`COUNT(DISTINCT ${table.employees.department})`,
       })
-  .from(table.employees)
-  .where(isNotNull(table.employees.department))
+      .from(table.employees)
+      .where(isNotNull(table.employees.department))
   ]);
 
   return {

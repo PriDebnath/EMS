@@ -1,17 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
 import { apiClient } from "@/lib/apiClient";
 import type { Employee } from "@/types";
+import type { EmployeeFilters } from "../schema";
 
-export type EmployeeFilters = {
-  page: number;
-  limit: number;
-  search: string;
-  department?: string;
-  role?: string;
-  status?: string;
-  sortBy: "name" | "joiningDate";
-  order: "asc" | "desc";
-};
+
 
 export const getEmployees = (
   filters: EmployeeFilters
