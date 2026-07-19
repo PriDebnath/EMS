@@ -27,3 +27,42 @@ export function getDefaultRoute(role: Employee['role']) {
       return "/auth/sign-in";
   }
 }
+
+export function canCreateEmployee(user: Employee) {
+  return (
+    user.role === "SUPER_ADMIN" ||
+    user.role === "HR_MANAGER"
+  );
+}
+
+export function canEditEmployee(
+  user: Employee,
+  employee: Employee
+) {
+  if (user.role === "SUPER_ADMIN") return true;
+
+  if (user.role === "HR_MANAGER") return true;
+
+  return user.id === employee.id;
+}
+
+export function canDeleteEmployee(user: Employee) {
+  return user.role === "SUPER_ADMIN";
+}
+
+export function canAssignRole(
+  user: Employee,
+  role: Employee["role"]
+) {
+  if (user.role === "SUPER_ADMIN") return true;
+
+  if (user.role === "HR_MANAGER") {
+    return role !== "SUPER_ADMIN";
+  }
+
+  return false;
+}
+
+export function canAssignManager(user: Employee) {
+  return user.role === "SUPER_ADMIN";
+}

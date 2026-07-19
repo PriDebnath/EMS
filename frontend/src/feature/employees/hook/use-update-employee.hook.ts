@@ -3,26 +3,30 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { apiClient } from "@/lib/apiClient";
 import { toastConfig } from "@/components/ui/sonner";
+import type { Employee, UpdateEmployee } from "@/types";
 
-import type { Employee } from "@/types";
+type Params = {
+  id: number;
+  body: UpdateEmployee;
+};
 
-const createEmployee = (body: Employee) =>
-  apiClient<Employee>("/api/employees", {
-    method: "POST",
+const updateEmployee = ({ id, body }: Params) =>
+  apiClient<Employee>(`/api/employees/${id}`, {
+    method: "PUT",
     body: JSON.stringify(body),
   });
 
-export const useCreateEmployee = () => {
+export const useUpdateEmployee = () => {
   const queryClient = useQueryClient();
 
   const mutation = useMutation({
-    mutationFn: async (body: Employee) => {
-      const promise = createEmployee(body);
+    mutationFn: async (params: Params) => {
+      const promise = updateEmployee(params);
 
       toast.promise(promise, {
         ...toastConfig,
-        loading: "Creating employee...",
-        success: "Employee created successfully",
+        loading: "Updating employee...",
+        success: "Employee updated successfully",
         error: (err: any) =>
           err?.message || "Something went wrong",
       });
@@ -30,15 +34,19 @@ export const useCreateEmployee = () => {
       return await promise;
     },
 
-    onSuccess: () => {
+    onSuccess: (_, variables) => {
       queryClient.invalidateQueries({
         queryKey: ["employees"],
+      });
+
+      queryClient.invalidateQueries({
+        queryKey: ["employee", variables.id],
       });
     },
   });
 
   return {
     ...mutation,
-    createEmployee: mutation.mutateAsync,
+    updateEmployee: mutation.mutateAsync,
   };
 };

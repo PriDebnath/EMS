@@ -2,6 +2,10 @@ export const roles = [ "SUPER_ADMIN" , "HR_MANAGER", "EMPLOYEE"] as const
 
 export type Role = (typeof roles)[number];
 
+export const status = [ "ACTIVE" , "INACTIVE"] as const
+
+export type STATUS = (typeof status)[number];
+
 export type Employee = {
     id: number;
     employeeId: string;
@@ -13,10 +17,10 @@ export type Employee = {
     designation: string | null;
     salary: number | null;
     joiningDate: Date | null;
-    status: "ACTIVE" | "INACTIVE";
+    status: STATUS;
     role: Role;
-    managerId: number | null;
-    profileImage: string | null;
+    managerId?: number | null| undefined;
+    profileImage?: string | null;
     createdAt: Date;
     updatedAt: Date;
     deletedAt: Date | null;

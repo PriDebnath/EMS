@@ -4,7 +4,9 @@ import { createInsertSchema, createSelectSchema } from "drizzle-zod";
 
 export const employeeFullSchema = createSelectSchema(employees);
 
-export const createEmployeeSchema = createInsertSchema(employees).omit({
+export const createEmployeeSchema = createInsertSchema(employees,{
+    joiningDate: z.coerce.date().nullable().optional(),
+}).omit({
   id: true,
   createdAt: true,
   updatedAt: true,
