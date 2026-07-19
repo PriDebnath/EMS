@@ -74,7 +74,7 @@ export default function EmployeesPage() {
         open={open}
         employee={selectedEmployee}
         user={user}
-        managers={data?.filter((e)=>e.role=="HR_MANAGER")??[]}
+        managers={data?.filter((e)=>(e.role=="HR_MANAGER" )&& (e.id!=selectedEmployee?.id))??[]} // stop circular
         onOpenChange={setOpen}
       />
 
