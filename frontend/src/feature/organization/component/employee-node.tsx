@@ -3,8 +3,8 @@ import { memo } from "react";
 import { Handle, Position } from "@xyflow/react";
 
 import {
-  Card,
-  CardContent,
+    Card,
+    CardContent,
 } from "@/components/ui/card";
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -14,88 +14,87 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
 import {
-  Briefcase,
-  Building2,
-  Users,
+    Briefcase,
+    Building2,
+    Users,
 } from "lucide-react";
 
 export type EmployeeNodeData = {
-  id: number;
-
-  name: string;
-
-  designation: string;
-
-  department: string;
-
-  role: string;
-
-  directReports: number;
-
+    id: number;
+    name: string;
+    designation: string;
+    department: string;
+    role: string;
+    directReports: number;
 };
 
 function EmployeeNode({
-  data,
+    data,
 }: {
-  data: EmployeeNodeData;
+    data: EmployeeNodeData;
 }) {
-  const initials = data.name
-    .split(" ")
-    .map((x) => x[0])
-    .join("");
+    const initials = data.name
+        .split(" ")
+        .map((x) => x[0])
+        .join("");
 
-  return (
-    <>
-      <Handle
-        type="target"
-        position={Position.Top}
-      />
+    return (
+        <>
+            <Handle
+                type="target"
+                position={Position.Top}
+            />
 
-      <Card className="w-72 shadow-md">
-        <CardContent className="space-y-4 px-5">
-          <div className="flex items-center gap-3">
-            <Avatar className="size-12">
-              <AvatarFallback>
-                {initials}
-              </AvatarFallback>
-            </Avatar>
+            <Card className="w-72 shadow-md">
+                <CardContent className="space-y-4 px-5">
+                    <div className="flex items-center gap-3">
+                        <Avatar className="size-12">
+                            <AvatarFallback>
+                                {initials}
+                            </AvatarFallback>
+                        </Avatar>
 
-            <div>
-              <h3 className="font-semibold">
-                {data.name}
-              </h3>
+                        <div>
+                            <h3 className="font-semibold">
+                                {data.name}
+                            </h3>
 
-              <p className="text-muted-foreground text-sm">
-                {data.role}
-              </p>
-            </div>
-          </div>
+                            <p className="text-muted-foreground text-sm">
+                                {data.role}
+                            </p>
+                        </div>
+                    </div>
 
-          <div className="space-y-2 text-sm">
-            <div className="flex items-center gap-2">
-              <Briefcase className="size-4" />
+                    <div className="space-y-2 text-sm">
+                        <div className="flex items-center gap-2">
+                            <Briefcase className="size-4" />
 
-              {data.designation}
-            </div>
+                            {data.designation}
+                        </div>
 
-            <div className="flex items-center gap-2">
-              <Building2 className="size-4" />
+                        <div className="flex items-center gap-2">
+                            <Building2 className="size-4" />
 
-              {data.department}
-            </div>
+                            {data.department}
+                        </div>
 
-            <div className="flex items-center gap-2">
-              <Users className="size-4" />
+                        {
+                            data?.directReports != 0 && (
+                                <div className="flex items-center gap-2">
+                                    <Users className="size-4" />
 
-              {data.directReports} Direct Reports
-            </div>
-          </div>
+                                    {data.directReports} Direct Reports
+                                </div>
+                            )
+                        }
 
-          <Badge>
-            {data.role.replaceAll("_", " ")}
-          </Badge>
+                    </div>
 
-          {/* <Button
+                    <Badge>
+                        {data.role.replaceAll("_", " ")}
+                    </Badge>
+
+                    {/* <Button
             className="w-full"
             variant="outline"
             onClick={() =>
@@ -104,15 +103,15 @@ function EmployeeNode({
           >
             Change Manager
           </Button> */}
-        </CardContent>
-      </Card>
+                </CardContent>
+            </Card>
 
-      <Handle
-        type="source"
-        position={Position.Bottom}
-      />
-    </>
-  );
+            <Handle
+                type="source"
+                position={Position.Bottom}
+            />
+        </>
+    );
 }
 
 export default memo(EmployeeNode);

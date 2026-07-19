@@ -1,7 +1,7 @@
 import bcryptjs from "bcryptjs";
-import { CreateEmployee } from "./schema";
+import { CreateEmployee, GetEmployeesSchema } from "./schema";
 import { table } from "../../database/model";
-import { and, count, eq, isNotNull, isNull, sql } from "drizzle-orm";
+import { and, asc, count, desc, eq, ilike, isNotNull, isNull, or, sql } from "drizzle-orm";
 import { db } from "../../database/connection";
 
 export const createEmployee = async (param: CreateEmployee) => {
@@ -43,28 +43,97 @@ export const getEmployeeById = async (id: number) => {
   return employee;
 };
 
-export const getEmployees = async () => {
-  return db
+export async function getEmployees({
+  page,
+  limit,
+  search,
+  department,
+  role,
+  status,
+  sortBy,
+  order,
+}: GetEmployeesSchema) {
+  const where = [
+    isNull(table.employees.deletedAt),
+  ];
+
+  if (search) {
+    where.push(
+      or(
+        ilike(
+          table.employees.name,
+          `%${search}%`
+        ),
+        ilike(
+          table.employees.email,
+          `%${search}%`
+        )
+      )!
+    );
+  }
+
+  if (department) {
+    where.push(
+      eq(
+        table.employees.department,
+        department
+      )
+    );
+  }
+
+  if (role) {
+    where.push(
+      eq(table.employees.role, role)
+    );
+  }
+
+  if (status) {
+    where.push(
+      eq(
+        table.employees.status,
+        status
+      )
+    );
+  }
+
+  const orderColumn =
+    sortBy === "joiningDate"
+      ? table.employees.joiningDate
+      : table.employees.name;
+
+  const data = await db
+    .select()
+    .from(table.employees)
+    .where(and(...where))
+    .orderBy(
+      order === "asc"
+        ? asc(orderColumn)
+        : desc(orderColumn)
+    )
+    .limit(limit)
+    .offset((page - 1) * limit);
+
+  const [{ count }] = await db
     .select({
-      id: table.employees.id,
-      employeeId: table.employees.employeeId,
-      name: table.employees.name,
-      email: table.employees.email,
-      phone: table.employees.phone,
-      department: table.employees.department,
-      designation: table.employees.designation,
-      salary: table.employees.salary,
-      joiningDate: table.employees.joiningDate,
-      status: table.employees.status,
-      role: table.employees.role,
-      managerId: table.employees.managerId,
-      profileImage: table.employees.profileImage,
-      createdAt: table.employees.createdAt,
-      updatedAt: table.employees.updatedAt,
+      count: sql<number>`count(*)`,
     })
     .from(table.employees)
-    .where(isNull(table.employees.deletedAt));
-};
+    .where(and(...where));
+
+  return {
+    data,
+
+    pagination: {
+      page,
+      limit,
+      total: Number(count),
+
+      totalPages: Math.ceil(
+        Number(count) / limit
+      ),
+    },
+  };
+}
 
 export const updateEmployee = async (
   id: number,

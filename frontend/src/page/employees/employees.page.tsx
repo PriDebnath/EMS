@@ -11,11 +11,27 @@ import { canCreateEmployee } from "@/lib/permissions";
 import { parseJwt } from "@/lib/utils";
 import { useAuthStore } from "@/store/auth.store";
 import type { Employee } from "@/types";
+import type { SortingState } from "@tanstack/react-table";
 import { Plus } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function EmployeesPage() {
-  let { data, isPending } = useGetEmployees()
+  const initialFilter = {
+    page: 1,
+    limit: 10,
+    search: "",
+    department: "",
+    role: "",
+    status: "",
+    sortBy: "name" as const,
+    order: "asc" as const,
+  } 
+  const [filters, setFilters] =
+    useState(initialFilter);
+    const [sorting, setSorting] =
+  useState<SortingState>([]);
+  const { data,isPending } =
+    useGetEmployees(filters);
   const { token, } = useAuthStore();
   const user: Employee = parseJwt(token)
 
@@ -38,6 +54,21 @@ export default function EmployeesPage() {
     onEdit: handleEdit,
     onDelete: handleDelete,
   });
+
+  useEffect(() => {
+  if (!sorting.length) return;
+
+  // setFilters((prev) => ({
+  //   ...prev,
+  //   sortBy:
+  //     sorting[0].id as
+  //       | "name"
+  //       | "joiningDate",
+  //   order: sorting[0].desc
+  //     ? "desc"
+  //     : "asc",
+  // }));
+}, [sorting]);
 
   return (
     <>
@@ -66,7 +97,27 @@ export default function EmployeesPage() {
               </Button>
             )}
           </div>
-          <EmployeeTable data={data ?? []} loading={isPending} columns={columns} />
+          <EmployeeTable
+            data={data?.data ?? []}
+            pagination={data?.pagination ?? {
+              page: 0,
+              limit: 0,
+              total: 0,
+              totalPages: 0,
+            }
+            }
+            columns={columns}
+            loading={isPending}
+            sorting={sorting}
+            onSortingChange={setSorting}
+            onPageChange={(page) =>
+              setFilters((prev) => ({
+                ...prev,
+                page,
+              }))
+            }
+
+          />
         </div>
       </div>
 
@@ -74,7 +125,7 @@ export default function EmployeesPage() {
         open={open}
         employee={selectedEmployee}
         user={user}
-        managers={data?.filter((e)=>(e.role=="HR_MANAGER" )&& (e.id!=selectedEmployee?.id))??[]} // stop circular
+        managers={data?.data?.filter((e) => (e.role == "HR_MANAGER") && (e.id != selectedEmployee?.id)) ?? []} // stop circular
         onOpenChange={setOpen}
       />
 

@@ -1,11 +1,10 @@
 import * as React from "react";
 import {
   type ColumnDef,
+  type PaginationState,
   type SortingState,
   flexRender,
   getCoreRowModel,
-  getPaginationRowModel,
-  getSortedRowModel,
   useReactTable,
 } from "@tanstack/react-table";
 
@@ -14,6 +13,12 @@ import {
   ChevronRight,
 } from "lucide-react";
 
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+} from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   Table,
   TableBody,
@@ -23,45 +28,64 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
-import {
-  Card,
-  CardContent,
-} from "@/components/ui/card";
-
-import { Button } from "@/components/ui/button";
-
-import { Skeleton } from "@/components/ui/skeleton";
+interface Pagination {
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+}
 
 interface Props<TData, TValue> {
   columns: ColumnDef<TData, TValue>[];
   data: TData[];
   loading?: boolean;
+  pagination: Pagination;
+  sorting: SortingState;
+  onSortingChange: (
+    sorting: SortingState
+  ) => void;
+  onPageChange: (
+    page: number
+  ) => void;
 }
 
 export function EmployeeTable<TData, TValue>({
   columns,
   data,
   loading = false,
+  pagination,
+  sorting,
+  onSortingChange,
+  onPageChange,
 }: Props<TData, TValue>) {
-  const [sorting, setSorting] =
-    React.useState<SortingState>([]);
-
   const table = useReactTable({
     data,
     columns,
 
     state: {
       sorting,
+      pagination: {
+        pageIndex: pagination.page - 1,
+        pageSize: pagination.limit,
+      },
     },
 
-    onSortingChange: setSorting,
+    manualPagination: true,
+    manualSorting: true,
 
-    getCoreRowModel: getCoreRowModel(),
+    pageCount: pagination.totalPages,
 
-    getSortedRowModel: getSortedRowModel(),
+    getCoreRowModel:
+      getCoreRowModel(),
 
-    getPaginationRowModel:
-      getPaginationRowModel(),
+    onSortingChange: (updater) => {
+      const next =
+        typeof updater === "function"
+          ? updater(sorting)
+          : updater;
+
+      onSortingChange(next);
+    },
   });
 
   if (loading) {
@@ -112,11 +136,13 @@ export function EmployeeTable<TData, TValue>({
           </TableHeader>
 
           <TableBody>
-            {table.getRowModel().rows
-              .length ? (
-              table
-                .getRowModel()
-                .rows.map((row) => (
+            {data.length ? (
+              data.map((_, index) => {
+                const row =
+                  table.getRowModel()
+                    .rows[index];
+
+                return (
                   <TableRow key={row.id}>
                     {row
                       .getVisibleCells()
@@ -132,12 +158,13 @@ export function EmployeeTable<TData, TValue>({
                         </TableCell>
                       ))}
                   </TableRow>
-                ))
+                );
+              })
             ) : (
               <TableRow>
                 <TableCell
                   colSpan={columns.length}
-                  className="h-32 text-center text-muted-foreground"
+                  className="h-32 text-center"
                 >
                   No employees found.
                 </TableCell>
@@ -149,40 +176,42 @@ export function EmployeeTable<TData, TValue>({
         <div className="flex items-center justify-between border-t px-6 py-4">
           <div className="text-sm text-muted-foreground">
             Showing{" "}
-            {table.getRowModel().rows.length} of{" "}
-            {data.length} employees
+            {data.length} of{" "}
+            {pagination.total} employees
           </div>
 
-          <div className="flex items-center gap-2">
-            <Button
-              variant="outline"
-              size="icon"
-              disabled={
-                !table.getCanPreviousPage()
-              }
-              onClick={() =>
-                table.previousPage()
-              }
-            >
-              <ChevronLeft className="size-4" />
-            </Button>
-
+          <div className="flex items-center gap-4">
             <span className="text-sm">
-              Page{" "}
-              {table.getState().pagination
-                .pageIndex + 1}{" "}
-              of{" "}
-              {table.getPageCount()}
+              Page {pagination.page} of{" "}
+              {pagination.totalPages}
             </span>
 
             <Button
               variant="outline"
               size="icon"
               disabled={
-                !table.getCanNextPage()
+                pagination.page === 1
               }
               onClick={() =>
-                table.nextPage()
+                onPageChange(
+                  pagination.page - 1
+                )
+              }
+            >
+              <ChevronLeft className="size-4" />
+            </Button>
+
+            <Button
+              variant="outline"
+              size="icon"
+              disabled={
+                pagination.page >=
+                pagination.totalPages
+              }
+              onClick={() =>
+                onPageChange(
+                  pagination.page + 1
+                )
               }
             >
               <ChevronRight className="size-4" />

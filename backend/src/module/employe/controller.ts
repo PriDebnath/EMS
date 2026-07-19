@@ -9,19 +9,30 @@ import {
   getDashboardStats,
   getOrganizationTree,
 } from "./service";
-import { createEmployeeSchema, updateEmployeeSchema } from "./schema";
+import { createEmployeeSchema, getEmployeesSchema, updateEmployeeSchema } from "./schema";
 
-export const getEmployeesController = async (
-  req: Request,
-  res: Response
-) => {
-  try {
-    const employees = await getEmployees();
-    res.status(200).json(employees);
-  } catch (error) {
-    errorHandler({ response: res, error });
-  }
-};
+export const getEmployeesController =
+  async (
+    req: Request,
+    res: Response
+  ) => {
+    try {
+      const query =
+        await getEmployeesSchema.parseAsync(
+          req.query
+        );
+
+      const employees =
+        await getEmployees(query);
+
+      res.json(employees);
+    } catch (error) {
+      errorHandler({
+        response: res,
+        error,
+      });
+    }
+  };
 
 export const getEmployeeController = async (
   req: Request,
