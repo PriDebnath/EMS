@@ -12,14 +12,17 @@ import { EmployeeForm } from "./employee-form";
 type EmployeeDialogProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-
   employee?: Employee | null;
+  user: Employee;
+  managers: Employee[]
 };
 
 export function EmployeeDialog({
   open,
   onOpenChange,
   employee,
+  user,
+  managers,
 }: EmployeeDialogProps) {
   const isEdit = !!employee;
 
@@ -45,6 +48,8 @@ export function EmployeeDialog({
 
         <EmployeeForm
           employee={employee}
+                  user={user}
+          managers={managers}
           onSuccess={() => onOpenChange(false)}
         />
       </DialogContent>

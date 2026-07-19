@@ -73,6 +73,8 @@ export default function EmployeesPage() {
       <EmployeeDialog
         open={open}
         employee={selectedEmployee}
+        user={user}
+        managers={data?.filter((e)=>e.role=="HR_MANAGER")??[]}
         onOpenChange={setOpen}
       />
 

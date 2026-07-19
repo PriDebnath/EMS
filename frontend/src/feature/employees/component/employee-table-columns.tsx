@@ -7,6 +7,7 @@ import { EmployeeAvatar } from "./employee-avatar";
 import { EmployeeRoleBadge } from "./employee-role-badge";
 import { EmployeeStatusBadge } from "./employee-status-badge";
 import type { Employee } from "@/types";
+import { Badge } from "@/components/ui/badge";
 
 type Props = {
   user: Employee;
@@ -39,12 +40,22 @@ export function employeeColumns({
         >
           Name
 
+
           <ArrowUpDown className="ml-2 size-4" />
         </Button>
       ),
 
       cell: ({ row }) => (
-        <EmployeeAvatar employee={row.original} />
+        <div className="flex items-center">
+          <EmployeeAvatar employee={row.original} />
+          {
+           row.original?.id! === user.id && <span className="p-2">
+              <Badge variant={'default'}>
+                Me
+              </Badge>
+            </span>
+          }
+        </div>
       ),
     },
 
@@ -110,36 +121,31 @@ export function employeeColumns({
         />
       ),
     },
-    ...(user.role === "SUPER_ADMIN"
-  ? [
-      {
-        id: "actions",
-      header: "Actions",
+        {
+          id: "actions",
+          header: "Actions",
+          cell: ({ row }) => (
+            <div className="flex justify-end gap-2">
+              <Button
+                size="icon"
+                variant="outline"
+                onClick={() => onEdit(row.original)}
+              >
+                <Pencil className="size-4" />
+              </Button>
 
-     cell: ({ row }) => (
-        <div className="flex justify-end gap-2">
-          <Button
-            size="icon"
-            variant="outline"
-            onClick={() => onEdit(row.original)}
-          >
-            <Pencil className="size-4" />
-          </Button>
-
-          <Button
-            size="icon"
-            variant="destructive"
-            onClick={() =>
-              onDelete(row.original)
-            }
-          >
-            <Trash2 className="size-4" />
-          </Button>
-        </div>
-      ),
-      } satisfies ColumnDef<Employee>,
-    ]
-  : []),
-
+              <Button
+                size="icon"
+                disabled={user.role!=="SUPER_ADMIN"}
+                variant="destructive"
+                onClick={() =>
+                  onDelete(row.original)
+                }
+              >
+                <Trash2 className="size-4" />
+              </Button>
+            </div>
+          ),
+        } satisfies ColumnDef<Employee>,
   ];
 }

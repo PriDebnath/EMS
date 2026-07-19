@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import type { Employee } from "@/types";
-import { employeeFormSchema, type EmployeeForm,} from "../schema";
+import { employeeFormSchema, type EmployeeForm, } from "../schema";
 import { useCreateEmployee } from "../hook/use-create-employee.hook";
 import { useUpdateEmployee } from "../hook/use-update-employee.hook";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -13,11 +13,15 @@ import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 
 type Props = {
     employee?: Employee | null;
+    user: Employee;
+    managers: Employee[]
     onSuccess?: () => void;
 };
 
 export function EmployeeForm({
     employee,
+    user,
+    managers,
     onSuccess,
 }: Props) {
     const isEdit = !!employee;
@@ -115,7 +119,7 @@ export function EmployeeForm({
                             </Field>
                         )}
                     />
-                        <Controller
+                    <Controller
                         name="password"
                         control={form.control}
                         render={({ field, fieldState }) => (
@@ -174,25 +178,7 @@ export function EmployeeForm({
                         )}
                     />
 
-                    <Controller
-                        name="email"
-                        control={form.control}
-                        render={({ field, fieldState }) => (
-                            <Field data-invalid={fieldState.invalid}>
-                                <FieldLabel htmlFor={field.name}>Email</FieldLabel>
-                                <Input
-                                    {...field}
-                                    id={field.name}
-                                    type="email"
-                                    placeholder="john@company.com"
-                                    aria-invalid={fieldState.invalid}
-                                />
-                                {fieldState.invalid && (
-                                    <FieldError errors={[fieldState.error]} />
-                                )}
-                            </Field>
-                        )}
-                    />
+       
 
                     <Controller
                         name="phone"
@@ -372,7 +358,8 @@ export function EmployeeForm({
                                         <SelectItem value="HR_MANAGER">
                                             HR Manager
                                         </SelectItem>
-                                        <SelectItem value="SUPER_ADMIN">
+                                        <SelectItem value="SUPER_ADMIN"
+                                            disabled={user.role != 'SUPER_ADMIN'}>
                                             Super Admin
                                         </SelectItem>
                                     </SelectContent>
@@ -388,14 +375,17 @@ export function EmployeeForm({
                     <Controller
                         name="managerId"
                         control={form.control}
+                        disabled={user.role != 'SUPER_ADMIN'}
                         render={({ field, fieldState }) => (
                             <Field
+
                                 className="md:col-span-2"
                                 data-invalid={fieldState.invalid}
                             >
                                 <FieldLabel>Reporting Manager</FieldLabel>
 
                                 <Select
+                                    disabled={user.role != 'SUPER_ADMIN'}
                                     value={field.value?.toString() ?? ""}
                                     onValueChange={(value) =>
                                         field.onChange(Number(value))
@@ -406,7 +396,16 @@ export function EmployeeForm({
                                     </SelectTrigger>
 
                                     <SelectContent>
-                                        {/* Managers */}
+                                        {
+                                            managers?.map((pri) => {
+                                                let { id, name } = pri
+                                                return (
+                                                    <SelectItem value={id}>
+                                                        {name}
+                                                    </SelectItem>
+                                                )
+                                            })
+                                        }
                                     </SelectContent>
                                 </Select>
 
@@ -421,7 +420,9 @@ export function EmployeeForm({
                         name="profileImage"
                         control={form.control}
                         render={({ field, fieldState }) => (
-                            <Field data-invalid={fieldState.invalid}>
+                            <Field
+                                className="md:col-span-2"
+                                data-invalid={fieldState.invalid}>
                                 <FieldLabel>Profile Image</FieldLabel>
                                 <Input
                                     {...field}
@@ -439,14 +440,6 @@ export function EmployeeForm({
 
                 <div className="flex justify-end gap-3">
                     <Button
-                        type="button"
-                        variant="outline"
-                        onClick={() => form.reset()}
-                    >
-                        Reset
-                    </Button>
-
-                    <Button
                         type="submit"
                         disabled={creating || updating}
                     >
@@ -460,377 +453,3 @@ export function EmployeeForm({
         </>
     )
 }
-{/* //     <Form {...form}>
-//       <form
-//         onSubmit={form.handleSubmit(onSubmit)}
-//         className="space-y-6"
-//       >
-//         <div className="grid gap-5 md:grid-cols-2">
-//                       <FormField
-//             control={form.control}
-//             name="employeeId"
-//             render={({ field }) => (
-//               <FormItem>
-//                 <FormLabel>
-//                   Employee ID
-//                 </FormLabel>
-
-//                 <FormControl>
-//                   <Input
-//                     placeholder="EMP-001"
-//                     {...field}
-//                   />
-//                 </FormControl>
-
-//                 <FormMessage />
-//               </FormItem>
-//             )}
-//           />
-//                     <FormField
-//             control={form.control}
-//             name="employeeId"
-//             render={({ field }) => (
-//               <FormItem>
-//                 <FormLabel>
-//                   Employee ID
-//                 </FormLabel>
-
-//                 <FormControl>
-//                   <Input
-//                     placeholder="EMP-001"
-//                     {...field}
-//                   />
-//                 </FormControl>
-
-//                 <FormMessage />
-//               </FormItem>
-//             )}
-//           />
-//                     <FormField
-//             control={form.control}
-//             name="name"
-//             render={({ field }) => (
-//               <FormItem>
-//                 <FormLabel>
-//                   Name
-//                 </FormLabel>
-
-//                 <FormControl>
-//                   <Input
-//                     placeholder="John Doe"
-//                     {...field}
-//                   />
-//                 </FormControl>
-
-//                 <FormMessage />
-//               </FormItem>
-//             )}
-//           />
-
-//                     <FormField
-//             control={form.control}
-//             name="email"
-//             render={({ field }) => (
-//               <FormItem>
-//                 <FormLabel>
-//                   Email
-//                 </FormLabel>
-
-//                 <FormControl>
-//                   <Input
-//                     type="email"
-//                     placeholder="john@company.com"
-//                     {...field}
-//                   />
-//                 </FormControl>
-
-//                 <FormMessage />
-//               </FormItem>
-//             )}
-//           />
-
-
-//                     <FormField
-//             control={form.control}
-//             name="phone"
-//             render={({ field }) => (
-//               <FormItem>
-//                 <FormLabel>
-//                   Phone
-//                 </FormLabel>
-
-//                 <FormControl>
-//                   <Input
-//                     placeholder="+91 9876543210"
-//                     {...field}
-//                   />
-//                 </FormControl>
-
-//                 <FormMessage />
-//               </FormItem>
-//             )}
-//           />
-
-//           <FormField
-//   control={form.control}
-//   name="department"
-//   render={({ field }) => (
-//     <FormItem>
-//       <FormLabel>Department</FormLabel>
-
-//       <Select
-//         value={field.value}
-//         onValueChange={field.onChange}
-//       >
-//         <FormControl>
-//           <SelectTrigger>
-//             <SelectValue placeholder="Select department" />
-//           </SelectTrigger>
-//         </FormControl>
-
-//         <SelectContent>
-//           <SelectItem value="Engineering">
-//             Engineering
-//           </SelectItem>
-
-//           <SelectItem value="HR">
-//             HR
-//           </SelectItem>
-
-//           <SelectItem value="Finance">
-//             Finance
-//           </SelectItem>
-
-//           <SelectItem value="Marketing">
-//             Marketing
-//           </SelectItem>
-
-//           <SelectItem value="Sales">
-//             Sales
-//           </SelectItem>
-//         </SelectContent>
-//       </Select>
-
-//       <FormMessage />
-//     </FormItem>
-//   )}
-// />
-
-
-// <FormField
-//   control={form.control}
-//   name="designation"
-//   render={({ field }) => (
-//     <FormItem>
-//       <FormLabel>Designation</FormLabel>
-
-//       <FormControl>
-//         <Input
-//           placeholder="Software Engineer"
-//           {...field}
-//         />
-//       </FormControl>
-
-//       <FormMessage />
-//     </FormItem>
-//   )}
-// />
-
-
-// <FormField
-//   control={form.control}
-//   name="salary"
-//   render={({ field }) => (
-//     <FormItem>
-//       <FormLabel>Salary</FormLabel>
-
-//       <FormControl>
-//         <Input
-//           type="number"
-//           value={field.value}
-//           onChange={(e) =>
-//             field.onChange(Number(e.target.value))
-//           }
-//         />
-//       </FormControl>
-
-//       <FormMessage />
-//     </FormItem>
-//   )}
-// />
-
-
-// <FormField
-//   control={form.control}
-//   name="joiningDate"
-//   render={({ field }) => (
-//     <FormItem>
-//       <FormLabel>Joining Date</FormLabel>
-
-//       <FormControl>
-//         <Input
-//           type="date"
-//           value={
-//             field.value
-//               ? new Date(field.value)
-//                   .toISOString()
-//                   .split("T")[0]
-//               : ""
-//           }
-//           onChange={(e) =>
-//             field.onChange(
-//               new Date(e.target.value)
-//             )
-//           }
-//         />
-//       </FormControl>
-
-//       <FormMessage />
-//     </FormItem>
-//   )}
-// />
-
-
-// <FormField
-//   control={form.control}
-//   name="status"
-//   render={({ field }) => (
-//     <FormItem>
-//       <FormLabel>Status</FormLabel>
-
-//       <Select
-//         value={field.value}
-//         onValueChange={field.onChange}
-//       >
-//         <FormControl>
-//           <SelectTrigger>
-//             <SelectValue />
-//           </SelectTrigger>
-//         </FormControl>
-
-//         <SelectContent>
-//           <SelectItem value="ACTIVE">
-//             Active
-//           </SelectItem>
-
-//           <SelectItem value="INACTIVE">
-//             Inactive
-//           </SelectItem>
-//         </SelectContent>
-//       </Select>
-
-//       <FormMessage />
-//     </FormItem>
-//   )}
-// />
-
-// <FormField
-//   control={form.control}
-//   name="role"
-//   render={({ field }) => (
-//     <FormItem>
-//       <FormLabel>Role</FormLabel>
-
-//       <Select
-//         value={field.value}
-//         onValueChange={field.onChange}
-//       >
-//         <FormControl>
-//           <SelectTrigger>
-//             <SelectValue />
-//           </SelectTrigger>
-//         </FormControl>
-
-//         <SelectContent>
-//           <SelectItem value="EMPLOYEE">
-//             Employee
-//           </SelectItem>
-
-//           <SelectItem value="HR_MANAGER">
-//             HR Manager
-//           </SelectItem>
-
-//           <SelectItem value="SUPER_ADMIN">
-//             Super Admin
-//           </SelectItem>
-//         </SelectContent>
-//       </Select>
-
-//       <FormMessage />
-//     </FormItem>
-//   )}
-// />
-
-
-// <FormField
-//   control={form.control}
-//   name="managerId"
-//   render={({ field }) => (
-//     <FormItem className="md:col-span-2">
-//       <FormLabel>Reporting Manager</FormLabel>
-
-//       <Select
-//         value={field.value?.toString()}
-//         onValueChange={(value) =>
-//           field.onChange(Number(value))
-//         }
-//       >
-//         <FormControl>
-//           <SelectTrigger>
-//             <SelectValue placeholder="Select manager" />
-//           </SelectTrigger>
-//         </FormControl>
-
-//         <SelectContent>
-//         </SelectContent>
-//       </Select>
-
-//       <FormMessage />
-//     </FormItem>
-//   )}
-// />
-
-
-// <FormField
-//   control={form.control}
-//   name="profileImage"
-//   render={() => (
-//     <FormItem className="md:col-span-2">
-//       <FormLabel>Profile Image</FormLabel>
-
-//       <Input type="file" />
-
-//       <p className="text-sm text-muted-foreground">
-//         Image upload will be implemented later.
-//       </p>
-//     </FormItem>
-//   )}
-// />
-
-// </div>
-
-
-// <div className="flex justify-end gap-3">
-//   <Button
-//     type="button"
-//     variant="outline"
-//     onClick={() => form.reset()}
-//   >
-//     Reset
-//   </Button>
-
-//   <Button
-//     type="submit"
-//     disabled={creating || updating}
-//   >
-//     {isEdit
-//       ? "Update Employee"
-//       : "Create Employee"}
-//   </Button>
-// </div>
-
-
-//       </form>
-//     </Form> */}
-//   );
-// }
