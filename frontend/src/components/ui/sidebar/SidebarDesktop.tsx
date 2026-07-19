@@ -4,6 +4,7 @@ import { SidebarLogo } from "./SidebarLogo";
 import { SidebarNav } from "./SidebarNav";
 import { SidebarLogout } from "./SidebarLogout";
 import type { NavigationItem } from "./types";
+import { SidebarThemeToggle } from "./SidebarThemeToggle";
 
 type Props = {
   expanded: boolean;
@@ -53,10 +54,11 @@ export function SidebarDesktop({
       </div>
 
       <div className="border-t border-neutral-800 p-2">
-        <SidebarLogout
+        <SidebarThemeToggle/>
+       <SidebarLogout
           collapsed={!expanded}
-          onLogout={onLogout}
-        />
+          onLogout={onLogout} 
+          />
       </div>
     </nav>
   );

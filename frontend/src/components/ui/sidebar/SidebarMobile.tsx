@@ -2,11 +2,12 @@ import { SidebarLogo } from "./SidebarLogo";
 import { SidebarNav } from "./SidebarNav";
 import { SidebarLogout } from "./SidebarLogout";
 import type { NavigationItem } from "./types";
+import { SidebarThemeToggle } from "./SidebarThemeToggle";
 
 type Props = {
   pathname: string;
   items: NavigationItem[];
-   onLogout: () => void;
+  onLogout: () => void;
 };
 
 export function SidebarMobile({
@@ -19,10 +20,14 @@ export function SidebarMobile({
       <header className="fixed top-0 left-0 right-0 z-50 flex h-14 items-center justify-between border-b border-neutral-800 bg-neutral-900 px-4 md:hidden">
         <SidebarLogo />
 
-        <SidebarLogout
-          mobile
-          onLogout={onLogout}
-        />
+        <div className="flex items-center">
+          <SidebarThemeToggle collapsed />
+          <SidebarLogout
+            mobile
+            onLogout={onLogout}
+          />
+        </div>
+
       </header>
 
       <nav className="fixed bottom-0 left-0 right-0 z-50 flex justify-around border-t border-neutral-800 bg-neutral-900 py-3 md:hidden">

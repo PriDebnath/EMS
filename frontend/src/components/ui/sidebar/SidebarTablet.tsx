@@ -2,6 +2,7 @@ import { SidebarLogo } from "./SidebarLogo";
 import { SidebarNav } from "./SidebarNav";
 import { SidebarLogout } from "./SidebarLogout";
 import type { NavigationItem } from "./types";
+import { SidebarThemeToggle } from "./SidebarThemeToggle";
 
 type Props = {
   pathname: string;
@@ -31,7 +32,8 @@ export function SidebarTablet({
         </div>
       </div>
 
-      <div className="border-t border-neutral-800 pt-3 flex justify-center">
+      <div className="border-t border-neutral-800 pt-3 flex flex-wrap justify-center">
+        <SidebarThemeToggle collapsed/>
         <SidebarLogout
           collapsed
           onLogout={onLogout}
