@@ -52,9 +52,7 @@ export function EditProfileForm({
     });
   }, [employee, form]);
 
-  async function onSubmit(values: FormValues) {
-    console.log({values,form});
-    
+  async function onSubmit(values: FormValues) {    
     await updateEmployee({
       id: employee.id,
       body: values,

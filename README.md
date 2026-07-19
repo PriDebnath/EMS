@@ -48,7 +48,7 @@ Employee Management System (EMS) with secure authentication, role-based access c
 ## 🔴 Demo
 
 ### 🔴 ↗️ Link
-https://pridebnath.github.io/playstack-assessment-2
+https://pridebnath.github.io/playstack-assessment
 
 
 ### 🔴 🖼️ Screenshot
@@ -68,15 +68,57 @@ https://pridebnath.github.io/playstack-assessment-2
 
 ### 🔴 🎥 Video
 
-##### .
-..
-⬇️ <a href="frontend/public/videos/playstack-assessment.mp4" download="frontend/public/videos/playstack-assessment.mp4">
-  Download Demo Video
+##### HR Login workflow
+- HR sign up
+- HR sign in
+- created an employee
+- get restricted by policy
+  - unable to change manager of employee
+  - unable to delete employee
+
+⬇️ <a href="frontend/public/videos/hr-login.mp4" download="frontend/public/videos/hr-login.mp4">
+  Download Demo Video(HR login)
 </a>
 
+https://github.com/user-attachments/assets/b22698d0-9d68-46f8-8161-c16ea4f238e3
 
 ---
 
+##### Employee Login workflow
+- Employee sign up
+- Employee sign in
+- sees only profile page
+- updates profile picture
+- toggle sidebar
+- toggle theme  (dark/light)
+- sees the webpage in tablet, desktop and modile view
+
+⬇️ <a href="frontend/public/videos/employee-login.mp4" download="frontend/public/videos/employee-login.mp4">
+  Download Demo Video(employee login)
+</a>
+
+https://github.com/user-attachments/assets/bd6e9b5d-6604-4b5f-bf3b-ce51d0bb192a
+  
+
+
+
+---
+##### Admin Login workflow
+- Admin sign up
+- Admin sign in
+- created a employee (employee 7)
+- created a employee (employee 8)
+- adds a manager(employee-4) to a employee(employee 8)
+- sees 'Organizational Hierarchy' and verify the linking
+- updates profile picture
+
+⬇️ <a href="frontend/public/videos/admin-login.mp4" download="frontend/public/videos/admin-login.mp4">
+  Download Demo Video(Admin login)
+</a>
+
+https://github.com/user-attachments/assets/5c5c3136-6833-4006-b1fe-0137e24d271a
+
+---
 
 ---
 # Project setup instructions.

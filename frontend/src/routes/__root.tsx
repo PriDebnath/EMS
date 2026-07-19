@@ -46,8 +46,6 @@ function RootComponent() {
     }
 
     // Protect all other pages
-    console.log({ token, expired });
-
     if (!token) {
       toast.info("Please sign in to continue.", toastConfig);
       navigate({ to: "/auth/sign-in" });
@@ -64,14 +62,12 @@ function RootComponent() {
     }
 
         const user = token ? parseJwt(token) : null;
-      console.log({ user });
 
       if (!user) {
         clearToken();
         navigate({ to: "/auth/sign-in" });
         return;
       }
-      console.log({ user });
 
       if (!canAccessRoute(pathname, user.role)) {
         toast.error("You don't have permission to access this page.", toastConfig);
@@ -82,7 +78,6 @@ function RootComponent() {
 
         return;
       }
-      console.log({ 'user': 'passed' });
 
   }, [pathname, isAuthRoute, token, expired, clearToken, navigate]);
 

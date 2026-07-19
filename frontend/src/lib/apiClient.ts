@@ -47,7 +47,6 @@ export async function apiClient<T>(
 
       try {
         const error = await res.json();
-        console.log({ error, res });
 
         if (typeof error === "string") {
           message = error;
