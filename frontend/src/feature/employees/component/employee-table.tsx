@@ -108,8 +108,10 @@ export function EmployeeTable<TData, TValue>({
   return (
     <Card>
       <CardContent className="overflow-auto p-0">
-        <Table>
-          <TableHeader>
+        <div className="h-[calc(100vh-300px)] overflow-y-auto">
+
+        <Table className="">
+          <TableHeader className="sticky top-0 bg-background z-10">
             {table
               .getHeaderGroups()
               .map((headerGroup) => (
@@ -172,6 +174,7 @@ export function EmployeeTable<TData, TValue>({
             )}
           </TableBody>
         </Table>
+        </div>
 
         <div className="flex items-center justify-between border-t px-6 py-4">
           <div className="text-sm text-muted-foreground">

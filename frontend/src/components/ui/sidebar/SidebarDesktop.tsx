@@ -54,7 +54,7 @@ export function SidebarDesktop({
       </div>
 
       <div className="border-t border-neutral-800 p-2">
-        <SidebarThemeToggle/>
+        <SidebarThemeToggle collapsed={!expanded}/>
        <SidebarLogout
           collapsed={!expanded}
           onLogout={onLogout} 

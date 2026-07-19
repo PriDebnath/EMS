@@ -1,6 +1,6 @@
-# ...
+# Employee Management System 
 
-...
+ Employee Management System (EMS) with secure authentication, role-based access control, employee management, organizational hierarchy, and a responsive dashboard.
 
 ## Feature
 - ...
@@ -15,12 +15,19 @@ https://pridebnath.github.io/playstack-assessment-2
 
 
 ### 🔴 🖼️ Screenshot
+#### 🔴 🖼️ Dashboard Screenshot
+ <img src="frontend/public/images/dashboard.png"   style="height: 480px;"/>
 
-<div style="display: flex; justify-content: space-around;">
-  <img src="frontend/public/images/png"   style="width: 45%;"/>
-    <span style="font-size: 40px; font-weight: bold;">→</span>
-  <img src="frontend/public/images/.png"   style="width: 45%;"/>
-</div>
+##### 🔴 🖼️ Employees Screenshot
+ <img src="frontend/public/images/employees.png"   style="height: 480px;"/>
+
+###### 🔴 🖼️ Organization Screenshot
+ <img src="frontend/public/images/organization.png"   style="height: 480px;"/>
+
+###### 🔴 🖼️ Profile Screenshot
+ <img src="frontend/public/images/profile.png"   style="height: 480px;"/>
+
+
 
 ### 🔴 🎥 Video
 

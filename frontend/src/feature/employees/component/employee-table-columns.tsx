@@ -24,6 +24,11 @@ export function employeeColumns({
     {
       accessorKey: "employeeId",
       header: "Employee ID",
+            cell: ({ row }) => (
+              <span className="text-wrap text-ellipsis">
+                {row?.original?.employeeId}
+              </span>
+            )
     },
 
     {
@@ -39,8 +44,6 @@ export function employeeColumns({
           }
         >
           Name
-
-
           <ArrowUpDown className="ml-2 size-4" />
         </Button>
       ),
@@ -125,7 +128,7 @@ export function employeeColumns({
           id: "actions",
           header: "Actions",
           cell: ({ row }) => (
-            <div className="flex justify-end gap-2">
+            <div className="flex justify-end gap-2 ">
               <Button
                 size="icon"
                 variant="outline"
@@ -138,6 +141,7 @@ export function employeeColumns({
                 size="icon"
                 disabled={user.role!=="SUPER_ADMIN"}
                 variant="destructive"
+                className={''}
                 onClick={() =>
                   onDelete(row.original)
                 }

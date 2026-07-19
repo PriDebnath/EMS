@@ -1,16 +1,26 @@
 import { Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
 
+const getInitialTheme = (): Theme => {
+  if (typeof document === "undefined") return "dark";
+
+  const html = document.documentElement;
+  if (html.classList.contains("light")) return "light";
+  return "dark";
+};
+
 type Theme = "light" | "dark" ;
 
 type Props = {
   collapsed?: boolean;
+  modile?: boolean;
 };
 
 export function SidebarThemeToggle({
   collapsed = false,
+  modile = false,
 }: Props) {
-  const [theme, setTheme] = useState<Theme>("dark");
+  const [theme, setTheme] = useState<Theme>(getInitialTheme);
 
   useEffect(() => {
     const html = document.documentElement;
@@ -45,7 +55,7 @@ export function SidebarThemeToggle({
         <Moon className="h-5 w-5 shrink-0 text-white" />
       )}
 
-      {( !collapsed &&
+      {( !collapsed &&! modile &&
         <span className="text-white">
           {theme === "dark"  ? "Light Mode"      : "Dark Mode"}
         </span>
