@@ -16,14 +16,14 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { Eye, EyeOff, Loader, Loader2 } from "lucide-react"
 import { useAuthSignUp } from "@/feature/auth/hook/use-sign-up.auth.hook"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import type { Employee } from "@/types"
+import { roles, type Employee } from "@/types"
 
 const formSchema = z.object({
   employeeId: z.string().min(3, "Minimum 3 characters"),
   name: z.string().min(3, "Minimum 3 characters"),
   email: z.string().email("Invalid email"),
   password: z.string().min(4, "Minimum 4 characters"),
-  role: z.enum(["SUPER_ADMIN", "HR_MANAGER", "EMPLOYEE"]),
+  role: z.enum(roles),
 })
 
 function SignUp() {
@@ -74,9 +74,13 @@ function SignUp() {
                 </SelectTrigger>
 
                 <SelectContent>
-                  <SelectItem value="SUPER_ADMIN">Super Admin</SelectItem>
-                  <SelectItem value="ADMIN">Admin</SelectItem>
-                  <SelectItem value="EMPLOYEE">Employee</SelectItem>
+                  {
+                    roles?.map((role) => {
+                      return (
+                        <SelectItem key={role} value={role}>{role}</SelectItem>
+                      )
+                    })
+                  }
                 </SelectContent>
               </Select>
 

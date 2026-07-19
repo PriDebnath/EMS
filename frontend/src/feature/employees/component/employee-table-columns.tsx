@@ -1,0 +1,143 @@
+import { type ColumnDef } from "@tanstack/react-table";
+import { ArrowUpDown, Pencil, Trash2 } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+
+import { EmployeeAvatar } from "./employee-avatar";
+import { EmployeeRoleBadge } from "./employee-role-badge";
+import { EmployeeStatusBadge } from "./employee-status-badge";
+import type { Employee } from "@/types";
+
+type Props = {
+  user: Employee;
+  onEdit(employee: Employee): void;
+  onDelete(employee: Employee): void;
+};
+
+export function employeeColumns({
+  user,
+  onEdit,
+  onDelete,
+}: Props): ColumnDef<Employee>[] {
+  return [
+    {
+      accessorKey: "employeeId",
+      header: "Employee ID",
+    },
+
+    {
+      accessorKey: "name",
+
+      header: ({ column }) => (
+        <Button
+          variant="ghost"
+          onClick={() =>
+            column.toggleSorting(
+              column.getIsSorted() === "asc"
+            )
+          }
+        >
+          Name
+
+          <ArrowUpDown className="ml-2 size-4" />
+        </Button>
+      ),
+
+      cell: ({ row }) => (
+        <EmployeeAvatar employee={row.original} />
+      ),
+    },
+
+    {
+      accessorKey: "email",
+      header: "Email",
+    },
+
+    {
+      accessorKey: "department",
+      header: "Department",
+    },
+
+    {
+      accessorKey: "designation",
+      header: "Designation",
+    },
+
+    {
+      accessorKey: "salary",
+
+      header: "Salary",
+
+      cell: ({ row }) =>
+        new Intl.NumberFormat("en-IN", {
+          style: "currency",
+          currency: "INR",
+          maximumFractionDigits: 0,
+        }).format(row?.original?.salary ?? 0),
+    },
+
+    {
+      accessorKey: "joiningDate",
+
+      header: "Joining Date",
+
+      cell: ({ row }) =>
+        new Date(
+          row?.original?.joiningDate ?? 0
+        ).toLocaleDateString(),
+    },
+
+    {
+      accessorKey: "status",
+
+      header: "Status",
+
+      cell: ({ row }) => (
+        <EmployeeStatusBadge
+          status={row.original.status}
+        />
+      ),
+    },
+
+    {
+      accessorKey: "role",
+
+      header: "Role",
+
+      cell: ({ row }) => (
+        <EmployeeRoleBadge
+          role={row.original.role}
+        />
+      ),
+    },
+    ...(user.role === "SUPER_ADMIN"
+  ? [
+      {
+        id: "actions",
+     cell: ({ row }) => (
+        <div className="flex justify-end gap-2">
+          <Button
+            size="icon"
+            variant="outline"
+            onClick={() => onEdit(row.original)}
+          >
+            <Pencil className="size-4" />
+          </Button>
+
+          <Button
+            size="icon"
+            variant="destructive"
+            onClick={() =>
+              onDelete(row.original)
+            }
+          >
+            <Trash2 className="size-4" />
+          </Button>
+        </div>
+      ),
+      } satisfies ColumnDef<Employee>,
+    ]
+  : []),
+
+  ];
+}

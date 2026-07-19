@@ -1,3 +1,7 @@
+export const roles = [ "SUPER_ADMIN" , "HR_MANAGER", "EMPLOYEE"] as const
+
+export type Role = (typeof roles)[number];
+
 export type Employee = {
     id: number;
     employeeId: string;
@@ -10,7 +14,7 @@ export type Employee = {
     salary: number | null;
     joiningDate: Date | null;
     status: "ACTIVE" | "INACTIVE";
-    role: "SUPER_ADMIN" | "HR_MANAGER" | "EMPLOYEE";
+    role: Role;
     managerId: number | null;
     profileImage: string | null;
     createdAt: Date;
