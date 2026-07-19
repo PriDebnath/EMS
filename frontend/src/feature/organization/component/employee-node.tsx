@@ -32,7 +32,6 @@ export type EmployeeNodeData = {
 
   directReports: number;
 
-  onChangeManager: (id: number) => void;
 };
 
 function EmployeeNode({

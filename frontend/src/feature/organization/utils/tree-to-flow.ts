@@ -16,7 +16,6 @@ export type OrganizationEmployee = {
 };
 
 type BuildOptions = {
-  onChangeManager: (id: number) => void;
 };
 
 const X_GAP = 320;
@@ -24,7 +23,7 @@ const Y_GAP = 220;
 
 export function treeToFlow(
   tree: OrganizationEmployee[],
-  options: BuildOptions
+  options?: BuildOptions
 ) {
   const nodes: Node<EmployeeNodeData>[] = [];
   const edges: Edge[] = [];
@@ -68,8 +67,6 @@ export function treeToFlow(
           role: employee.role,
           directReports:
             employee.children.length,
-          onChangeManager:
-            options.onChangeManager,
         },
       });
     } else {
@@ -91,8 +88,6 @@ export function treeToFlow(
           role: employee.role,
           directReports:
             employee.children.length,
-          onChangeManager:
-            options.onChangeManager,
         },
       });
 

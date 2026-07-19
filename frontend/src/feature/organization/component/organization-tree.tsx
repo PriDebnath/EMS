@@ -26,7 +26,7 @@ function Tree({
   edges,
 }: Props) {
   return (
-    <div className="h-[750px] w-full rounded-xl border bg-background">
+    <div className="  w-full rounded-xl border bg-background h-[calc(100vh-80px)] ">
       <ReactFlow
         nodes={nodes}
         edges={edges}

@@ -22,7 +22,7 @@ const user: Employee =parseJwt(token)
   if (!employee) return null;
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 p-6">
+    <div className="mx-auto max-w-6xl space-y-6 py-12 px-6  bg-muted  ">
       <div>
         <h1 className="text-3xl font-bold">My Profile</h1>
         <p className="text-muted-foreground">

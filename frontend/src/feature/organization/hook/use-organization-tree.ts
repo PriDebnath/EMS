@@ -14,13 +14,9 @@ import { useQuery } from "@tanstack/react-query";
 
 import { treeToFlow } from "../utils/tree-to-flow";
 
-type Props = {
-  onChangeManager: (employeeId: number) => void;
-};
+ 
 
-export function useOrganizationTree({
-  onChangeManager,
-}: Props) {
+export function useOrganizationTree() {
   const query = useQuery({
     queryKey: ["organization-tree"],
 
@@ -35,10 +31,8 @@ export function useOrganizationTree({
       };
     }
 
-    return treeToFlow(query.data, {
-      onChangeManager,
-    });
-  }, [query.data, onChangeManager]);
+    return treeToFlow(query.data, );
+  }, [query.data,]);
 
   return {
     ...query,

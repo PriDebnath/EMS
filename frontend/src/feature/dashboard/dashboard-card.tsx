@@ -56,11 +56,11 @@ export function DashboardCard({ card }: Props) {
       transition={{
         duration: 0.2,
       }}
-      className="h-full"
+      className="h-full  "
     >
       <Card
         className={cn(
-          "group h-full overflow-hidden border bg-card transition-all duration-300",
+          "group h-full overflow-hidden border-2 bg-card transition-all duration-300",
           "hover:border-primary/30 hover:shadow-lg",
           "ring-0 hover:ring-2",
           styles.ring

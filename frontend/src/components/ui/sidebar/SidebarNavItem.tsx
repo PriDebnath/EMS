@@ -43,12 +43,12 @@ const isActive =
       <Icon className="relative z-10 h-5 w-5 text-white" />
 
       {mobile ? (
-        <span className="relative z-10 text-[10px] text-white">
+        <span className="relative z-10 text-[8px] text-white">
           {item.label.split(" ")[0]}
         </span>
       ) : (
         expanded && (
-          <span className="relative z-10 text-sm text-white">
+          <span className="relative z-10 text-sm text-white text-nowrap">
             {item.label}
           </span>
         )

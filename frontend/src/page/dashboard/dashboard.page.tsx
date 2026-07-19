@@ -48,8 +48,16 @@ const cards: DashboardCard[] = [
 ] 
 
   return (
-    <div className="p-8">
+       <div className="mx-auto max-w-6xl space-y-6 py-12 px-6  bg-muted  ">
+      <div>
+        <h1 className="text-3xl font-bold">Dashboard</h1>
+        <p className="text-muted-foreground">
+          View information.
+        </p>
+      </div>
+    <div className=" ">
       <DashboardOverview cards={cards} />
+    </div>
     </div>
   );
 }

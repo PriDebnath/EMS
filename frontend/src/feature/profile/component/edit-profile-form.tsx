@@ -62,7 +62,7 @@ export function EditProfileForm({
   }
 
   return (
-    <Card>
+    <Card className="border">
       <CardHeader>
         <CardTitle>Edit Profile</CardTitle>
       </CardHeader>

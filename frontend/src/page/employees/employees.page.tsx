@@ -41,7 +41,7 @@ export default function EmployeesPage() {
 
   return (
     <>
-      <div className="mx-auto max-w-6xl space-y-6 p-6">
+      <div className="mx-auto max-w-6xl  py-12 px-6  bg-muted">
         <div>
           <h1 className="text-3xl font-bold">Employee Management</h1>
           <p className="text-muted-foreground">

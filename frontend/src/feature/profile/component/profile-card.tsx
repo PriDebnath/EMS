@@ -13,17 +13,17 @@ export function ProfileCard({ employee }: Props) {
     .join("");
 
   return (
-    <Card className="sticky top-6">
-      <CardContent className="flex flex-col items-center gap-5 py-8">
+    <Card className="border">
+      <CardContent className="flex flex-col items-center gap-5 py-8 ">
         <Avatar className="size-24">
-            {
-                employee.profileImage && (
-                <AvatarImage
-    src={employee.profileImage}
-    alt={employee.name}
-  />    
-                )
-            }  
+          {
+            employee.profileImage && (
+              <AvatarImage
+                src={employee.profileImage}
+                alt={employee.name}
+              />
+            )
+          }
           <AvatarFallback>{initials}</AvatarFallback>
         </Avatar>
 

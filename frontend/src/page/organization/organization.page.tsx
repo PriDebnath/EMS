@@ -23,47 +23,21 @@ import { OrganizationTree } from "@/feature/organization/component/organization-
 // import { useOrganizationTree } from "../hook/use-organization-tree";
 
 export default function OrganizationPage() {
-  const [search, setSearch] =
-    useState("");
-
-  const [selectedEmployeeId, setSelectedEmployeeId] =
-    useState<number | null>(null);
-
-  const [dialogOpen, setDialogOpen] =
-    useState(false);
-
-  function handleChangeManager(
-    id: number
-  ) {
-    setSelectedEmployeeId(id);
-
-    setDialogOpen(true);
-  }
+ 
+  
 
   const {
     nodes,
     edges,
     isPending,
     refetch,
-  } = useOrganizationTree({
-    onChangeManager:
-      handleChangeManager,
-  });
+  } = useOrganizationTree( );
 
-  const filteredNodes =
-    search.trim() === ""
-      ? nodes
-      : nodes.filter((node) =>
-          node.data.name
-            .toLowerCase()
-            .includes(
-              search.toLowerCase()
-            )
-        );
+ 
 
   return (
     <>
-      <div className="mx-auto max-w-7xl space-y-6 p-6">
+      <div className="mx-auto max-w-7xl space-y-6 py-12 px-6 bg-muted  ">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
             <h1 className="text-3xl font-bold">
@@ -78,21 +52,6 @@ export default function OrganizationPage() {
           </div>
 
           <div className="flex gap-2">
-            <div className="relative w-72">
-              <Search className="text-muted-foreground absolute top-1/2 left-3 size-4 -translate-y-1/2" />
-
-              <Input
-                className="pl-9"
-                placeholder="Search employee..."
-                value={search}
-                onChange={(e) =>
-                  setSearch(
-                    e.target.value
-                  )
-                }
-              />
-            </div>
-
             <Button
               variant="outline"
               onClick={() =>
@@ -106,31 +65,22 @@ export default function OrganizationPage() {
           </div>
         </div>
 
-        <Card>
-          <CardContent className="p-4">
+        <Card className="   p-0">
+          <CardContent className="p-0">
             {isPending ? (
-              <div className="flex h-[700px] items-center justify-center">
+              <div className="flex h-80 items-center justify-center">
                 Loading...
               </div>
             ) : (
               <OrganizationTree
-                nodes={filteredNodes}
+                nodes={nodes}
                 edges={edges}
               />
             )}
           </CardContent>
         </Card>
       </div>
-
-      {/* <ManagerDialog
-        open={dialogOpen}
-        employeeId={
-          selectedEmployeeId
-        }
-        onOpenChange={
-          setDialogOpen
-        }
-      /> */}
+ 
     </>
   );
 }
