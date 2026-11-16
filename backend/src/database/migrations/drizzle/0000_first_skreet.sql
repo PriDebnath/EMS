@@ -1,5 +1,16 @@
-CREATE TYPE IF NOT EXISTS "public"."employee_role" AS ENUM('SUPER_ADMIN', 'HR_MANAGER', 'EMPLOYEE');--> statement-breakpoint
-CREATE TYPE IF NOT EXISTS  "public"."employee_status" AS ENUM('ACTIVE', 'INACTIVE');--> statement-breakpoint
+DO $$ BEGIN
+    CREATE TYPE "public"."employee_role"
+    AS ENUM ('SUPER_ADMIN', 'HR_MANAGER', 'EMPLOYEE');
+EXCEPTION
+    WHEN duplicate_object THEN NULL;
+END $$;
+
+DO $$ BEGIN
+    CREATE TYPE "public"."employee_status"
+    AS ENUM ('ACTIVE',  'INACTIVE');
+EXCEPTION
+    WHEN duplicate_object THEN NULL;
+END $$;
 CREATE TABLE  IF NOT EXISTS  "employees" (
 	"id" serial PRIMARY KEY NOT NULL,
 	"employeeId" varchar(20) NOT NULL,

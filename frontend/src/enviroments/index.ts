@@ -9,7 +9,7 @@ switch (import.meta.env.MODE) {
 
   default:
     //BASE_API_URL = "https://playstack-assessment-backend.onrender.com";
-    BASE_API_URL = "https://playstack-assessment-backend.onrender.com";
+    BASE_API_URL = "http://localhost:8000";
     break;
 }
 
