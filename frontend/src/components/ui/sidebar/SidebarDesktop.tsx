@@ -5,6 +5,7 @@ import { SidebarNav } from "./SidebarNav";
 import { SidebarLogout } from "./SidebarLogout";
 import type { NavigationItem } from "./types";
 import { SidebarThemeToggle } from "./SidebarThemeToggle";
+import { motion } from "framer-motion";
 
 type Props = {
   expanded: boolean;
@@ -22,7 +23,14 @@ export function SidebarDesktop({
    onLogout,
 }: Props) {
   return (
-    <nav
+    <motion.nav
+          layoutId={'layobutId'}
+        //   className="absolute inset-0 rounded-xl bg-primary"
+          transition={{
+            type: "spring",
+            stiffness: 600,
+            damping: 25,
+          }}
       className={`hidden lg:flex h-screen bg-neutral-900 border-r border-neutral-800 flex-col justify-between py-4 ${
         expanded ? "w-56" : "w-16"
       }`}
@@ -60,6 +68,6 @@ export function SidebarDesktop({
           onLogout={onLogout} 
           />
       </div>
-    </nav>
+    </motion.nav>
   );
 }

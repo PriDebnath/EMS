@@ -31,10 +31,10 @@ const isActive =
       {isActive && (
         <motion.div
           layoutId={layoutId}
-          className="absolute inset-0 rounded-xl bg-neutral-800"
+          className="absolute inset-0 rounded-xl bg-primary"
           transition={{
             type: "spring",
-            stiffness: 300,
+            stiffness: 500,
             damping: 25,
           }}
         />

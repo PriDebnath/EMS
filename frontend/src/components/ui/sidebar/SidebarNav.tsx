@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import { SidebarNavItem } from "./SidebarNavItem";
 import type { NavigationItem } from "./types";
 
