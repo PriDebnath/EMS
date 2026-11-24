@@ -12,6 +12,7 @@ import { isTokenExpired, parseJwt } from "@/lib/utils";
 import { useAuthStore } from "@/store/auth.store";
 import Sidebar from "@/components/ui/sidebar/sidebar";
 import { canAccessRoute, getDefaultRoute } from "@/lib/permissions";
+import type { User } from "@/types";
 
 export const Route = createRootRoute({
   component: RootComponent,
@@ -61,19 +62,22 @@ function RootComponent() {
       navigate({ to: "/auth/sign-in" });
     }
 
-        const user = token ? parseJwt(token) : null;
-
+        let user: User = token ? parseJwt(token) : null;
+user={
+  ...user,
+  // organization: 'or'
+}
       if (!user) {
         clearToken();
         navigate({ to: "/auth/sign-in" });
         return;
       }
 
-      if (!canAccessRoute(pathname, user.role)) {
+      if (!canAccessRoute(pathname, user)) {
         toast.error("You don't have permission to access this page.", toastConfig);
 
         navigate({
-          to: getDefaultRoute(user.role),
+          to: getDefaultRoute(user),
         });
 
         return;

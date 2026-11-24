@@ -17,6 +17,10 @@ import { Route as EmployeesIndexRouteImport } from './routes/employees/index'
 import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
 import { Route as AuthSignUpRouteImport } from './routes/auth/sign-up'
 import { Route as AuthSignInRouteImport } from './routes/auth/sign-in'
+import { Route as OrganizationProfileIndexRouteImport } from './routes/$organization/profile/index'
+import { Route as OrganizationOrganizationIndexRouteImport } from './routes/$organization/organization/index'
+import { Route as OrganizationEmployeesIndexRouteImport } from './routes/$organization/employees/index'
+import { Route as OrganizationDashboardIndexRouteImport } from './routes/$organization/dashboard/index'
 
 const AuthRouteRoute = AuthRouteRouteImport.update({
   id: '/auth',
@@ -58,6 +62,30 @@ const AuthSignInRoute = AuthSignInRouteImport.update({
   path: '/sign-in',
   getParentRoute: () => AuthRouteRoute,
 } as any)
+const OrganizationProfileIndexRoute =
+  OrganizationProfileIndexRouteImport.update({
+    id: '/$organization/profile/',
+    path: '/$organization/profile/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const OrganizationOrganizationIndexRoute =
+  OrganizationOrganizationIndexRouteImport.update({
+    id: '/$organization/organization/',
+    path: '/$organization/organization/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const OrganizationEmployeesIndexRoute =
+  OrganizationEmployeesIndexRouteImport.update({
+    id: '/$organization/employees/',
+    path: '/$organization/employees/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const OrganizationDashboardIndexRoute =
+  OrganizationDashboardIndexRouteImport.update({
+    id: '/$organization/dashboard/',
+    path: '/$organization/dashboard/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -68,6 +96,10 @@ export interface FileRoutesByFullPath {
   '/employees/': typeof EmployeesIndexRoute
   '/organization/': typeof OrganizationIndexRoute
   '/profile/': typeof ProfileIndexRoute
+  '/$organization/dashboard/': typeof OrganizationDashboardIndexRoute
+  '/$organization/employees/': typeof OrganizationEmployeesIndexRoute
+  '/$organization/organization/': typeof OrganizationOrganizationIndexRoute
+  '/$organization/profile/': typeof OrganizationProfileIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -78,6 +110,10 @@ export interface FileRoutesByTo {
   '/employees': typeof EmployeesIndexRoute
   '/organization': typeof OrganizationIndexRoute
   '/profile': typeof ProfileIndexRoute
+  '/$organization/dashboard': typeof OrganizationDashboardIndexRoute
+  '/$organization/employees': typeof OrganizationEmployeesIndexRoute
+  '/$organization/organization': typeof OrganizationOrganizationIndexRoute
+  '/$organization/profile': typeof OrganizationProfileIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -89,6 +125,10 @@ export interface FileRoutesById {
   '/employees/': typeof EmployeesIndexRoute
   '/organization/': typeof OrganizationIndexRoute
   '/profile/': typeof ProfileIndexRoute
+  '/$organization/dashboard/': typeof OrganizationDashboardIndexRoute
+  '/$organization/employees/': typeof OrganizationEmployeesIndexRoute
+  '/$organization/organization/': typeof OrganizationOrganizationIndexRoute
+  '/$organization/profile/': typeof OrganizationProfileIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -101,6 +141,10 @@ export interface FileRouteTypes {
     | '/employees/'
     | '/organization/'
     | '/profile/'
+    | '/$organization/dashboard/'
+    | '/$organization/employees/'
+    | '/$organization/organization/'
+    | '/$organization/profile/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -111,6 +155,10 @@ export interface FileRouteTypes {
     | '/employees'
     | '/organization'
     | '/profile'
+    | '/$organization/dashboard'
+    | '/$organization/employees'
+    | '/$organization/organization'
+    | '/$organization/profile'
   id:
     | '__root__'
     | '/'
@@ -121,6 +169,10 @@ export interface FileRouteTypes {
     | '/employees/'
     | '/organization/'
     | '/profile/'
+    | '/$organization/dashboard/'
+    | '/$organization/employees/'
+    | '/$organization/organization/'
+    | '/$organization/profile/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -130,6 +182,10 @@ export interface RootRouteChildren {
   EmployeesIndexRoute: typeof EmployeesIndexRoute
   OrganizationIndexRoute: typeof OrganizationIndexRoute
   ProfileIndexRoute: typeof ProfileIndexRoute
+  OrganizationDashboardIndexRoute: typeof OrganizationDashboardIndexRoute
+  OrganizationEmployeesIndexRoute: typeof OrganizationEmployeesIndexRoute
+  OrganizationOrganizationIndexRoute: typeof OrganizationOrganizationIndexRoute
+  OrganizationProfileIndexRoute: typeof OrganizationProfileIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -190,6 +246,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthSignInRouteImport
       parentRoute: typeof AuthRouteRoute
     }
+    '/$organization/profile/': {
+      id: '/$organization/profile/'
+      path: '/$organization/profile'
+      fullPath: '/$organization/profile/'
+      preLoaderRoute: typeof OrganizationProfileIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$organization/organization/': {
+      id: '/$organization/organization/'
+      path: '/$organization/organization'
+      fullPath: '/$organization/organization/'
+      preLoaderRoute: typeof OrganizationOrganizationIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$organization/employees/': {
+      id: '/$organization/employees/'
+      path: '/$organization/employees'
+      fullPath: '/$organization/employees/'
+      preLoaderRoute: typeof OrganizationEmployeesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$organization/dashboard/': {
+      id: '/$organization/dashboard/'
+      path: '/$organization/dashboard'
+      fullPath: '/$organization/dashboard/'
+      preLoaderRoute: typeof OrganizationDashboardIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -214,6 +298,10 @@ const rootRouteChildren: RootRouteChildren = {
   EmployeesIndexRoute: EmployeesIndexRoute,
   OrganizationIndexRoute: OrganizationIndexRoute,
   ProfileIndexRoute: ProfileIndexRoute,
+  OrganizationDashboardIndexRoute: OrganizationDashboardIndexRoute,
+  OrganizationEmployeesIndexRoute: OrganizationEmployeesIndexRoute,
+  OrganizationOrganizationIndexRoute: OrganizationOrganizationIndexRoute,
+  OrganizationProfileIndexRoute: OrganizationProfileIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

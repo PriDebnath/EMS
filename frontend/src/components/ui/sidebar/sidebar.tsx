@@ -5,7 +5,7 @@ import { useNavigate } from "@tanstack/react-router";
 
 import type { Employee } from "@/types";
 
-import {   NAVIGATION_ITEMS } from "./sidebar.constants";
+import {   getNavigationItems } from "./sidebar.constants";
 import { SidebarDesktop } from "./SidebarDesktop";
 import { SidebarTablet } from "./SidebarTablet";
 import { SidebarMobile } from "./SidebarMobile";
@@ -18,7 +18,7 @@ export default function Sidebar() {
 
   const user = parseJwt(token) as Employee;
 
- 
+ let NAVIGATION_ITEMS = getNavigationItems(user)
 const navigationItems = NAVIGATION_ITEMS.filter(item =>
     item.roles.includes(user.role)
 );

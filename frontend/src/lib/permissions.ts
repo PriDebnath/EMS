@@ -1,34 +1,41 @@
 // lib/permissions.ts
 
-import { NAVIGATION_ITEMS } from "@/components/ui/sidebar/sidebar.constants";
-import type { Employee } from "@/types";
+import { getNavigationItems } from "@/components/ui/sidebar/sidebar.constants";
+import type {User } from "@/types";
  
 export function canAccessRoute(
   pathname: string,
-  role: Employee['role']
+  user: User
 ) {
+let NAVIGATION_ITEMS = getNavigationItems(user)
   return NAVIGATION_ITEMS.some((item) => {
-    if (!pathname.startsWith(item.to)) return false;
+    let condition = !pathname.startsWith(item.to)
+    console.log({condition,pathname,i:item.to});
+    
+    if (condition) {
 
-    return item.roles.includes(role);
+      return false;
+    }
+    return item.roles.includes(user.role);
   });
 }
 
-export function getDefaultRoute(role: Employee['role']) {
+export function getDefaultRoute(user: User) {
+  let { organization, role } = user
   switch (role) {
     case "SUPER_ADMIN":
     case "HR_MANAGER":
-      return "/dashboard";
+      return organization ? `/${organization}/dashboard`: "/dashboard";
 
     case "EMPLOYEE":
-      return "/profile";
+        return organization ? `/${organization}/profile`: "/profile";
 
     default:
       return "/auth/sign-in";
   }
 }
 
-export function canCreateEmployee(user: Employee) {
+export function canCreateEmployee(user: User) {
   return (
     user.role === "SUPER_ADMIN" ||
     user.role === "HR_MANAGER"
@@ -36,8 +43,8 @@ export function canCreateEmployee(user: Employee) {
 }
 
 export function canEditEmployee(
-  user: Employee,
-  employee: Employee
+  user: User,
+  employee: User
 ) {
   if (user.role === "SUPER_ADMIN") return true;
 
@@ -46,13 +53,13 @@ export function canEditEmployee(
   return user.id === employee.id;
 }
 
-export function canDeleteEmployee(user: Employee) {
+export function canDeleteEmployee(user: User) {
   return user.role === "SUPER_ADMIN";
 }
 
 export function canAssignRole(
-  user: Employee,
-  role: Employee["role"]
+  user: User,
+  role: User["role"]
 ) {
   if (user.role === "SUPER_ADMIN") return true;
 
@@ -63,6 +70,6 @@ export function canAssignRole(
   return false;
 }
 
-export function canAssignManager(user: Employee) {
+export function canAssignManager(user: User) {
   return user.role === "SUPER_ADMIN";
 }

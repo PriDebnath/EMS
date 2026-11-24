@@ -1,4 +1,9 @@
-export const roles = [ "SUPER_ADMIN" , "HR_MANAGER", "EMPLOYEE"] as const
+export const roles = [
+     "SUPER_ADMIN" , 
+     "ORGANIZATION_ADMIN" , 
+     "HR_MANAGER", 
+     "EMPLOYEE",
+    ] as const
 
 export type Role = (typeof roles)[number];
 
@@ -13,6 +18,7 @@ export type Employee = {
     email: string;
     password: string;
     phone: string | null;
+    organization: string | null;
     department: string | null;
     designation: string | null;
     salary: number | null;
@@ -25,5 +31,7 @@ export type Employee = {
     updatedAt: Date;
     deletedAt: Date | null;
 }
+
+export type User  = Employee
 
 export type UpdateEmployee =Partial<Employee>
