@@ -1,16 +1,58 @@
-
 services:
   db: # run postgres container on port 5432
     image: postgres:16
-    container_name: playstack-assessment-postgres-db-container
+    # image: postgis/postgis:17-3.5
+    container_name: ems-postgis-db-container
     restart: unless-stopped
-    environment: 
+
+    environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: password
       POSTGRES_DB: postgres-db
     ports: 
       - "5432:5432"
     volumes: # map volume to /var/lib/postgresql/data
-      - playstack-assessment-data:/var/lib/postgresql/data
-volumes: # create volume
-  playstack-assessment-data:
+      - ems-data:/var/lib/postgresql/data
+
+  api:
+    build: .
+    container_name: ems-api-container
+    restart: unless-stopped
+
+    ports:
+      - "8000:8000"
+
+    env_file:
+      - .env
+
+    command: npm start
+
+    depends_on:
+      - db
+
+  drizzle-gateway:
+    image: ghcr.io/drizzle-team/gateway:latest
+    container_name: ems-drizzle-gateway
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:4983:4983"
+
+    env_file:
+      - .env
+
+    environment:
+      MASTERPASS: ${MASTERPASS}
+
+    volumes:
+      - drizzle-gateway-data:/app
+
+    depends_on:
+      - db
+
+    networks:
+      - default
+
+volumes:
+  ems-data:
+  drizzle-gateway-data:
