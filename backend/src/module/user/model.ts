@@ -12,74 +12,69 @@ import {
   index,
   AnyPgColumn,
 } from "drizzle-orm/pg-core";
+import { organizationTable } from "../organization/model";
 
-export const employeeRoleEnum = pgEnum("employee_role", [
+export const userRole = [
   "SUPER_ADMIN",
+  "ORGANIZATION_ADMIN",
   "HR_MANAGER",
   "EMPLOYEE",
-]);
+] as const
+export const userRoleEnum = pgEnum("user_role", userRole);
 
-export const employeeStatusEnum = pgEnum("employee_status", [
+export const userStatus = [
   "ACTIVE",
   "INACTIVE",
-]);
+  "REVIEW",
+  "BLOCKED",
+] as const
+export const userStatusEnum = pgEnum("user_status", userStatus);
 
-
-export const employees = pgTable(
-  "employees",
+export const userTable = pgTable(
+  "user",
   {
     id: serial().primaryKey(),
-
-    employeeId: varchar({ length: 20 }).notNull(),
-
     name: varchar({ length: 120 }).notNull(),
-
-    email: varchar({ length: 255 }).notNull(),
-
+    email: varchar({ length: 255 }).unique().notNull(),
     password: text().notNull(),
-
     phone: varchar({ length: 20 }),
-
     department: varchar({ length: 100 }),
-
     designation: varchar({ length: 100 }),
-
     salary: integer(),
-
     joiningDate: timestamp(),
-
-    status: employeeStatusEnum("status")
+    status: userStatusEnum("status")
       .default("ACTIVE")
       .notNull(),
-
-    role: employeeRoleEnum("role")
+    role: userRoleEnum("role")
       .default("EMPLOYEE")
       .notNull(),
 
     managerId: integer().references(
-      (): AnyPgColumn => employees.id,
+      (): AnyPgColumn => userTable.id,
+      {
+        onDelete: "set null",
+      }
+    ),
+    organizationId: integer().references(
+      (): AnyPgColumn => organizationTable.id,
       {
         onDelete: "set null",
       }
     ),
 
     profileImage: text(),
-
     createdAt: timestamp()
       .defaultNow()
       .notNull(),
-
     updatedAt: timestamp()
       .defaultNow()
       .$onUpdate(() => new Date())
       .notNull(),
-
     deletedAt: timestamp(),
   },
   (table) => [
-    uniqueIndex("employees_employee_id_unique").on(table.employeeId),
-    uniqueIndex("employees_email_unique").on(table.email),
-
-    index("employees_manager_idx").on(table.managerId),
+    // uniqueIndex("users_user_id_unique").on(table.userId),
+    // uniqueIndex("users_email_unique").on(table.email),
+    // index("users_manager_idx").on(table.managerId),
   ]
 );

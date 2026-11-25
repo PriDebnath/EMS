@@ -1,10 +1,10 @@
 import { Router } from "express";
 import {
-  getEmployeesController,
-  getEmployeeController,
-  createEmployeeController,
-  updateEmployeeController,
-  deleteEmployeeController,
+  getUsersController,
+  getUserController,
+  createUserController,
+  updateUserController,
+  deleteUserController,
   getDashboardStatsController,
   getOrganizationTreeController,
 } from "./controller";
@@ -13,9 +13,9 @@ import { validateJwt } from "../../middleware/validate-jwt";
 const router = Router();
 /**
  * @swagger
- * /api/employees/stats:
+ * /api/users/stats:
  *   get:
- *     summary: Get all employees stat
+ *     summary: Get all users stat
  *     responses:
  *       200:
  *         description: Success
@@ -24,9 +24,9 @@ router.get("/stats", validateJwt, getDashboardStatsController);
 
 /**
  * @swagger
- * /api/employees/tree:
+ * /api/users/tree:
  *   get:
- *     summary: Get all employees stat
+ *     summary: Get all users stat
  *     responses:
  *       200:
  *         description: Success
@@ -40,58 +40,58 @@ router.get(
 
 /**
  * @swagger
- * /api/employees:
+ * /api/users:
  *   get:
- *     summary: Get all employees
+ *     summary: Get all users
  *     responses:
  *       200:
  *         description: Success
  */
-router.get("/", validateJwt, getEmployeesController);
+router.get("/", validateJwt, getUserController);
 
 /**
  * @swagger
- * /api/employees/{id}:
+ * /api/users/{id}:
  *   get:
- *     summary: Get employee by id
+ *     summary: Get user by id
  *     responses:
  *       200:
  *         description: Success
  */
-router.get("/:id", validateJwt, getEmployeeController);
+router.get("/:id", validateJwt, getUserController);
 
 /**
  * @swagger
- * /api/employees:
+ * /api/users:
  *   post:
- *     summary: Create employee
+ *     summary: Create user
  *     responses:
  *       201:
  *         description: Created
  */
-router.post("/", validateJwt, createEmployeeController);
+router.post("/", validateJwt, createUserController);
 
 /**
  * @swagger
- * /api/employees/{id}:
+ * /api/users/{id}:
  *   put:
- *     summary: Update employee
+ *     summary: Update user
  *     responses:
  *       200:
  *         description: Updated
  */
-router.put("/:id", validateJwt, updateEmployeeController);
+router.put("/:id", validateJwt, updateUserController);
 
 /**
  * @swagger
- * /api/employees/{id}:
+ * /api/users/{id}:
  *   delete:
- *     summary: Soft delete employee
+ *     summary: Soft delete user
  *     responses:
  *       200:
  *         description: Deleted
  */
-router.delete("/:id", validateJwt, deleteEmployeeController);
+router.delete("/:id", validateJwt, deleteUserController);
 
 
 

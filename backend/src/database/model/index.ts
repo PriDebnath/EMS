@@ -1,18 +1,27 @@
 
 import {
-  employees,
-  employeeRoleEnum,
-  employeeStatusEnum,
-} from "../../module/employe/model";
+  userTable,
+  userRoleEnum,
+  userStatusEnum,
+} from "../../module/user/model";
+
+import {
+  organizationTable,
+  organizationStatusEnum,
+} from "../../module/organization/model";
 
 export const table = {
-  employees,
+  userTable,
+  organizationTable,
 } as const;
 
 export type Table = typeof table;
 
 export {
-  employees,
-  employeeRoleEnum,
-  employeeStatusEnum,
+  userTable,
+  userRoleEnum,
+  userStatusEnum,
+
+  organizationTable,
+  organizationStatusEnum,
 };// drizzle look at it to maintain migration

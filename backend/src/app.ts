@@ -2,11 +2,11 @@ import cors from "cors"
 import swaggerUi from "swagger-ui-express"
 import express, { Express,  } from "express"
 import { logger } from "./utils/config/logger.config";
+import { router as routerUser} from "./module/user/router";
 import { router as routerAuth } from "./module/auth/router";
-import { router as routerEmployees} from "./module/employe/router";
-import { router as routerOrganization} from "./module/organization/router";
 import { swaggerUiApp } from "./utils/config/swagger.config";
 import {  rateLimit } from "./utils/config/rate-limiter.config";
+import { router as routerOrganization} from "./module/organization/router";
 
 const app: Express = express()
 
@@ -20,7 +20,7 @@ app.use("/docs", swaggerUi.serve, swaggerUiApp);
 
 // Routers
 app.use("/api/auth", routerAuth);
-app.use("/api/employees", routerEmployees);
+app.use("/api/user", routerUser);
 app.use("/api/organization", routerOrganization);
 
 

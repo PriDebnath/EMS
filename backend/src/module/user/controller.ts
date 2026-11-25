@@ -1,31 +1,31 @@
 import { Request, Response } from "express";
 import { errorHandler } from "../../utils/error-handler";
 import {
-  getEmployees,
-  getEmployeeById,
-  createEmployee,
-  updateEmployee,
-  deleteEmployee,
+  getUser,
+  getUserById,
+  createUser,
+  updateUser,
+  deleteUser,
   getDashboardStats,
   getOrganizationTree,
 } from "./service";
-import { createEmployeeSchema, getEmployeesSchema, updateEmployeeSchema } from "./schema";
+import { createUserSchema, getUserSchema, updateUserSchema } from "./schema";
 
-export const getEmployeesController =
+export const getUsersController =
   async (
     req: Request,
     res: Response
   ) => {
     try {
       const query =
-        await getEmployeesSchema.parseAsync(
+        await getUserSchema.parseAsync(
           req.query
         );
 
-      const employees =
-        await getEmployees(query);
+      const users =
+        await getUser(query);
 
-      res.json(employees);
+      res.json(users);
     } catch (error) {
       errorHandler({
         response: res,
@@ -34,56 +34,56 @@ export const getEmployeesController =
     }
   };
 
-export const getEmployeeController = async (
+export const getUserController = async (
   req: Request,
   res: Response
 ) => {
   try {
-    const employee = await getEmployeeById(Number(req.params.id));
-    res.status(200).json(employee);
+    const user = await getUserById(Number(req.params.id));
+    res.status(200).json(user);
   } catch (error) {
     errorHandler({ response: res, error });
   }
 };
 
-export const createEmployeeController = async (
+export const createUserController = async (
   req: Request,
   res: Response
 ) => {
   try {
-    const body =await createEmployeeSchema.parseAsync(req.body);
-    const employee = await createEmployee(body);
-    res.status(201).json(employee);
+    const body =await createUserSchema.parseAsync(req.body);
+    const user = await createUser(body);
+    res.status(201).json(user);
   } catch (error) {
     errorHandler({ response: res, error });
   }
 };
 
-export const updateEmployeeController = async (
+export const updateUserController = async (
   req: Request,
   res: Response
 ) => {
   try {
-    const body = await updateEmployeeSchema.parseAsync(req.body);
-    const employee = await updateEmployee(
+    const body = await updateUserSchema.parseAsync(req.body);
+    const user = await updateUser(
       Number(req.params.id),
       body
     );
 
-    res.status(200).json(employee);
+    res.status(200).json(user);
   } catch (error) {
     errorHandler({ response: res, error });
   }
 };
-export const deleteEmployeeController = async (
+export const deleteUserController = async (
   req: Request,
   res: Response
 ) => {
   try {
-    await deleteEmployee(Number(req.params.id));
+    await deleteUser(Number(req.params.id));
 
     res.status(200).json({
-      message: "Employee deleted successfully",
+      message: "User deleted successfully",
     });
   } catch (error) {
     errorHandler({ response: res, error });

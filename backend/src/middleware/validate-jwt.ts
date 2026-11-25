@@ -1,6 +1,6 @@
 import jwt from "jsonwebtoken"
 import { Request, Response, NextFunction } from "express"
-import {  EmployeeDetail, employeeRequestSchema } from "../module/employe/schema"
+import {  UserDetail, userRequestSchema } from "../module/user/schema"
 import { JWT_KEY } from "../utils/jwt"
 
 export const validateJwt =async (req: Request, res: Response, nextFunction:NextFunction)=>{
@@ -8,8 +8,8 @@ export const validateJwt =async (req: Request, res: Response, nextFunction:NextF
         const fullValue =req.headers.authorization // Bearer pri
         const token = fullValue?.replace("Bearer ", "")        
         const decoded =  jwt.verify(token!, JWT_KEY)
-        const user  = await  employeeRequestSchema.parseAsync(decoded)
-        req.user = user  as EmployeeDetail
+        const user  = await  userRequestSchema.parseAsync(decoded)
+        req.user = user  as UserDetail
         nextFunction()
     } catch (error) {                
         res.status(401).json({error: "No token"})
