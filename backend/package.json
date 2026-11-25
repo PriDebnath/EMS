@@ -6,6 +6,7 @@
     "build": "tsc",
     "start": "node dist/server.js",
     "docker:up": "docker compose up",
+   "docker:dev:up": "docker compose -f docker-compose.dev.yaml up",
     "docker:down": "docker compose down -v",
     "db:generate": "npx drizzle-kit generate --config=./src/drizzle.config.ts",
     "db:migrate": "ts-node --files src/database/migrate.ts",

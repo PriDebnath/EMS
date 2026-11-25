@@ -3,10 +3,10 @@ import { and, count, eq, isNotNull, isNull, sql } from "drizzle-orm";
 import { db } from "../../database/connection";
 
 export async function getOrganizationTree() {
-  const employees =
-    await db.query.employees.findMany({
+  const users =
+    await db.query.userTable.findMany({
       where: isNull(
-        table.employees.deletedAt
+        table.userTable.deletedAt
       ),
     });
 
@@ -15,24 +15,24 @@ export async function getOrganizationTree() {
     any
   >();
 
-  for (const employee of employees) {
-    map.set(employee.id, {
-      ...employee,
+  for (const u of users) {
+    map.set(u.id, {
+      ...u,
       children: [],
     });
   }
 
   const roots: any[] = [];
 
-  for (const employee of employees) {
-    const node = map.get(employee.id);
+  for (const u of users) {
+    const node = map.get(u.id);
 
     if (
-      employee.managerId &&
-      map.has(employee.managerId)
+      u.managerId &&
+      map.has(u.managerId)
     ) {
       map
-        .get(employee.managerId)
+        .get(u.managerId)
         .children.push(node);
     } else {
       roots.push(node);
