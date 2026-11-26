@@ -10,7 +10,7 @@ export type DashboardStats = {
 };
 
 export const getDashboardStats = () =>
-  apiClient<DashboardStats>("/api/employees/stats");
+  apiClient<DashboardStats>("/api/user/stats");
 
 export const useDashboardStats = () => {
   const query = useQuery({

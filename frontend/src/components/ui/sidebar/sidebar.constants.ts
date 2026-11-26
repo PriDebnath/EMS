@@ -1,6 +1,6 @@
 // sidebar.constants.ts
 
-import { Home, Users, GitBranch, UserIcon, type LucideIcon } from "lucide-react";
+import { Home, Users, GitBranch, UserIcon, type LucideIcon, Building2 } from "lucide-react";
 import type { Employee, User } from "@/types";
 import type { NavigationItem } from "./types";
 export const getNavigationItems = (user: User) => {
@@ -10,25 +10,31 @@ export const getNavigationItems = (user: User) => {
       label: "Dashboard",
       to: organization ? `/${organization}/dashboard` : "/dashboard",
       icon: Home,
-      roles: ["SUPER_ADMIN", "HR_MANAGER"],
+      roles: ["SUPER_ADMIN","ORGANIZATION_ADMIN" ,"HR_MANAGER"],
+    },
+        {
+      label: "Organization Management",
+      to: "/organization",
+      icon: Building2,
+      roles: ["SUPER_ADMIN", ],
     },
     {
       label: "Employee Management",
       to: organization ? `/${organization}/employees` : "/employees",
       icon: Users,
-      roles: ["SUPER_ADMIN", "HR_MANAGER"],
+      roles: ["ORGANIZATION_ADMIN", "HR_MANAGER"],
     },
     {
       label: "Organizational Hierarchy",
       to: organization ? `/${organization}/organization` : "/organization",
       icon: GitBranch,
-      roles: ["SUPER_ADMIN", "HR_MANAGER"],
+      roles: ["ORGANIZATION_ADMIN", "HR_MANAGER"],
     },
     {
       label: "Profile",
       to: organization ? `/${organization}/profile` : "/profile",
       icon: UserIcon,
-      roles: ["SUPER_ADMIN", "HR_MANAGER", "EMPLOYEE"],
+      roles: ["SUPER_ADMIN","ORGANIZATION_ADMIN", "HR_MANAGER", "EMPLOYEE"],
     },
   ]
 

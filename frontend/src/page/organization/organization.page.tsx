@@ -26,12 +26,12 @@ export default function OrganizationPage() {
  
   
 
-  const {
-    nodes,
-    edges,
-    isPending,
-    refetch,
-  } = useOrganizationTree( );
+  // const {
+  //   nodes,
+  //   edges,
+  //   isPending,
+  //   refetch,
+  // } = useOrganizationTree( );
 
  
 
@@ -54,9 +54,10 @@ export default function OrganizationPage() {
           <div className="flex gap-2">
             <Button
               variant="outline"
-              onClick={() =>
-                refetch()
-              }
+              disabled
+              // onClick={() =>
+              //   refetch()
+              // }
             >
               <RefreshCw className="mr-2 size-4" />
 
@@ -65,7 +66,7 @@ export default function OrganizationPage() {
           </div>
         </div>
 
-        <Card className="   p-0">
+        {/* <Card className="   p-0">
           <CardContent className="p-0">
             {isPending ? (
               <div className="flex h-80 items-center justify-center">
@@ -78,7 +79,7 @@ export default function OrganizationPage() {
               />
             )}
           </CardContent>
-        </Card>
+        </Card> */}
       </div>
  
     </>

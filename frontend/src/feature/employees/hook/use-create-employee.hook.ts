@@ -7,7 +7,7 @@ import type { Employee } from "@/types";
 type  CreateEmployee = Omit<Employee, 'id' |"password" |"createdAt"| "updatedAt"|"deletedAt">
 
 const createEmployee = (body: CreateEmployee) =>
-  apiClient<CreateEmployee>("/api/employees", {
+  apiClient<CreateEmployee>("/api/user", {
     method: "POST",
     body: JSON.stringify(body),
   });

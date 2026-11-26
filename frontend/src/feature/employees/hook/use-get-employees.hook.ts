@@ -38,7 +38,7 @@ export const getEmployees = (
       totalPages: number;
     };
   }>(
-    `/api/employees?${params.toString()}`
+    `/api/user?${params.toString()}`
   );
 };
 export function useGetEmployees(

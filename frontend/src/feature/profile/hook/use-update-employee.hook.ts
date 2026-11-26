@@ -11,7 +11,7 @@ type Params = {
 };
 
 const updateEmployee = ({ id, body }: Params) =>
-  apiClient<Employee>(`/api/employees/${id}`, {
+  apiClient<Employee>(`/api/user/${id}`, {
     method: "PUT",
     body: JSON.stringify(body),
   });
@@ -25,8 +25,8 @@ export const useUpdateEmployee = () => {
 
       toast.promise(promise, {
         ...toastConfig,
-        loading: "Updating employee...",
-        success: "Employee updated successfully",
+        loading: "Updating user...",
+        success: "User updated successfully",
         error: (err: any) =>
           err?.message || "Something went wrong",
       });

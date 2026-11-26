@@ -5,7 +5,7 @@ import { apiClient } from "@/lib/apiClient";
 import { toastConfig } from "@/components/ui/sonner";
 
 const deleteEmployee = (id: number) =>
-  apiClient(`/api/employees/${id}`, {
+  apiClient(`/api/user/${id}`, {
     method: "DELETE",
   });
 

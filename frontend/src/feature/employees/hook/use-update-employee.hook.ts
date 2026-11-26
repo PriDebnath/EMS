@@ -11,7 +11,7 @@ type Params = {
 };
 
 const updateEmployee = ({ id, body }: Params) =>
-  apiClient<Employee>(`/api/employees/${id}`, {
+  apiClient<Employee>(`/api/user/${id}`, {
     method: "PUT",
     body: JSON.stringify(body),
   });

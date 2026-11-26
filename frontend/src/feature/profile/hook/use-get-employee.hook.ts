@@ -3,7 +3,7 @@ import { apiClient } from "@/lib/apiClient";
 import type { Employee } from "@/types";
 
 const getEmployee = (id: number) =>
-  apiClient<Employee>(`/api/employees/${id}`);
+  apiClient<Employee>(`/api/user/${id}`);
 
 export const useGetEmployee = (id: number) => {
   const query = useQuery({

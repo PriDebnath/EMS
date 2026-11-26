@@ -32,7 +32,6 @@ export const signInController = async (req: Request, res: Response) => {
                 const { password, ...user } = existingUser
                 const token = jwt.sign({
                     ...user,
-                    organization: 'bacj'
                 }, JWT_KEY, {
                     expiresIn: 7 * 24 * 60 * 60 // seconds
                 })
