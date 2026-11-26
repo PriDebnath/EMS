@@ -21,14 +21,15 @@ let NAVIGATION_ITEMS = getNavigationItems(user)
 }
 
 export function getDefaultRoute(user: User) {
-  let { organization, role } = user
+  let { organizationId, role } = user
   switch (role) {
     case "SUPER_ADMIN":
+    case "ORGANIZATION_ADMIN":
     case "HR_MANAGER":
-      return organization ? `/${organization}/dashboard`: "/dashboard";
+      return organizationId ? `/${organizationId}/dashboard`: "/dashboard";
 
     case "EMPLOYEE":
-        return organization ? `/${organization}/profile`: "/profile";
+        return organizationId ? `/${organizationId}/profile`: "/profile";
 
     default:
       return "/auth/sign-in";
@@ -38,7 +39,8 @@ export function getDefaultRoute(user: User) {
 export function canCreateEmployee(user: User) {
   return (
     user.role === "SUPER_ADMIN" ||
-    user.role === "HR_MANAGER"
+    user.role === "HR_MANAGER" ||
+    user.role === 'ORGANIZATION_ADMIN'
   );
 }
 

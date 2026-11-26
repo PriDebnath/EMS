@@ -4,11 +4,11 @@ import { Home, Users, GitBranch, UserIcon, type LucideIcon, Building2 } from "lu
 import type { Employee, User } from "@/types";
 import type { NavigationItem } from "./types";
 export const getNavigationItems = (user: User) => {
-  let { organization } = user
+  let { organizationId } = user
   const NAVIGATION_ITEMS: NavigationItem[] = [
     {
       label: "Dashboard",
-      to: organization ? `/${organization}/dashboard` : "/dashboard",
+      to: organizationId ? `/${organizationId}/dashboard` : "/dashboard",
       icon: Home,
       roles: ["SUPER_ADMIN","ORGANIZATION_ADMIN" ,"HR_MANAGER"],
     },
@@ -20,19 +20,19 @@ export const getNavigationItems = (user: User) => {
     },
     {
       label: "Employee Management",
-      to: organization ? `/${organization}/employees` : "/employees",
+      to: organizationId ? `/${organizationId}/employees` : "/employees",
       icon: Users,
       roles: ["ORGANIZATION_ADMIN", "HR_MANAGER"],
     },
     {
       label: "Organizational Hierarchy",
-      to: organization ? `/${organization}/organization` : "/organization",
+      to: organizationId ? `/${organizationId}/organization` : "/organization",
       icon: GitBranch,
       roles: ["ORGANIZATION_ADMIN", "HR_MANAGER"],
     },
     {
       label: "Profile",
-      to: organization ? `/${organization}/profile` : "/profile",
+      to: organizationId ? `/${organizationId}/profile` : "/profile",
       icon: UserIcon,
       roles: ["SUPER_ADMIN","ORGANIZATION_ADMIN", "HR_MANAGER", "EMPLOYEE"],
     },

@@ -18,7 +18,7 @@ export type Employee = {
     email: string;
     password: string;
     phone: string | null;
-    organization: string | null;
+    organizationId: string | null;
     department: string | null;
     designation: string | null;
     salary: number | null;

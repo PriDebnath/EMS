@@ -64,6 +64,7 @@ export type EmployeeFilters = {
   limit: number;
   search: string;
   department?: string;
+  organizationId?: string | undefined;
   role?: string;
   status?: string;
   sortBy: "name" | "joiningDate";

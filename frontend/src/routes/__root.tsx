@@ -67,6 +67,8 @@ user={
   ...user,
   // organization: 'or'
 }
+console.log({user});
+
       if (!user) {
         clearToken();
         navigate({ to: "/auth/sign-in" });
@@ -75,9 +77,11 @@ user={
 
       if (!canAccessRoute(pathname, user)) {
         toast.error("You don't have permission to access this page.", toastConfig);
+let route =  getDefaultRoute(user)
+console.log({route});
 
         navigate({
-          to: getDefaultRoute(user),
+          to: route
         });
 
         return;

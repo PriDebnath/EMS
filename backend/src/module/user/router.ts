@@ -47,7 +47,7 @@ router.get(
  *       200:
  *         description: Success
  */
-router.get("/", validateJwt, getUserController);
+router.get("/", validateJwt, getUsersController);
 
 /**
  * @swagger

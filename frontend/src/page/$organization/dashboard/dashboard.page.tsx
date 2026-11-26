@@ -11,12 +11,14 @@ import { useDashboardStats } from "@/feature/dashboard/hook/use-get-employees-st
 
 function DashboardPage() {
   const { stats } = useDashboardStats();
+console.log({stats});
+
 
 const cards: DashboardCard[] = [
   {
     id: "employees",
     title: "Total Employees",
-    value: stats?.totalEmployees ?? 0,
+    value: stats?.totalUser ?? 0,
     description: "Across all departments",
     icon: Users,
     color: "blue",
@@ -24,7 +26,7 @@ const cards: DashboardCard[] = [
   {
     id: "active",
     title: "Active Employees",
-    value: stats?.activeEmployees ?? 0,
+    value: stats?.activeUser ?? 0,
     description: "Currently working",
     icon: UserCheck,
     color: "green",
@@ -32,7 +34,7 @@ const cards: DashboardCard[] = [
   {
     id: "inactive",
     title: "Inactive Employees",
-    value: stats?.inactiveEmployees ?? 0,
+    value: stats?.inactiveUser ?? 0,
     description: "On leave or resigned",
     icon: UserX,
     color: "red",

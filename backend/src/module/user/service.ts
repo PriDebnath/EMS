@@ -3,21 +3,58 @@ import { CreateUser, GetUserSchema } from "./schema";
 import { table } from "../../database/model";
 import { and, asc, count, desc, eq, ilike, isNotNull, isNull, or, sql } from "drizzle-orm";
 import { db } from "../../database/connection";
+import { createOrganization } from "../organization/service";
 
 export const createUser = async (param: CreateUser) => {
   const hashedPassword = await bcryptjs.hash(param.password, 8);
 
-  const [newUser] = await db
-    .insert(table.userTable)
-    .values({
+  await db.transaction(async (tx) => {
+    let organizationId = param.organizationId
+
+    let notSuperAdmin = (
+      param.role == 'HR_MANAGER'
+      || param.role == 'EMPLOYEE'
+    )
+    if (notSuperAdmin && !organizationId) {
+      throw new Error(
+        "organization id is required for "
+        + "HR_MANAGER"
+        + ' and '
+        + "EMPLOYEE"
+      )
+    }
+
+    if (param.role == 'ORGANIZATION_ADMIN') {
+      let [o] = await createOrganization({
+        name: param?.name ? param?.name + " organization" : "Default organization",
+        status: 'REVIEW'
+      })
+      organizationId = o.id
+    }
+
+
+    let values = {
       ...param,
       password: hashedPassword,
-    })
-    .returning();
+    }
+    if (param.role != 'SUPER_ADMIN') {
+      values = {
+        ...values,
+        organizationId
+      }
+    }
+    const [newUser] = await db
+      .insert(table.userTable)
+      .values(values)
+      .returning();
+    const { password, ...user } = newUser;
 
-  const { password, ...user } = newUser;
+    return user;
+  })
 
-  return user;
+
+
+
 };
 
 export const getUserByEmail = async (email: string) => {
@@ -48,6 +85,7 @@ export async function getUser({
   limit,
   search,
   department,
+  organizationId,
   role,
   status,
   sortBy,
@@ -80,7 +118,7 @@ export async function getUser({
 
   if (role) {
     where.push(
-  sql`${table.userTable.role}::text ILIKE ${`%${role}%`}`
+      sql`${table.userTable.role}::text ILIKE ${`%${role}%`}`
     );
   }
 
@@ -89,6 +127,15 @@ export async function getUser({
       eq(
         table.userTable.status,
         status
+      )
+    );
+  }
+  
+  if (organizationId) {
+    where.push(
+      eq(
+        table.userTable.organizationId,
+       parseInt (organizationId)
       )
     );
   }
@@ -174,32 +221,67 @@ export const deleteUser = async (id: number) => {
   return user;
 };
 
+export async function getDashboardStats(userId: number) {
+  const user = await getUserById(userId);
+  if (!user) {
+    throw new Error("User not found");
+  }
+  if (!user.organizationId) {
+    return {
+      totalUser: 0,
+      activeUser: 0,
+      inactiveUser: 0,
+      departmentCount: 0,
+    };
+  }
 
-export async function getDashboardStats() {
+  const organizationFilter = eq(
+    table.userTable.organizationId,
+    user.organizationId
+  );
+
   const [
     totalUser,
     activeUser,
     inactiveUser,
     departments,
   ] = await Promise.all([
-    db.select({ count: count() }).from(table.userTable),
+    db
+      .select({ count: count() })
+      .from(table.userTable)
+      .where(organizationFilter),
 
     db
       .select({ count: count() })
       .from(table.userTable)
-      .where(eq(table.userTable.status, "ACTIVE")),
+      .where(
+        and(
+          organizationFilter,
+          eq(table.userTable.status, "ACTIVE")
+        )
+      ),
 
     db
       .select({ count: count() })
       .from(table.userTable)
-      .where(eq(table.userTable.status, "INACTIVE")),
+      .where(
+        and(
+          organizationFilter,
+          eq(table.userTable.status, "INACTIVE")
+        )
+      ),
 
     db
       .select({
         count: sql<number>`COUNT(DISTINCT ${table.userTable.department})`,
       })
       .from(table.userTable)
-      .where(isNotNull(table.userTable.department))
+      .where(
+        and(
+          organizationFilter,
+          isNotNull(table.userTable.department)
+        )
+      ),
   ]);
 
   return {

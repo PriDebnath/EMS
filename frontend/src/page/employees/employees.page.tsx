@@ -25,6 +25,7 @@ const initialFilter: EmployeeFilters = {
   limit: 10,
   search: "",
   department: "",
+  organizationId: "",
   role: "",
   status: "",
   sortBy: "name",
@@ -53,7 +54,13 @@ const statusOptions = [
 ];
 
 export default function EmployeesPage() {
-  const [filters, setFilters] = useState(initialFilter);
+    const { token } = useAuthStore();
+  const user: Employee = parseJwt(token);
+
+  const [filters, setFilters] = useState({
+    ...initialFilter,
+    organizationId: user?.organizationId?? undefined,
+  });
   const [sorting, setSorting] = useState<SortingState>([]);
 
   const [selectedEmployee, setSelectedEmployee] =
@@ -64,8 +71,6 @@ export default function EmployeesPage() {
     delete: false,
   });
 
-  const { token } = useAuthStore();
-  const user: Employee = parseJwt(token);
 
   const { data, isPending } = useGetEmployees(filters);
 

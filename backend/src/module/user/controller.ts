@@ -96,7 +96,11 @@ export const getDashboardStatsController = async (
   res: Response
 ) => {
   try {
-    const stats = await getDashboardStats();
+    let userId = req?.user?.id
+    if(!userId){
+     return res.status(401).json({error: "User is required"})
+    }
+    const stats = await getDashboardStats(userId);
     res.status(200).json(stats);
   } catch (error) {
     errorHandler({

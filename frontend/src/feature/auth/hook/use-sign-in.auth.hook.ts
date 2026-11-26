@@ -6,6 +6,7 @@ import { toastConfig } from "@/components/ui/sonner";
 import { useAuthStore } from "@/store/auth.store";
 import type { Employee } from "@/types";
 import { parseJwt } from "@/lib/utils";
+import { canAccessRoute, getDefaultRoute } from "@/lib/permissions";
 
 export type SignInParam = { email: string; password: string }
 
@@ -33,14 +34,15 @@ export const useAuthSignIn = () => {
     onSuccess: (data) => {
       setToken(data.token);
       let user: Employee = parseJwt(data?.token)
-      // setTimeout(() => {
-              if (user?.role === "EMPLOYEE") {
-        navigate({ to: "/profile" });
-      } else {
-        navigate({ to: "/dashboard" });
-      }
-      // }, 1000);
-
+      //  if (!canAccessRoute(pathname, user)) {
+        //  toast.error("You don't have permission to access this page.", toastConfig);
+ let route =  getDefaultRoute(user)
+//  console.log({route});
+         navigate({
+           to: route
+         });
+      //    return;
+      //  }
     },
     onError: (error) => {      
       // toast.error(

@@ -38,10 +38,8 @@ export const getUserSchema = z.object({
   search: z.string().optional(),
 
   department: z.string().optional(),
-
-  role: z
-    .enum(userRole)
-    .optional(),
+organizationId: z.coerce.string().optional(),
+  role: z  .enum(userRole) .optional(),
 
   status: z
     .enum(userStatus)

@@ -10,8 +10,11 @@ export const getOrganizationTreeController =
     res: Response
   ) => {
     try {
-      const tree =  await getOrganizationTree();
-
+          let userId = req?.user?.id
+    if(!userId){
+     return res.status(401).json({error: "User is required"})
+    }
+      const tree =  await getOrganizationTree(userId);
       res.status(200).json(tree);
     } catch (error) {
       errorHandler({

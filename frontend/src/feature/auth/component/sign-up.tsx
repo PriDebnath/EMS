@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils"
 import { memo, useState } from "react"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
-import { useForm, Controller } from "react-hook-form"
+import { useForm, Controller, useWatch } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Eye, EyeOff, Loader, Loader2 } from "lucide-react"
 import { useAuthSignUp } from "@/feature/auth/hook/use-sign-up.auth.hook"
@@ -20,6 +20,7 @@ import { roles, type Employee } from "@/types"
 
 const formSchema = z.object({
   employeeId: z.string().min(3, "Minimum 3 characters"),
+  organizationId: z.number().default(1),
   name: z.string().min(3, "Minimum 3 characters"),
   email: z.string().email("Invalid email"),
   password: z.string().min(4, "Minimum 4 characters"),
@@ -33,12 +34,18 @@ function SignUp() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       employeeId: "EMP-",
+      organizationId: 1,
       name: "",
       email: "",
       password: "",
       role: "SUPER_ADMIN" as const,
     },
   })
+
+  const selectedRole = useWatch({
+  control: form.control,
+  name: "role",
+})
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     signUp(values)
@@ -90,8 +97,40 @@ function SignUp() {
             </Field>
           )}
         />
-
-        <Controller
+        {
+  (
+    selectedRole==  'HR_MANAGER'
+    || selectedRole==   'EMPLOYEE'
+  ) &&(
+     <Controller
+          name="organizationId"
+          control={form.control}
+          render={({ field, fieldState }) => (
+            <Field data-invalid={fieldState.invalid}>
+              <FieldLabel htmlFor={field.name} className="capitalize">
+                {field.name}
+              </FieldLabel>
+              <Input
+                {...field}
+                id={field.name}
+                aria-invalid={fieldState.invalid}
+                placeholder={`Enter ${field.name} here...`}
+                autoComplete="on"
+              />
+              {fieldState.invalid && (
+                <FieldError errors={[fieldState.error]} />
+              )}
+            </Field>
+          )}
+        />
+  )
+}
+{
+  (
+    selectedRole == 'EMPLOYEE'
+    || selectedRole==  'HR_MANAGER'
+  ) &&(
+     <Controller
           name="employeeId"
           control={form.control}
           render={({ field, fieldState }) => (
@@ -112,6 +151,9 @@ function SignUp() {
             </Field>
           )}
         />
+  )
+}
+      
         <Controller
           name="name"
           control={form.control}
