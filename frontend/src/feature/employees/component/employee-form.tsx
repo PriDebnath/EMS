@@ -9,7 +9,14 @@ import { useCreateEmployee } from "../hook/use-create-employee.hook";
 import { useUpdateEmployee } from "../hook/use-update-employee.hook";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
+import { useAuthStore } from "@/store/auth.store";
+import { parseJwt } from "@/lib/utils";
 
+let images = [
+    "https://plus.unsplash.com/premium_photo-1769839239459-25501472f308?q=80&w=772&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+'https://plus.unsplash.com/premium_photo-1731499365452-6b8dc111229a?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+'https://unsplash.com/photos/a-woman-with-long-dark-hair-wearing-a-t-shirt-with-a-dog-on-it-FPe_y_3xSP0'
+]
 
 type Props = {
     employee?: Employee | null;
@@ -25,6 +32,8 @@ export function EmployeeForm({
     onSuccess,
 }: Props) {
     const isEdit = !!employee;
+    const { token } = useAuthStore();
+  const creator: Employee = parseJwt(token);
 
     const { createEmployee, isPending: creating } =
         useCreateEmployee();
@@ -42,13 +51,14 @@ export function EmployeeForm({
             phone: "9876543210",
             password: "password",
             department: "Engineering",
+            organizationId: creator?.organizationId,
             designation: "SDE",
             salary: 30000,
             joiningDate: new Date(),
             status: "ACTIVE" as const,
             role: "EMPLOYEE" as const,
             managerId: null,
-            profileImage: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300",
+            profileImage: images[Math.floor(Math.random()*3)],
         },
     });
 
@@ -375,7 +385,12 @@ export function EmployeeForm({
                     <Controller
                         name="managerId"
                         control={form.control}
-                        disabled={user.role != 'SUPER_ADMIN'}
+                        disabled={
+                   creator.role == 'EMPLOYEE'
+                          //   user.role =='SUPER_ADMIN' 
+                          //  || user.role ==  'ORGANIZATION_ADMIN'
+                           || creator.role == 'HR_MANAGER'
+                        }
                         render={({ field, fieldState }) => (
                             <Field
 
@@ -385,7 +400,12 @@ export function EmployeeForm({
                                 <FieldLabel>Reporting Manager</FieldLabel>
 
                                 <Select
-                                    disabled={user.role != 'SUPER_ADMIN'}
+                                    disabled={
+                   creator.role == 'EMPLOYEE'
+                          //   user.role =='SUPER_ADMIN' 
+                          //  || user.role ==  'ORGANIZATION_ADMIN'
+                           || creator.role == 'HR_MANAGER'
+                        }
                                     value={field.value?.toString() ?? ""}
                                     onValueChange={(value) =>
                                         field.onChange(Number(value))

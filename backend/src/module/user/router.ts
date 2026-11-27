@@ -8,7 +8,7 @@ import {
   getDashboardStatsController,
   getOrganizationTreeController,
 } from "./controller";
-import { validateJwt } from "../../middleware/validate-jwt";
+// import { validateJwt } from "../../middleware/validate-jwt";
 
 const router = Router();
 /**
@@ -20,7 +20,7 @@ const router = Router();
  *       200:
  *         description: Success
  */
-router.get("/stats", validateJwt, getDashboardStatsController);
+router.get("/stats",  getDashboardStatsController);
 
 /**
  * @swagger
@@ -33,7 +33,6 @@ router.get("/stats", validateJwt, getDashboardStatsController);
  */
 router.get(
   "/tree",
-  validateJwt,
   getOrganizationTreeController
 );
 
@@ -47,7 +46,7 @@ router.get(
  *       200:
  *         description: Success
  */
-router.get("/", validateJwt, getUsersController);
+router.get("/",  getUsersController);
 
 /**
  * @swagger
@@ -58,7 +57,7 @@ router.get("/", validateJwt, getUsersController);
  *       200:
  *         description: Success
  */
-router.get("/:id", validateJwt, getUserController);
+router.get("/:id", getUserController);
 
 /**
  * @swagger
@@ -69,7 +68,7 @@ router.get("/:id", validateJwt, getUserController);
  *       201:
  *         description: Created
  */
-router.post("/", validateJwt, createUserController);
+router.post("/", createUserController);
 
 /**
  * @swagger
@@ -80,7 +79,7 @@ router.post("/", validateJwt, createUserController);
  *       200:
  *         description: Updated
  */
-router.put("/:id", validateJwt, updateUserController);
+router.put("/:id", updateUserController);
 
 /**
  * @swagger
@@ -91,7 +90,7 @@ router.put("/:id", validateJwt, updateUserController);
  *       200:
  *         description: Deleted
  */
-router.delete("/:id", validateJwt, deleteUserController);
+router.delete("/:id", deleteUserController);
 
 
 

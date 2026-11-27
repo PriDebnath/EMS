@@ -35,12 +35,12 @@ export const signInController = async (req: Request, res: Response) => {
                 }, JWT_KEY, {
                     expiresIn: 7 * 24 * 60 * 60 // seconds
                 })
-                res.status(200).json({ token })
+             return   res.status(200).json({ token })
             } else {
-                res.status(400).send({ message: errorMessage })
+              return  res.status(400).send({ message: errorMessage })
             }
         } else {
-            res.status(400).send({ message: errorMessage })
+         return   res.status(400).send({ message: errorMessage })
         }
     } catch (error) {
         errorHandler({ response: res, error })

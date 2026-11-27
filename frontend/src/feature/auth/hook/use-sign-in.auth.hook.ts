@@ -37,10 +37,9 @@ export const useAuthSignIn = () => {
       //  if (!canAccessRoute(pathname, user)) {
         //  toast.error("You don't have permission to access this page.", toastConfig);
  let route =  getDefaultRoute(user)
-//  console.log({route});
-         navigate({
-           to: route
-         });
+ console.log({user});
+    navigate({to: route});
+       
       //    return;
       //  }
     },

@@ -8,7 +8,7 @@ import { createOrganization } from "../organization/service";
 export const createUser = async (param: CreateUser) => {
   const hashedPassword = await bcryptjs.hash(param.password, 8);
 
-  await db.transaction(async (tx) => {
+ return await db.transaction(async (tx) => {
     let organizationId = param.organizationId
 
     let notSuperAdmin = (

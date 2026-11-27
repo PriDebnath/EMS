@@ -7,6 +7,7 @@ import { router as routerAuth } from "./module/auth/router";
 import { swaggerUiApp } from "./utils/config/swagger.config";
 import {  rateLimit } from "./utils/config/rate-limiter.config";
 import { router as routerOrganization} from "./module/organization/router";
+import { validateJwt } from "./middleware/validate-jwt";
 
 const app: Express = express()
 
@@ -19,8 +20,8 @@ app.use(rateLimit);
 app.use("/docs", swaggerUi.serve, swaggerUiApp);
 
 // Routers
-app.use("/api/auth", routerAuth);
-app.use("/api/user", routerUser);
+app.use("/api/auth",routerAuth);
+app.use("/api/user",validateJwt, routerUser);
 app.use("/api/organization", routerOrganization);
 
 

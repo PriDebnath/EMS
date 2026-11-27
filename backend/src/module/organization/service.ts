@@ -4,26 +4,78 @@ import { db } from "../../database/connection";
 import { organizationInsertSchema } from './schema'
 import { getUserById } from "../user/service";
 
+// export async function getOrganizationTree(userId: number) {
+//   const user = await getUserById(userId);
+//   if (!user) {
+//     throw new Error("User not found");
+//   }
+//   if (!user?.organizationId) {
+//     throw new Error("User with organization not found");
+//   }
+//     const map = new Map<  number,    any  >();
+
+//   const users =   await db.select()
+//   .from( table.userTable)
+//   .where(
+//     and(
+//       eq(table.userTable.organizationId, user.organizationId),
+//       isNull(
+//         table.userTable.deletedAt
+//       ),
+//     )
+//   )
+
+//   for (const u of users) {
+//     map.set(u.id, {
+//       ...u,
+//       children: [],
+//     });
+//   }
+
+//   const roots: any[] = [];
+
+//   for (const u of users) {
+//     const node = map.get(u.id);
+
+//     if (
+//       u.managerId &&
+//       map.has(u.managerId)
+//     ) {
+//       map
+//         .get(u.managerId)
+//         .children.push(node);
+//     } else if (node.ro){
+
+//     }else {
+//       roots.push(node);
+//     }
+//   }
+
+//   return roots;
+// }
+
 export async function getOrganizationTree(userId: number) {
   const user = await getUserById(userId);
+
   if (!user) {
     throw new Error("User not found");
   }
-  if (!user?.organizationId) {
+
+  if (!user.organizationId) {
     throw new Error("User with organization not found");
   }
-    const map = new Map<  number,    any  >();
 
-  const users =   await db.select()
-  .from( table.userTable)
-  .where(
-    and(
-      eq(table.userTable.organizationId, user.organizationId),
-      isNull(
-        table.userTable.deletedAt
-      ),
-    )
-  )
+  const users = await db
+    .select()
+    .from(table.userTable)
+    .where(
+      and(
+        eq(table.userTable.organizationId, user.organizationId),
+        isNull(table.userTable.deletedAt)
+      )
+    );
+
+  const map = new Map<number, any>();
 
   for (const u of users) {
     map.set(u.id, {
@@ -34,18 +86,31 @@ export async function getOrganizationTree(userId: number) {
 
   const roots: any[] = [];
 
+  // Find organization admins
+  const organizationAdmins = users.filter(
+    (u) => u.role === "ORGANIZATION_ADMIN"
+  );
+
   for (const u of users) {
     const node = map.get(u.id);
 
-    if (
-      u.managerId &&
-      map.has(u.managerId)
-    ) {
-      map
-        .get(u.managerId)
-        .children.push(node);
-    } else {
+    // Organization admin is the root
+    if (u.role === "ORGANIZATION_ADMIN") {
       roots.push(node);
+      continue;
+    }
+
+    // Attach users to their manager if manager exists
+    if (u.managerId && map.has(u.managerId)) {
+      map.get(u.managerId).children.push(node);
+      continue;
+    }
+
+    // Users without a manager go under organization admin
+    if (u.role !== "SUPER_ADMIN") {
+      for (const admin of organizationAdmins) {
+        map.get(admin.id).children.push(node);
+      }
     }
   }
 

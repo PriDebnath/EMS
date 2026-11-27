@@ -48,6 +48,7 @@ export const employeeFormSchema = z.object({
     .number()
     .nullable()
     .optional(),
+  organizationId: z.number().nullable().optional(),
 
   profileImage: z
     .string()
@@ -64,7 +65,7 @@ export type EmployeeFilters = {
   limit: number;
   search: string;
   department?: string;
-  organizationId?: string | undefined;
+  organizationId?: number | null|undefined;
   role?: string;
   status?: string;
   sortBy: "name" | "joiningDate";

@@ -3,22 +3,19 @@
 import { getNavigationItems } from "@/components/ui/sidebar/sidebar.constants";
 import type {User } from "@/types";
  
-export function canAccessRoute(
-  pathname: string,
-  user: User
-) {
-let NAVIGATION_ITEMS = getNavigationItems(user)
-  return NAVIGATION_ITEMS.some((item) => {
-    let condition = !pathname.startsWith(item.to)
-    console.log({condition,pathname,i:item.to});
-    
-    if (condition) {
 
-      return false;
-    }
-    return item.roles.includes(user.role);
+export function canAccessRoute(pathname: string, user: User) {
+  const navigationItems = getNavigationItems(user);
+
+  return navigationItems.some((item) => {
+    const matchesRoute =
+      pathname === item.to ||
+      pathname.startsWith(`${item.to}/`);
+
+    return matchesRoute && item.roles.includes(user.role);
   });
 }
+
 
 export function getDefaultRoute(user: User) {
   let { organizationId, role } = user

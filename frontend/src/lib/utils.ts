@@ -6,6 +6,9 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 export function parseJwt(token: string) {
+  if (!token) {
+        return null;
+  }
     try {
         // Get the payload segment (the second part)
         const base64Url = token.split('.')[1]; 

@@ -25,7 +25,7 @@ const initialFilter: EmployeeFilters = {
   limit: 10,
   search: "",
   department: "",
-  organizationId: "",
+  organizationId: 1,
   role: "",
   status: "",
   sortBy: "name",

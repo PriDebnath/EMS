@@ -20,7 +20,7 @@ import { roles, type Employee } from "@/types"
 
 const formSchema = z.object({
   employeeId: z.string().min(3, "Minimum 3 characters"),
-  organizationId: z.number().default(1),
+  organizationId: z.number() .optional(),
   name: z.string().min(3, "Minimum 3 characters"),
   email: z.string().email("Invalid email"),
   password: z.string().min(4, "Minimum 4 characters"),
@@ -106,16 +106,18 @@ function SignUp() {
           name="organizationId"
           control={form.control}
           render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
+            <Field 
+            // data-invalid={fieldState.invalid}
+            >
               <FieldLabel htmlFor={field.name} className="capitalize">
                 {field.name}
               </FieldLabel>
               <Input
                 {...field}
                 id={field.name}
-                aria-invalid={fieldState.invalid}
+                // aria-invalid={fieldState.invalid}
                 placeholder={`Enter ${field.name} here...`}
-                autoComplete="on"
+                // autoComplete="on"
               />
               {fieldState.invalid && (
                 <FieldError errors={[fieldState.error]} />

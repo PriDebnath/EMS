@@ -25,8 +25,9 @@ export const userSchema = userFullSchema.omit({
 });
 
 export const userRequestSchema = userFullSchema.omit({
+  joiningDate: true,
   password: true,
-    createdAt: true,
+  createdAt: true,
   updatedAt: true,
   deletedAt: true,
 });

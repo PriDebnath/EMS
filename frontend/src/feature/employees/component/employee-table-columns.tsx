@@ -23,10 +23,10 @@ export function employeeColumns({
   return [
     {
       accessorKey: "employeeId",
-      header: "Employee ID",
+      header: "ID",
             cell: ({ row }) => (
               <span className="text-wrap text-ellipsis">
-                {row?.original?.employeeId}
+                {row?.original?.id}
               </span>
             )
     },
@@ -62,26 +62,43 @@ export function employeeColumns({
       ),
     },
 
+    // {
+    //   accessorKey: "email",
+    //   header: "Email",
+    // },
+  {
+      accessorKey: "role",
+      header: "Role",
+      cell: ({ row }) => (
+        <EmployeeRoleBadge
+          role={row.original.role}
+        />
+      ),
+    },
     {
-      accessorKey: "email",
-      header: "Email",
+      // accessorKey: "designation/department",
+      header: "Designation/Department",
+        cell: ({ row }) => (
+        <div className="flex items-center">
+           { 
+           row.original.designation
+          }
+              /   
+                 { 
+           row.original.department
+          }
+        </div>
+      ),
     },
 
-    {
-      accessorKey: "department",
-      header: "Department",
-    },
-
-    {
-      accessorKey: "designation",
-      header: "Designation",
-    },
+    // {
+    //   accessorKey: "designation",
+    //   header: "Designation",
+    // },
 
     {
       accessorKey: "salary",
-
       header: "Salary",
-
       cell: ({ row }) =>
         new Intl.NumberFormat("en-IN", {
           style: "currency",
@@ -92,9 +109,7 @@ export function employeeColumns({
 
     {
       accessorKey: "joiningDate",
-
       header: "Joining Date",
-
       cell: ({ row }) =>
         new Date(
           row?.original?.joiningDate ?? 0
@@ -103,9 +118,7 @@ export function employeeColumns({
 
     {
       accessorKey: "status",
-
       header: "Status",
-
       cell: ({ row }) => (
         <EmployeeStatusBadge
           status={row.original.status}
@@ -113,17 +126,7 @@ export function employeeColumns({
       ),
     },
 
-    {
-      accessorKey: "role",
-
-      header: "Role",
-
-      cell: ({ row }) => (
-        <EmployeeRoleBadge
-          role={row.original.role}
-        />
-      ),
-    },
+  
         {
           id: "actions",
           header: "Actions",
@@ -139,7 +142,12 @@ export function employeeColumns({
 
               <Button
                 size="icon"
-                disabled={user.role!=="SUPER_ADMIN"}
+                      disabled={
+                            user.role == 'EMPLOYEE'
+                          //   user.role =='SUPER_ADMIN' 
+                          //  || user.role ==  'ORGANIZATION_ADMIN'
+                           || user.role == 'HR_MANAGER'
+                        }
                 variant="destructive"
                 className={''}
                 onClick={() =>
