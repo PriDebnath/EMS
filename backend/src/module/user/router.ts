@@ -6,7 +6,6 @@ import {
   updateUserController,
   deleteUserController,
   getDashboardStatsController,
-  getOrganizationTreeController,
 } from "./controller";
 // import { validateJwt } from "../../middleware/validate-jwt";
 
@@ -21,20 +20,6 @@ const router = Router();
  *         description: Success
  */
 router.get("/stats",  getDashboardStatsController);
-
-/**
- * @swagger
- * /api/users/tree:
- *   get:
- *     summary: Get all users stat
- *     responses:
- *       200:
- *         description: Success
- */
-router.get(
-  "/tree",
-  getOrganizationTreeController
-);
 
 
 /**

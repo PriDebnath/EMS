@@ -111,19 +111,3 @@ export const getDashboardStatsController = async (
 };
 
 
-export const getOrganizationTreeController =
-  async (
-    req: Request,
-    res: Response
-  ) => {
-    try {
-      const tree =  await getOrganizationTree();
-
-      res.status(200).json(tree);
-    } catch (error) {
-      errorHandler({
-        response: res,
-        error,
-      });
-    }
-  };

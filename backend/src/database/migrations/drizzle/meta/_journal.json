@@ -8,6 +8,13 @@
       "when": 1795593483649,
       "tag": "0000_open_nehzno",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795846085127,
+      "tag": "0001_tough_lyja",
+      "breakpoints": true
     }
   ]
 }
