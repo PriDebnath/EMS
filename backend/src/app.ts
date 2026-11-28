@@ -4,6 +4,7 @@ import express, { Express,  } from "express"
 import { logger } from "./utils/config/logger.config";
 import { router as routerUser} from "./module/user/router";
 import { router as routerAuth } from "./module/auth/router";
+import { router as routerLeave } from "./module/leave/router";
 import { swaggerUiApp } from "./utils/config/swagger.config";
 import {  rateLimit } from "./utils/config/rate-limiter.config";
 import { router as routerOrganization} from "./module/organization/router";
@@ -22,7 +23,8 @@ app.use("/docs", swaggerUi.serve, swaggerUiApp);
 // Routers
 app.use("/api/auth",routerAuth);
 app.use("/api/user",validateJwt, routerUser);
-app.use("/api/organization", routerOrganization);
+app.use("/api/leave",validateJwt, routerLeave);
+app.use("/api/organization",validateJwt, routerOrganization);
 
 
 app.get("/", (req, res) => {

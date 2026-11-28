@@ -3,7 +3,6 @@ import {
 
   getOrganizationTreeController,
 } from "./controller";
-import { validateJwt } from "../../middleware/validate-jwt";
 
 const router = Router();
 
@@ -18,7 +17,6 @@ const router = Router();
  */
 router.get(
   "/tree",
-  validateJwt,
   getOrganizationTreeController
 );
 
