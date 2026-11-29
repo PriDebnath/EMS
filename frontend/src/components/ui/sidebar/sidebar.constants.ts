@@ -1,6 +1,6 @@
 // sidebar.constants.ts
 
-import { Home, Users, GitBranch, UserIcon, type LucideIcon, Building2 } from "lucide-react";
+import { Home, Users, GitBranch, UserIcon, type LucideIcon, Building2, TentTreeIcon } from "lucide-react";
 import type { Employee, User } from "@/types";
 import type { NavigationItem } from "./types";
 export const getNavigationItems = (user: User) => {
@@ -23,6 +23,12 @@ export const getNavigationItems = (user: User) => {
       to: organizationId ? `/${organizationId}/employees` : "/employees",
       icon: Users,
       roles: ["ORGANIZATION_ADMIN", "HR_MANAGER"],
+    },
+        {
+      label: "Leave Management",
+      to: organizationId ? `/${organizationId}/leave` : "/leave",
+      icon: TentTreeIcon,
+      roles: ["SUPER_ADMIN","ORGANIZATION_ADMIN", "HR_MANAGER", "EMPLOYEE"],
     },
     {
       label: "Organizational Hierarchy",

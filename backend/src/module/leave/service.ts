@@ -2,11 +2,13 @@
 import { eq, sql } from "drizzle-orm"
 import { db } from "../../database/connection"
 import { leaveStatusTable, leaveTable } from "./model"
-import { createLeaveSchema } from "./schema"
+import { createLeaveSchema , selectLeaveSchema} from "./schema"
+import { userTable } from "../user/model"
 
 
 export const createLeave = async (
     validatedData: ReturnType<typeof createLeaveSchema.parse>,
+    // validatedData: ReturnType<typeof selectLeaveSchema.parse>,
     createdBy: number
 ) => {
     return await db.transaction(async (tx) => {
@@ -33,17 +35,43 @@ export const createLeave = async (
 export const getAllLeave = async (
     createdBy: number
 ) => {
-    let data = await db
-        .select()
-        .from(
-            leaveTable
-        )
-        .leftJoin(leaveStatusTable, eq(leaveStatusTable.leaveId, leaveTable.id))
-        .where(
-            eq(
-                leaveTable.createdBy, createdBy
-            )
-        )
+    console.log({createdBy});
+ const data = await db
+  .select({
+    leave: leaveTable,
+    user: {
+        id: userTable.id,
+        name: userTable.name,
+        email: userTable.email,
+    },
+    leaveStatus: sql`
+      COALESCE(
+        json_agg(
+          json_build_object(
+            'id', ${leaveStatusTable.id},
+            'type', ${leaveStatusTable.type},
+            'createdAt', ${leaveStatusTable.createdAt},
+            'createdBy', ${leaveStatusTable.createdBy}
+          )
+          ORDER BY ${leaveStatusTable.id}
+        ) FILTER (
+          WHERE ${leaveStatusTable.id} IS NOT NULL
+        ),
+        '[]'::json
+      )
+    `,
+  })
+  .from(leaveTable)
+  .innerJoin(userTable, eq(userTable.id, leaveTable.createdBy))
+  .leftJoin(
+    leaveStatusTable,
+    eq(leaveStatusTable.leaveId, leaveTable.id)
+  )
+  .where(eq(leaveTable.createdBy, createdBy))
+  .groupBy(
+    leaveTable.id,
+    userTable.id,
+);
 
     const [{ count }] = await db
         .select({
@@ -58,6 +86,7 @@ export const getAllLeave = async (
                 leaveTable.createdBy, createdBy
             )
         )
+        .groupBy(leaveTable.id)
 
     return {
         data,
