@@ -78,13 +78,28 @@ export function leaveColumns({
 
     {
       header: "Actions",
-      cell: ({ row }) => (
+      cell: ({ row }) => {
+    let type =    row?.original?.leaveStatus?.[row?.original?.leaveStatus?.length - 1]?.type
+           
+        return (
         <div className="flex   gap-2 ">
-          <Button
+                   <Button
+                size="icon"
+                variant="outline"
+                    disabled={
+              type   == 'Approved'
+              ||   type   == 'Rejected'
+            }
+                onClick={() => onEdit(row.original)}
+              >
+                <Pencil className="size-4" />
+              </Button>
+ 
+            <Button
             size="icon"
             disabled={
-              row?.original?.leaveStatus?.[row?.original?.leaveStatus?.length - 1]?.type
-              == 'Pending'
+              type   == 'Approved'
+              ||   type   == 'Rejected'
             }
             variant="destructive"
             className={''}
@@ -95,7 +110,7 @@ export function leaveColumns({
             <Trash2 className="size-4" />
           </Button>
         </div>
-      ),
+      )},
     }
     // satisfies ColumnDef<Leave>,
   ];

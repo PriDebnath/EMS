@@ -3,14 +3,30 @@ import type { LeaveFilters } from "../schema";
 import { useQuery } from "@tanstack/react-query";
 import type { User } from "@/types";
 
-export  type LeaveType =  "Earned Leave" | "Casual leave" | "Sick leave" | "Maternity leave" | "Paternity leaves" | "Marriage leave" | "Sabbatical Leave" | "Bereavement leave" | "Half-day leave" | "Loss of Pay Leave" | "Public holidays";
+export  const leaveType =  [
+  "Earned Leave", 
+  "Casual leave", 
+  "Sick leave", 
+  "Maternity leave", 
+  "Paternity leaves", 
+  "Marriage leave", 
+  "Sabbatical Leave", 
+  "Bereavement leave", 
+  "Half-day leave", 
+  "Loss of Pay Leave", 
+  "Public holidays"
+] as const
+
+export  type LeaveType =  typeof leaveType[number]
 
 export interface Leave {
  id?: number;
  type:LeaveType
  reason: string | null;
- startTime?: Date;
- endTime?: Date;
+//  startTime?: Date;
+//  endTime?: Date;
+ startTime?: string;
+ endTime?: string;
  createdBy: number | null;
 }
 

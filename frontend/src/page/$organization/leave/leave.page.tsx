@@ -19,6 +19,8 @@ import { parseJwt } from "@/lib/utils";
 import { useAuthStore } from "@/store/auth.store";
 import type { LeaveFilters } from "@/feature/leave/schema";
 import type { User } from "@/types";
+import { LeaveDeleteDialog } from "@/feature/leave/component/leave-delete-dialog";
+import { LeaveDialog } from "@/feature/leave/component/leave-dialog";
 
 // import type { Leave } from "@/txypes";
 
@@ -26,11 +28,11 @@ const initialFilter: LeaveFilters = {
   page: 1,
   limit: 10,
   search: "",
-  department: "",
-  organizationId: 1,
-  role: "",
-  status: "",
-  sortBy: "name",
+  // department: "",
+  // organizationId: 1,
+  // role: "",
+  // status: "",
+  // sortBy: "name",
   order: "asc",
 };
 
@@ -120,7 +122,7 @@ export default function LeavesPage() {
     const item = sorting[0];
 
     updateFilters({
-      sortBy: item.id as LeaveFilters["sortBy"],
+      // sortBy: item.id as LeaveFilters["sortBy"],
       order: item.desc ? "desc" : "asc",
     });
   }, [sorting]);
@@ -215,26 +217,19 @@ export default function LeavesPage() {
         />
       </div>
 
-      {/* <LeaveDialog
+     <LeaveDialog
         open={dialog.leave}
         leave={selectedLeave}
         user={user}
-        managers={
-          data?.data?.filter(
-            (leave) =>
-              leave.role === "HR_MANAGER" &&
-              leave.id !== selectedLeave?.id
-          ) ?? []
-        }
         onOpenChange={(open) =>
           setDialog((prev) => ({
             ...prev,
             leave: open,
           }))
         }
-      /> */}
+      /> 
 
-      {/* <LeaveDeleteDialog
+      <LeaveDeleteDialog
         open={dialog.delete}
         leave={selectedLeave}
         onOpenChange={(open) =>
@@ -243,7 +238,7 @@ export default function LeavesPage() {
             delete: open,
           }))
         }
-      /> */}
+      /> 
     </>
   );
 }

@@ -2,7 +2,7 @@
 import { eq, sql } from "drizzle-orm"
 import { db } from "../../database/connection"
 import { leaveStatusTable, leaveTable } from "./model"
-import { createLeaveSchema , selectLeaveSchema} from "./schema"
+import { createLeaveSchema, selectLeaveSchema } from "./schema"
 import { userTable } from "../user/model"
 
 
@@ -35,16 +35,16 @@ export const createLeave = async (
 export const getAllLeave = async (
     createdBy: number
 ) => {
-    console.log({createdBy});
- const data = await db
-  .select({
-    leave: leaveTable,
-    user: {
-        id: userTable.id,
-        name: userTable.name,
-        email: userTable.email,
-    },
-    leaveStatus: sql`
+    console.log({ createdBy });
+    const data = await db
+        .select({
+            leave: leaveTable,
+            user: {
+                id: userTable.id,
+                name: userTable.name,
+                email: userTable.email,
+            },
+            leaveStatus: sql`
       COALESCE(
         json_agg(
           json_build_object(
@@ -60,20 +60,20 @@ export const getAllLeave = async (
         '[]'::json
       )
     `,
-  })
-  .from(leaveTable)
-  .innerJoin(userTable, eq(userTable.id, leaveTable.createdBy))
-  .leftJoin(
-    leaveStatusTable,
-    eq(leaveStatusTable.leaveId, leaveTable.id)
-  )
-  .where(eq(leaveTable.createdBy, createdBy))
-  .groupBy(
-    leaveTable.id,
-    userTable.id,
-);
+        })
+        .from(leaveTable)
+        .innerJoin(userTable, eq(userTable.id, leaveTable.createdBy))
+        .leftJoin(
+            leaveStatusTable,
+            eq(leaveStatusTable.leaveId, leaveTable.id)
+        )
+        .where(eq(leaveTable.createdBy, createdBy))
+        .groupBy(
+            leaveTable.id,
+            userTable.id,
+        );
 
-    const [{ count }] = await db
+    const [{count}] = await db
         .select({
             count: sql<number>`count(*)`,
         })
@@ -86,19 +86,35 @@ export const getAllLeave = async (
                 leaveTable.createdBy, createdBy
             )
         )
-        .groupBy(leaveTable.id)
 
     return {
         data,
-
         pagination: {
             page: 1,
             limit: 10,
             total: Number(count),
-
             totalPages: Math.ceil(
                 Number(count) / 10
             ),
         }
     }
+}
+
+export const deleteLeave = async (
+    leaveId: number
+) => {
+    return await db.transaction(async (tx) => {
+        await tx.delete(leaveTable)
+            .where(eq(
+                leaveTable.id, leaveId
+            ))
+
+        await tx.delete(leaveStatusTable)
+            .where(eq(
+                leaveStatusTable.leaveId, leaveId
+            ))
+            return {
+                success: true
+            }
+    })
 }

@@ -23,8 +23,8 @@ export const leaveTable = pgTable('leave', {
     id: serial().primaryKey(),
     reason: text(),
     type: leaveTypeEnum().notNull(),
-    startTime: timestamp({ withTimezone: true, }).notNull(),
-    endTime: timestamp({ withTimezone: true, }).notNull(),
+    startTime: timestamp({ withTimezone: true,  mode:'string'}).notNull(),
+    endTime: timestamp({ withTimezone: true, mode:'string' }).notNull(),
     createdBy: integer().references(() => {
         return userTable.id
     }, {
