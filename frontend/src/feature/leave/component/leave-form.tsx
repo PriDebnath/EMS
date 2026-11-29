@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
  import { leaveFormSchema, type LeaveForm, } from "../schema";
 import { useCreateLeave } from "../hook/use-create-leave.hook";
-// import { useUpdateLeave } from "../hook/use-update-leave.hook";
+import { useUpdateLeave } from "../hook/use-update-leave.hook";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { useAuthStore } from "@/store/auth.store";
@@ -38,9 +38,7 @@ export function LeaveForm({
   const creator: User = parseJwt(token);
 
     const { createLeave, isPending: creating } =    useCreateLeave();
-
-    // const { updateLeave, isPending: updating } =
-    //     useUpdateLeave();
+const { updateLeave, isPending: updating } =        useUpdateLeave();
 
     const form = useForm<LeaveForm>({
         resolver: zodResolver(leaveFormSchema),
@@ -69,10 +67,10 @@ export function LeaveForm({
         values: LeaveForm
     ) {
         if (isEdit) {
-            // await updateLeave({
-            //     id: leave.id,
-            //     body: values,
-            // });
+            await updateLeave({
+                id: leaveResponse.leave.id!,
+                body: values,
+            });
         } else {
             let data = {
                 ...values,
@@ -207,8 +205,9 @@ export function LeaveForm({
                 <div className="flex justify-end gap-3">
                     <Button
                         type="submit"
-                        disabled={creating 
-                            // || updating
+                        disabled={
+                            creating 
+                            || updating
                         }
                     >
                         {isEdit ? "Update Leave" : "Create Leave"}

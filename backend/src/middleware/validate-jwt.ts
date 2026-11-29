@@ -14,10 +14,10 @@ export const validateJwt =async (req: Request, res: Response, nextFunction:NextF
         // console.log({token});
 
         const decoded =  jwt.verify(token!, JWT_KEY)
-        console.log({decoded});
+        // console.log({decoded});
 
         const user  = await  userRequestSchema.parseAsync(decoded)
-        console.log({user});
+        // console.log({user});
 
         req.user = user  as UserDetail
         nextFunction()

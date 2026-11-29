@@ -100,6 +100,33 @@ export const getAllLeave = async (
     }
 }
 
+export const updateLeave = async (
+    validatedData: ReturnType<typeof createLeaveSchema.parse>,
+    // validatedData: ReturnType<typeof selectLeaveSchema.parse>,
+    createdBy: number
+) => {
+    return await db.transaction(async (tx) => {
+        let [l] = await tx.update(
+            leaveTable
+        )
+            .set({
+                ...validatedData,
+                createdBy,
+            })
+            .where(eq(leaveTable.id,validatedData.id!))
+            .returning()
+        let ls = await tx.insert(
+            leaveStatusTable
+        )
+            .values({
+                leaveId: l.id,
+                createdBy,
+                type:  'Revised',
+            })
+        return l
+    })
+}
+
 export const deleteLeave = async (
     leaveId: number
 ) => {
