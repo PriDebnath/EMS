@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import type { Leave, LeaveResponse } from "../hook/use-get-all-leave.hook";
 import type { User } from "@/types";
+import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from "@/components/ui/navigation-menu";
 
 type Props = {
   user: User;
@@ -65,52 +66,101 @@ export function leaveColumns({
     },
     {
       header: "Status",
-      cell: ({ row }) => (
-        <div>
-          <p className="text-wrap text-ellipsis">
-            {row?.original?.leaveStatus?.[row?.original?.leaveStatus?.length - 1]?.type}
-          </p>
-        </div>
+      cell: ({ row }) => {
+        let s = row?.original?.leaveStatus
+        return (
+          <div>
+            <NavigationMenu>
+              <NavigationMenuList>
+                <NavigationMenuItem>
+                  <NavigationMenuTrigger>
+                    {s?.[s?.length - 1]?.type}
+                  </NavigationMenuTrigger>
+                  <NavigationMenuContent>
+                    {s?.map((status, index) => {
+                      const isLast = index === s.length - 1;
 
-      )
+                      return (
+                        <div key={index} className="relative flex gap-3 pb-5 last:pb-0">
+
+                          {/* Connecting line */}
+                          {!isLast && (
+                            <div className="absolute left-1.25 top-3 h-full w-0.5 bg-primary" />
+                          )}
+
+                          {/* Status dot */}
+                          <div
+                            className={`relative z-10 mt-1 h-3 w-3 shrink-0 rounded-full border-2 ${isLast
+                                ? "border-primary bg-primary"
+                                : "border-muted-foreground bg-background"
+                              }`}
+                          />
+
+                          {/* Status details */}
+                          <div className="flex flex-1 items-center justify-between gap-4">
+                            <span className="text-sm font-medium capitalize">
+                              {status.type.replaceAll("_", " ")}
+                            </span>
+
+                            <span className="text-xs text-muted-foreground whitespace-nowrap">
+                              {status.createdAt
+                                ? new Date(status.createdAt).toLocaleDateString("en-GB")
+                                : "-"}
+                            </span>
+                          </div>
+
+                        </div>
+                      );
+                    })}
+                  </NavigationMenuContent>
+                </NavigationMenuItem>
+              </NavigationMenuList>
+            </NavigationMenu>
+            <p className="text-wrap text-ellipsis">
+            </p>
+          </div>
+
+        )
+      }
     },
-
 
     {
       header: "Actions",
       cell: ({ row }) => {
-    let type =    row?.original?.leaveStatus?.[row?.original?.leaveStatus?.length - 1]?.type
-           
+        let type = row?.original?.leaveStatus?.[row?.original?.leaveStatus?.length - 1]?.type
+
         return (
-        <div className="flex   gap-2 ">
-                   <Button
-                size="icon"
-                variant="outline"
-                    disabled={
-              type   == 'Approved'
-              ||   type   == 'Rejected'
-            }
-                onClick={() => onEdit(row.original)}
-              >
-                <Pencil className="size-4" />
-              </Button>
- 
+          <div className="flex   gap-2 ">
             <Button
-            size="icon"
-            disabled={
-              type   == 'Approved'
-              ||   type   == 'Rejected'
-            }
-            variant="destructive"
-            className={''}
-            onClick={() =>
-              onDelete(row.original)
-            }
-          >
-            <Trash2 className="size-4" />
-          </Button>
-        </div>
-      )},
+              size="icon"
+              variant="outline"
+              disabled={
+                type == 'Approved'
+                || type == 'Rejected'
+              }
+              onClick={() => onEdit(row.original)}
+            >
+              <Pencil className="size-4" />
+            </Button>
+
+            <Button
+              size="icon"
+              disabled={
+                type == 'Approved'
+                || type == 'Rejected'
+                || type == 'Revised'
+              }
+              variant="destructive"
+              className={''}
+              onClick={() =>
+                onDelete(row.original)
+              }
+            >
+              <Trash2 className="size-4" />
+            </Button>
+          </div>
+        )
+      },
     }
     // satisfies ColumnDef<Leave>,
   ];

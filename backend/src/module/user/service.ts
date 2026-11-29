@@ -85,6 +85,7 @@ export async function getUser({
   limit,
   search,
   department,
+  managerId,
   organizationId,
   role,
   status,
@@ -139,6 +140,16 @@ export async function getUser({
       )
     );
   }
+
+    if (managerId) {
+    where.push(
+      eq(
+        table.userTable.managerId,
+        managerId
+      )
+    );
+  }
+
 
   const orderColumn =
     sortBy === "joiningDate"

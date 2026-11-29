@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { LeaveTable } from "@/feature/leave/component/leave-table";
 import { leaveColumns } from "@/feature/leave/component/leave-table-columns";
 
-import {   useGetAllLeave, type Leave, type LeaveResponse } from "@/feature/leave/hook/use-get-all-leave.hook";
+import { useGetAllLeave, type Leave, type LeaveResponse } from "@/feature/leave/hook/use-get-all-leave.hook";
 // import type { LeaveFilters } from "@/feature/leaves/schema";
 
 // import { canCreateLeave } from "@/lib/permissions";
@@ -21,6 +21,7 @@ import type { LeaveFilters } from "@/feature/leave/schema";
 import type { User } from "@/types";
 import { LeaveDeleteDialog } from "@/feature/leave/component/leave-delete-dialog";
 import { LeaveDialog } from "@/feature/leave/component/leave-dialog";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 // import type { Leave } from "@/txypes";
 
@@ -58,12 +59,13 @@ const statusOptions = [
 ];
 
 export default function LeavesPage() {
-    const { token } = useAuthStore();
+  const { token } = useAuthStore();
   const user: User = parseJwt(token);
 
   const [filters, setFilters] = useState({
     ...initialFilter,
-    organizationId: user?.organizationId?? undefined,
+    // organizationId: user?.organizationId?? undefined,
+    createdBy: user?.id ?? undefined,
   });
   const [sorting, setSorting] = useState<SortingState>([]);
 
@@ -149,8 +151,40 @@ export default function LeavesPage() {
             Add Leave
           </Button>
         </div>
+        <Tabs defaultValue="My Leave" className=" border border-accent-foreground rounded-3xl p-4 bg-accent ">
+          <TabsList variant={'line'}>
+            <TabsTrigger value="My Leave"
+              onClick={() => {
+                updateFilters({
+                  ...filters,
+                  managedBy: undefined,
+                  createdBy: user?.id ?? undefined,
+                })
+              }}
+            >
+              My Leave
+            </TabsTrigger>
+            {
+           user.role == 'HR_MANAGER'
+               && (
+                <TabsTrigger
+                  value="Cancelled"
+                  onClick={() => {
+                    updateFilters({
+                      ...filters,
+                      createdBy: undefined,
+                      managedBy: user?.id ?? undefined,
+                    })
+                  }}
+                >
+                  My Employee Leave
+                </TabsTrigger>
 
-        <div className="flex flex-wrap items-center gap-3">
+              )
+            }
+
+          </TabsList>
+          {/* <div className="flex flex-wrap items-center gap-3"> */}
           {/* <LeaveSearch
             value={filters.search}
             onChange={(search) =>
@@ -192,53 +226,56 @@ export default function LeavesPage() {
               })
             }
           /> */}
-        </div>
+          {/* </div> */}
 
-        <LeaveTable
-          data={data?.data ?? []}
-          pagination={
-            data?.pagination ?? {
-              page: 1,
-              limit: 10,
-              total: 0,
-              totalPages: 1,
+          <LeaveTable
+            data={data?.data ?? []}
+            pagination={
+              data?.pagination ?? {
+                page: 1,
+                limit: 10,
+                total: 0,
+                totalPages: 1,
+              }
             }
-          }
-          columns={columns}
-          loading={isPending}
-          sorting={sorting}
-          onSortingChange={setSorting}
-          onPageChange={(page) =>
-            setFilters((prev) => ({
-              ...prev,
-              page,
-            }))
-          }
-        />
+            columns={columns}
+            loading={isPending}
+            sorting={sorting}
+            onSortingChange={setSorting}
+            onPageChange={(page) =>
+              setFilters((prev) => ({
+                ...prev,
+                page,
+              }))
+            }
+          />
+          {/* </div> */}
+
+          <LeaveDialog
+            open={dialog.leave}
+            leave={selectedLeave}
+            user={user}
+            onOpenChange={(open) =>
+              setDialog((prev) => ({
+                ...prev,
+                leave: open,
+              }))
+            }
+          />
+
+          <LeaveDeleteDialog
+            open={dialog.delete}
+            leave={selectedLeave}
+            onOpenChange={(open) =>
+              setDialog((prev) => ({
+                ...prev,
+                delete: open,
+              }))
+            }
+          />
+
+        </Tabs>
       </div>
-
-     <LeaveDialog
-        open={dialog.leave}
-        leave={selectedLeave}
-        user={user}
-        onOpenChange={(open) =>
-          setDialog((prev) => ({
-            ...prev,
-            leave: open,
-          }))
-        }
-      /> 
-
-      <LeaveDeleteDialog
-        open={dialog.delete}
-        leave={selectedLeave}
-        onOpenChange={(open) =>
-          setDialog((prev) => ({
-            ...prev,
-            delete: open,
-          }))
-        }
-      /> 
     </>
   );
 }

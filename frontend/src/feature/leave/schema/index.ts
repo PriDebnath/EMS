@@ -21,7 +21,8 @@ export type LeaveFilters = {
   page: number;
   limit: number;
   search: string;
-  managerId?: number |undefined;
+  managedBy?: number |undefined;
+  createdBy?: number |undefined;
   status?: string;
   order: "asc" | "desc";
 };

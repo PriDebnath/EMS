@@ -33,13 +33,14 @@ export const userRequestSchema = userFullSchema.omit({
 });
 
 export const getUserSchema = z.object({
-  page: z.coerce.number().default(1),
-  limit: z.coerce.number().default(10),
+  page: z.coerce.number().optional().default(1),
+  limit: z.coerce.number().optional().default(10),
 
   search: z.string().optional(),
 
   department: z.string().optional(),
 organizationId: z.coerce.string().optional(),
+managerId: z.coerce.number().optional(),
   role: z  .enum(userRole) .optional(),
 
   status: z
@@ -48,10 +49,12 @@ organizationId: z.coerce.string().optional(),
 
   sortBy: z
     .enum(["name", "joiningDate"])
+    .optional()
     .default("name"),
 
   order: z
     .enum(["asc", "desc"])
+    .optional()
     .default("asc"),
 });
 

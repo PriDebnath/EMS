@@ -1,9 +1,10 @@
 
-import { eq, sql } from "drizzle-orm"
+import { eq, inArray, sql } from "drizzle-orm"
 import { db } from "../../database/connection"
 import { leaveStatusTable, leaveTable } from "./model"
-import { createLeaveSchema, selectLeaveSchema } from "./schema"
+import { createLeaveSchema, getAllLeaveQuerySchema, selectLeaveSchema } from "./schema"
 import { userTable } from "../user/model"
+import { getUser } from "../user/service"
 
 
 export const createLeave = async (
@@ -32,19 +33,15 @@ export const createLeave = async (
     })
 }
 
-export const getAllLeave = async (
-    createdBy: number
-) => {
-    console.log({ createdBy });
-    const data = await db
-        .select({
-            leave: leaveTable,
-            user: {
-                id: userTable.id,
-                name: userTable.name,
-                email: userTable.email,
-            },
-            leaveStatus: sql`
+
+const getAllLeaveQuery = {
+    leave: leaveTable,
+    user: {
+        id: userTable.id,
+        name: userTable.name,
+        email: userTable.email,
+    },
+    leaveStatus: sql`
       COALESCE(
         json_agg(
           json_build_object(
@@ -60,20 +57,32 @@ export const getAllLeave = async (
         '[]'::json
       )
     `,
-        })
+}
+
+export const getAllLeave = async (
+    params: ReturnType<typeof getAllLeaveQuerySchema.parse>
+) => {
+    let { createdBy, page, limit } = params
+    if (!createdBy) {
+        throw new Error("user id required")
+    }
+    const data = await db
+        .select(getAllLeaveQuery)
         .from(leaveTable)
         .innerJoin(userTable, eq(userTable.id, leaveTable.createdBy))
         .leftJoin(
             leaveStatusTable,
             eq(leaveStatusTable.leaveId, leaveTable.id)
         )
-        .where(eq(leaveTable.createdBy, createdBy))
+        .where(
+            eq(leaveTable.createdBy, createdBy)
+        )
         .groupBy(
             leaveTable.id,
             userTable.id,
-        );
+        ).limit(limit ?? 10)
 
-    const [{count}] = await db
+    const [{ count }] = await db
         .select({
             count: sql<number>`count(*)`,
         })
@@ -90,11 +99,67 @@ export const getAllLeave = async (
     return {
         data,
         pagination: {
-            page: 1,
-            limit: 10,
+            page,
+            limit,
             total: Number(count),
             totalPages: Math.ceil(
-                Number(count) / 10
+                Number(count) / Number(limit ?? 0)
+            ),
+        }
+    }
+}
+
+export const getAllMyEmployeeLeave = async (
+    params: ReturnType<typeof getAllLeaveQuerySchema.parse>
+) => {
+    let { managedBy, page, limit } = params
+    if (!managedBy) {
+        throw new Error("manager id required")
+    }
+    let { data: users } = await getUser({
+        managerId: managedBy,
+        page: 1,
+        limit: 100,
+        order: 'asc',
+        sortBy: 'joiningDate'
+    })
+    let userIds = users?.map((u) => u.id)
+    const data = await db
+        .select(getAllLeaveQuery)
+        .from(leaveTable)
+        .innerJoin(userTable, eq(userTable.id, leaveTable.createdBy))
+        .leftJoin(
+            leaveStatusTable,
+            eq(leaveStatusTable.leaveId, leaveTable.id)
+        )
+        .where(
+            inArray(leaveTable.createdBy, userIds)
+        )
+        .groupBy(
+            leaveTable.id,
+            userTable.id,
+        ).limit(limit ?? 10)
+
+    const [{ count }] = await db
+        .select({
+            count: sql<number>`count(*)`,
+        })
+        .from(
+            leaveTable
+        )
+        .leftJoin(leaveStatusTable, eq(leaveStatusTable.leaveId, leaveTable.id))
+        .where(
+            inArray(leaveTable.createdBy, userIds)
+        )
+
+    return {
+        data,
+        pagination: {
+            page,
+            limit,
+            total: Number(count),
+            totalPages: Math.ceil(
+                Number(count) / Number(limit ?? 0)
             ),
         }
     }
@@ -113,7 +178,7 @@ export const updateLeave = async (
                 ...validatedData,
                 createdBy,
             })
-            .where(eq(leaveTable.id,validatedData.id!))
+            .where(eq(leaveTable.id, validatedData.id!))
             .returning()
         let ls = await tx.insert(
             leaveStatusTable
@@ -121,7 +186,7 @@ export const updateLeave = async (
             .values({
                 leaveId: l.id,
                 createdBy,
-                type:  'Revised',
+                type: 'Revised',
             })
         return l
     })
@@ -140,8 +205,8 @@ export const deleteLeave = async (
             .where(eq(
                 leaveStatusTable.leaveId, leaveId
             ))
-            return {
-                success: true
-            }
+        return {
+            success: true
+        }
     })
 }
