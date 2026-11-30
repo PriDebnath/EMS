@@ -1,7 +1,7 @@
 import { table } from "../../database/model";
-import { and, count, eq, isNotNull, isNull, sql } from "drizzle-orm";
+import { and, count, eq, ilike, isNotNull, isNull, or, sql } from "drizzle-orm";
 import { db } from "../../database/connection";
-import { organizationInsertSchema } from './schema'
+import { getAllOrganizationQuerySchema, organizationInsertSchema, organizationSelectSchema } from './schema'
 import { getUserById } from "../user/service";
 
 // export async function getOrganizationTree(userId: number) {
@@ -127,4 +127,64 @@ export async function createOrganization(params:ReturnType <typeof organizationI
   .returning()
 return o
 
+}
+
+export async function getAllOrganization({
+  page,
+  limit,
+  search,
+}: ReturnType<typeof getAllOrganizationQuerySchema.parse>) {
+  const where = [
+    isNull(table.organizationTable.deletedAt),
+  ];
+
+  if (search) {
+    where.push(
+      or(
+        ilike(
+          table.organizationTable.name,
+          `%${search}%`
+        ),
+        ilike(
+          table.organizationTable.description,
+          `%${search}%`
+        )
+      )!
+    );
+  }
+
+  // if (status) {
+  //   where.push(
+  //     eq(
+  //       table.organizationTable.status,
+  //       status
+  //     )
+  //   );
+  // }
+  
+  const data = await db
+    .select()
+    .from(table.organizationTable)
+    .where(and(...where))
+    .limit(limit)
+    .offset((page - 1) * limit);
+
+  const [{ count }] = await db
+    .select({
+      count: sql<number>`count(*)`,
+    })
+    .from(table.organizationTable)
+    .where(and(...where));
+
+  return {
+    data,
+    pagination: {
+      page,
+      limit,
+      total: Number(count),
+      totalPages: Math.ceil(
+        Number(count) / limit
+      ),
+    },
+  };
 }
