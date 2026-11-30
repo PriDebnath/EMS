@@ -2,6 +2,7 @@ import { Router } from "express";
 import {
 getAllOrganizationController,
   getOrganizationTreeController,
+  updateOrganizationController,
 } from "./controller";
 
 const router = Router();
@@ -19,6 +20,11 @@ router.get(
   "/tree",
   getOrganizationTreeController
 );
+
+
+
+
+router.patch('/:id', updateOrganizationController)
 
 /**
  * @swagger

@@ -22,6 +22,9 @@ import type { User } from "@/types";
 import { parseJwt } from "@/lib/utils";
 import type { SortingState } from "@tanstack/react-table";
 import { OrganizationColumns } from "@/feature/organization/component/organization-table-columns";
+import { ChangeStatusDialog } from "@/feature/organization/component/change-status-dialog";
+import { OrganizationDeleteDialog } from "@/feature/organization/component/organization-delete-dialog";
+import { OrganizationDialog } from "@/feature/organization/component/organization-dialog";
 
 // import { OrganizationTree } from "../component/organization-tree";
 
@@ -138,37 +141,7 @@ export default function OrganizationPage() {
               system.
             </p>
           </div>
-
-          <div className="flex gap-2">
-            <Button
-              variant="outline"
-              disabled
-              // onClick={() =>
-              //   refetch()
-              // }
-            >
-              <RefreshCw className="mr-2 size-4" />
-
-              Refresh
-            </Button>
-          </div>
         </div>
-
-        {/* <Card className="   p-0">
-          <CardContent className="p-0">
-            {isPending ? (
-              <div className="flex h-80 items-center justify-center">
-                Loading...
-              </div>
-            ) : (
-              <OrganizationTree
-                nodes={nodes}
-                edges={edges}
-              />
-            )}
-          </CardContent>
-        </Card> */}
-
         
                   <OrganizationTable
                     data={data?.data ?? []}
@@ -191,9 +164,8 @@ export default function OrganizationPage() {
                       }))
                     }
                   />
-                  {/* </div> */}
-{/*         
-                  <OrganizationDialog
+        
+           <OrganizationDialog
                     open={dialog.organization}
                     organization={selectedOrganization}
                     user={user}
@@ -203,9 +175,9 @@ export default function OrganizationPage() {
                         organization: open,
                       }))
                     }
-                  /> */}
-        
-                  {/* <ChangeStatusDialog
+                  />
+
+               <ChangeStatusDialog
                     open={dialog.changeStatus}
                     organization={selectedOrganization}
                     onOpenChange={(open) =>
@@ -214,9 +186,9 @@ export default function OrganizationPage() {
                         changeStatus: open,
                       }))
                     }
-                  /> */}
+                  /> 
 
-                  {/* <OrganizationDeleteDialog
+             <OrganizationDeleteDialog
                     open={dialog.delete}
                     organization={selectedOrganization}
                     onOpenChange={(open) =>
@@ -225,7 +197,7 @@ export default function OrganizationPage() {
                         delete: open,
                       }))
                     }
-                  /> */}
+                  /> 
         
       </div>
  

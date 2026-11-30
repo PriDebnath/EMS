@@ -1,7 +1,7 @@
 import { table } from "../../database/model";
 import { and, count, eq, ilike, isNotNull, isNull, or, sql } from "drizzle-orm";
 import { db } from "../../database/connection";
-import { getAllOrganizationQuerySchema, organizationInsertSchema, organizationSelectSchema } from './schema'
+import { getAllOrganizationQuerySchema, organizationInsertSchema, organizationSelectSchema, organizationUpdateSchema } from './schema'
 import { getUserById } from "../user/service";
 
 // export async function getOrganizationTree(userId: number) {
@@ -117,16 +117,35 @@ export async function getOrganizationTree(userId: number) {
   return roots;
 }
 
-export async function createOrganization(params:ReturnType <typeof organizationInsertSchema.parse>) {
-  let o = await db.insert(table.organizationTable)
-  .values(
-    {
-      ...params
-    }
-  )
-  .returning()
-return o
+export async function createOrganization(
+  params: ReturnType<typeof organizationInsertSchema.parse>
+) {
+  let o = await db
+  .insert(table.organizationTable)
+    .values(
+      {
+        ...params
+      }
+    )
+    .returning()
+  return o
 
+}
+
+export async function updateOrganization(
+  params: ReturnType<typeof organizationUpdateSchema.parse>) {
+  let o = await db
+    .update(table.organizationTable)
+    .set(
+      {
+        ...params
+      }
+    )
+    .where(
+      eq(table.organizationTable.id, params.id)
+    )
+    .returning()
+  return o
 }
 
 export async function getAllOrganization({
@@ -161,7 +180,7 @@ export async function getAllOrganization({
   //     )
   //   );
   // }
-  
+
   const data = await db
     .select()
     .from(table.organizationTable)

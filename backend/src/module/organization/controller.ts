@@ -3,8 +3,9 @@ import { errorHandler } from "../../utils/error-handler";
 import {
   getAllOrganization,
   getOrganizationTree,
+  updateOrganization,
 } from "./service";
-import { getAllOrganizationQuerySchema } from "./schema";
+import { getAllOrganizationQuerySchema, organizationUpdateSchema } from "./schema";
 
 export const getOrganizationTreeController =
   async (
@@ -12,11 +13,11 @@ export const getOrganizationTreeController =
     res: Response
   ) => {
     try {
-          let userId = req?.user?.id
-    if(!userId){
-     return res.status(401).json({error: "User is required"})
-    }
-      const tree =  await getOrganizationTree(userId);
+      let userId = req?.user?.id
+      if (!userId) {
+        return res.status(401).json({ error: "User is required" })
+      }
+      const tree = await getOrganizationTree(userId);
       res.status(200).json(tree);
     } catch (error) {
       errorHandler({
@@ -25,19 +26,52 @@ export const getOrganizationTreeController =
       });
     }
   };
-  
+
+
+
+export const updateOrganizationController =
+  async (
+    req: Request,
+    res: Response
+  ) => {
+    try {
+      let userId = req?.user?.id
+      if (!userId) {
+        return res.status(401).json({ error: "User is required" })
+      }
+
+      let organizationId = req?.params?.id as string
+      if (!organizationId) {
+        return res.status(400).json({ error: "Organization is required" })
+      }
+      
+      const validatedData = await organizationUpdateSchema.parseAsync({
+        ...req.body,
+        id: parseInt(organizationId),
+      });
+      const result = await updateOrganization(validatedData);
+      res.status(200).json(result);
+    } catch (error) {
+      errorHandler({
+        response: res,
+        error,
+      });
+    }
+  };
+
+
 export const getAllOrganizationController =
   async (
     req: Request,
     res: Response
   ) => {
     try {
-          let userId = req?.user?.id
-    if(!userId){
-     return res.status(401).json({error: "User is required"})
-    }
-    let valid = await getAllOrganizationQuerySchema.parseAsync(req.query)
-      const r =  await getAllOrganization(valid);
+      let userId = req?.user?.id
+      if (!userId) {
+        return res.status(401).json({ error: "User is required" })
+      }
+      let valid = await getAllOrganizationQuerySchema.parseAsync(req.query)
+      const r = await getAllOrganization(valid);
       res.status(200).json(r);
     } catch (error) {
       errorHandler({

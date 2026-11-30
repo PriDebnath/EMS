@@ -33,9 +33,8 @@ export interface Organization {
         updatedAt: Date;
         deletedAt: Date | null;
 }
- 
 
- 
+export const getOrganizationsKey =  "Organizations"
 
 export const getOrganizations = (
   filters: Filters
@@ -59,14 +58,10 @@ export const getOrganizations = (
 
   return apiClient<{
     data: Organization[];
-
     pagination: {
       page: number;
-
       limit: number;
-
       total: number;
-
       totalPages: number;
     };
   }>(
@@ -78,7 +73,7 @@ export function useGetAllOrganization(
 ) {
   return useQuery({
     queryKey: [
-      "Organizations",
+    getOrganizationsKey ,
       filters,
     ],
 

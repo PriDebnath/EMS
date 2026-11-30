@@ -111,7 +111,7 @@ export function OrganizationTable<TData, TValue>({
         <div className="h-[calc(100vh-300px)] overflow-y-auto">
 
         <Table className="">
-          <TableHeader className="sticky top-0 bg-background z-10">
+          <TableHeader className="sticky top-0  z-10">
             {table
               .getHeaderGroups()
               .map((headerGroup) => (
