@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import {
   RefreshCw,
@@ -15,24 +15,113 @@ import {
 } from "@/components/ui/card";
 import { useOrganizationTree } from "@/feature/organization/hook/use-organization-tree";
 import { OrganizationTree } from "@/feature/organization/component/organization-tree/organization-tree";
+import { OrganizationTable } from "@/feature/organization/component/organization-table";
+import { useGetAllOrganization, type Filters, type Organization } from "@/feature/organization/hook/use-get-all-organization.hook";
+import { useAuthStore } from "@/store/auth.store";
+import type { User } from "@/types";
+import { parseJwt } from "@/lib/utils";
+import type { SortingState } from "@tanstack/react-table";
+import { OrganizationColumns } from "@/feature/organization/component/organization-table-columns";
 
 // import { OrganizationTree } from "../component/organization-tree";
 
 // import { ManagerDialog } from "../component/manager-dialog";
 
 // import { useOrganizationTree } from "../hook/use-organization-tree";
+const initialFilter: Filters = {
+  page: 1,
+  limit: 10,
+  search: "",
+  // department: "",
+  // organizationId: 1,
+  // role: "",
+  // status: "",
+  // sortBy: "name",
+  // order: "asc",
+};
 
 export default function OrganizationPage() {
  
+   const { token } = useAuthStore();
+    const user: User = parseJwt(token);
   
-
-  // const {
-  //   nodes,
-  //   edges,
-  //   isPending,
-  //   refetch,
-  // } = useOrganizationTree( );
-
+    const [filters, setFilters] = useState({
+      ...initialFilter,
+      // organizationId: user?.organizationId?? undefined,
+      // createdBy: user?.id ?? undefined,
+    });
+    const [sorting, setSorting] = useState<SortingState>([]);
+  
+    const [selectedOrganization, setSelectedOrganization] =
+      useState<Organization | null>(null);
+  
+    const [dialog, setDialog] = useState({
+      organization: false,
+      changeStatus: false,
+      delete: false,
+    });
+  
+  
+    const { data, isPending } = useGetAllOrganization(filters);
+  
+    function handleEdit(organization: Organization) {
+      setSelectedOrganization(organization);
+      setDialog((prev) => ({
+        ...prev,
+        organization: true,
+      }));
+    }
+  
+      function handleStatusChange(organization: Organization) {
+      setSelectedOrganization(organization);
+      setDialog((prev) => ({
+        ...prev,
+        changeStatus: true,
+      }));
+    }
+  
+    function handleDelete(organization: Organization) {
+      setSelectedOrganization(organization);
+      setDialog((prev) => ({
+        ...prev,
+        delete: true,
+      }));
+    }
+  
+    function handleCreate() {
+      setSelectedOrganization(null);
+      setDialog((prev) => ({
+        ...prev,
+        organization: true,
+      }));
+    }
+  
+    function updateFilters(values: Partial<Filters>) {
+      setFilters((prev) => ({
+        ...prev,
+        page: 1,
+        ...values,
+      }));
+    }
+  
+    const columns = OrganizationColumns({
+      user,
+      onEdit: handleEdit,
+      onDelete: handleDelete,
+      onChangeStatus: handleStatusChange,
+    });
+  
+    useEffect(() => {
+      if (!sorting.length) return;
+  
+      const item = sorting[0];
+  
+      updateFilters({
+        // sortBy: item.id as OrganizationFilters["sortBy"],
+        // order: item.desc ? "desc" : "asc",
+      });
+    }, [sorting]);
+  
  
 
   return (
@@ -41,13 +130,12 @@ export default function OrganizationPage() {
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
             <h1 className="text-3xl font-bold">
-              Organization Hierarchy
+              Organization 
             </h1>
 
             <p className="text-muted-foreground">
-              Visualize reporting
-              relationships across the
-              company.
+            Manage organization across the
+              system.
             </p>
           </div>
 
@@ -80,6 +168,65 @@ export default function OrganizationPage() {
             )}
           </CardContent>
         </Card> */}
+
+        
+                  <OrganizationTable
+                    data={data?.data ?? []}
+                    pagination={
+                      data?.pagination ?? {
+                        page: 1,
+                        limit: 10,
+                        total: 0,
+                        totalPages: 1,
+                      }
+                    }
+                    columns={columns}
+                    loading={isPending}
+                    sorting={sorting}
+                    onSortingChange={setSorting}
+                    onPageChange={(page) =>
+                      setFilters((prev) => ({
+                        ...prev,
+                        page,
+                      }))
+                    }
+                  />
+                  {/* </div> */}
+{/*         
+                  <OrganizationDialog
+                    open={dialog.organization}
+                    organization={selectedOrganization}
+                    user={user}
+                    onOpenChange={(open) =>
+                      setDialog((prev) => ({
+                        ...prev,
+                        organization: open,
+                      }))
+                    }
+                  /> */}
+        
+                  {/* <ChangeStatusDialog
+                    open={dialog.changeStatus}
+                    organization={selectedOrganization}
+                    onOpenChange={(open) =>
+                      setDialog((prev) => ({
+                        ...prev,
+                        changeStatus: open,
+                      }))
+                    }
+                  /> */}
+
+                  {/* <OrganizationDeleteDialog
+                    open={dialog.delete}
+                    organization={selectedOrganization}
+                    onOpenChange={(open) =>
+                      setDialog((prev) => ({
+                        ...prev,
+                        delete: open,
+                      }))
+                    }
+                  /> */}
+        
       </div>
  
     </>
