@@ -1,4 +1,5 @@
-import { Building2 } from "lucide-react";
+import { LetterP } from "@/components/custom-icon/LetterP";
+import { AppleIcon, Building2 } from "lucide-react";
 
 type Props = {
     collapsed?: boolean;
@@ -7,7 +8,7 @@ type Props = {
 export function SidebarLogo({ collapsed }: Props) {
     return (
         <div className="flex items-center gap-2">
-            <Building2 className="h-6 w-6 text-white" />
+            <AppleIcon className="h-6 w-6 text-white" />
 
             {!collapsed && (
                 <span className="font-semibold text-white">

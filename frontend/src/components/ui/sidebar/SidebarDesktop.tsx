@@ -6,6 +6,8 @@ import { SidebarLogout } from "./SidebarLogout";
 import type { NavigationItem } from "./types";
 import { SidebarThemeToggle } from "./SidebarThemeToggle";
 import { motion } from "framer-motion";
+import { SidebarFontToggle } from "./SidebarFontToggle";
+import { SidebarColorThemeToggle } from "./SidebarColorThemeToggle";
 
 type Props = {
   expanded: boolean;
@@ -63,6 +65,8 @@ export function SidebarDesktop({
 
       <div className="border-t border-neutral-800 p-2">
         <SidebarThemeToggle collapsed={!expanded}/>
+                          <SidebarColorThemeToggle collapsed={!expanded}/>
+        <SidebarFontToggle collapsed={!expanded}/>
        <SidebarLogout
           collapsed={!expanded}
           onLogout={onLogout} 

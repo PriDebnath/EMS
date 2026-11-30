@@ -3,6 +3,8 @@ import { SidebarNav } from "./SidebarNav";
 import { SidebarLogout } from "./SidebarLogout";
 import type { NavigationItem } from "./types";
 import { SidebarThemeToggle } from "./SidebarThemeToggle";
+import { SidebarFontToggle } from "./SidebarFontToggle";
+import { SidebarColorThemeToggle } from "./SidebarColorThemeToggle";
 
 type Props = {
   pathname: string;
@@ -22,6 +24,9 @@ export function SidebarMobile({
 
         <div className="flex items-center">
           <SidebarThemeToggle collapsed />
+                  <SidebarColorThemeToggle collapsed/>
+                  <SidebarFontToggle collapsed/>
+        
           <SidebarLogout
             mobile
             onLogout={onLogout}

@@ -14,7 +14,7 @@ import {
   CardContent,
 } from "@/components/ui/card";
 import { useOrganizationTree } from "@/feature/organization/hook/use-organization-tree";
-import { OrganizationTree } from "@/feature/organization/component/organization-tree";
+import { OrganizationTree } from "@/feature/organization/component/organization-tree/organization-tree";
 
 // import { OrganizationTree } from "../component/organization-tree";
 

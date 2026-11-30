@@ -3,6 +3,8 @@ import { SidebarNav } from "./SidebarNav";
 import { SidebarLogout } from "./SidebarLogout";
 import type { NavigationItem } from "./types";
 import { SidebarThemeToggle } from "./SidebarThemeToggle";
+import { SidebarFontToggle } from "./SidebarFontToggle";
+import { SidebarColorThemeToggle } from "./SidebarColorThemeToggle";
 
 type Props = {
   pathname: string;
@@ -34,6 +36,8 @@ export function SidebarTablet({
 
       <div className="border-t border-neutral-800 pt-3 flex flex-wrap justify-center">
         <SidebarThemeToggle collapsed/>
+                  <SidebarColorThemeToggle collapsed/>
+        <SidebarFontToggle collapsed/>
         <SidebarLogout
           collapsed
           onLogout={onLogout}

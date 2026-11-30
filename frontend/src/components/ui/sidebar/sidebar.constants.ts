@@ -17,7 +17,7 @@ export const getNavigationItems = (user: User) => {
       roles: ["SUPER_ADMIN","ORGANIZATION_ADMIN" ,"HR_MANAGER"],
     },
         {
-      label: "Organization Management",
+      label: "Organization",
       to: "/organization",
       icon: Building2,
       roles: ["SUPER_ADMIN", ],

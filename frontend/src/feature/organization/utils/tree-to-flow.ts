@@ -1,6 +1,6 @@
 import type { Edge, Node } from "@xyflow/react";
 
-import type { EmployeeNodeData } from "../component/employee-node";
+import type { EmployeeNodeData } from "../component/organization-tree/employee-node";
 
 export type OrganizationEmployee = {
   id: number;
