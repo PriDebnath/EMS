@@ -1,7 +1,7 @@
 import { Request , Response} from "express"
 import { errorHandler } from "../../utils/error-handler"
 import { createLeaveSchema, getAllLeaveQuerySchema } from "./schema"
-import { createLeave , deleteLeave, getAllLeave, getAllMyEmployeeLeave, updateLeave} from "./service"
+import { changeLeaveStatus, createLeave , deleteLeave, getAllLeave, getAllMyEmployeeLeave, updateLeave} from "./service"
 
 export const createLeaveController = async (req: Request, res:Response)=>{
     try {
@@ -12,6 +12,28 @@ export const createLeaveController = async (req: Request, res:Response)=>{
         }
         let validatedData = await createLeaveSchema.parseAsync(req.body)
         let leave =await  createLeave(validatedData, userId)
+        res.status(201).json(leave)
+    } catch (error) {
+        errorHandler({response: res, error})
+    }
+}
+export const changeLeaveStatusController = async (req: Request, res:Response)=>{
+    try {
+        let userId = req.user?.id
+        if (!userId) {
+            res.status(401).json({message: 'User not found'})
+            return
+        }
+              let leaveId = req.params?.id as string
+                if (!leaveId) {
+            res.status(404 ).json({message: 'leave id not found'})
+            return
+        }
+        let leave =await  changeLeaveStatus({
+            leaveId: parseInt(leaveId), 
+            type: req.body?. type,
+            createdBy: userId
+     } )
         res.status(201).json(leave)
     } catch (error) {
         errorHandler({response: res, error})

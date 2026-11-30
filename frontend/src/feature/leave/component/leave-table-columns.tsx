@@ -15,12 +15,14 @@ import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMe
 type Props = {
   user: User;
   onEdit(leave: LeaveResponse): void;
+  onChangeStatus(leave: LeaveResponse): void;
   onDelete(leave: LeaveResponse): void;
 };
 
 export function leaveColumns({
   user,
   onEdit,
+  onChangeStatus,
   onDelete,
 }: Props): ColumnDef<LeaveResponse>[] {
   return [
@@ -128,8 +130,8 @@ export function leaveColumns({
       header: "Actions",
       cell: ({ row }) => {
         let type = row?.original?.leaveStatus?.[row?.original?.leaveStatus?.length - 1]?.type
-
-        return (
+if(user.id == row?.original?.leave.createdBy){
+   return (
           <div className="flex   gap-2 ">
             <Button
               size="icon"
@@ -160,6 +162,33 @@ export function leaveColumns({
             </Button>
           </div>
         )
+}else{
+     return (
+          <div className="flex   gap-2 ">
+            <Button
+              size="icon"
+              variant="outline"
+              disabled={
+                type == 'Approved'
+                || type == 'Rejected'
+              }
+              onClick={() => onChangeStatus(row.original)}
+            >
+              <Pencil className="size-4" />
+            </Button>
+
+            {/* <Button
+              size="icon"
+              disabled={true}
+              variant="destructive"
+              className={''}
+            >
+              <Trash2 className="size-4" />
+            </Button> */}
+          </div>
+        )
+}
+     
       },
     }
     // satisfies ColumnDef<Leave>,

@@ -22,6 +22,7 @@ import type { User } from "@/types";
 import { LeaveDeleteDialog } from "@/feature/leave/component/leave-delete-dialog";
 import { LeaveDialog } from "@/feature/leave/component/leave-dialog";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ChangeStatusDialog } from "@/feature/leave/component/change-status-dialog";
 
 // import type { Leave } from "@/txypes";
 
@@ -74,6 +75,7 @@ export default function LeavesPage() {
 
   const [dialog, setDialog] = useState({
     leave: false,
+    changeStatus: false,
     delete: false,
   });
 
@@ -85,6 +87,14 @@ export default function LeavesPage() {
     setDialog((prev) => ({
       ...prev,
       leave: true,
+    }));
+  }
+
+    function handleStatusChange(leave: LeaveResponse) {
+    setSelectedLeave(leave);
+    setDialog((prev) => ({
+      ...prev,
+      changeStatus: true,
     }));
   }
 
@@ -116,6 +126,7 @@ export default function LeavesPage() {
     user,
     onEdit: handleEdit,
     onDelete: handleDelete,
+    onChangeStatus: handleStatusChange,
   });
 
   useEffect(() => {
@@ -263,6 +274,16 @@ export default function LeavesPage() {
             }
           />
 
+          <ChangeStatusDialog
+            open={dialog.changeStatus}
+            leave={selectedLeave}
+            onOpenChange={(open) =>
+              setDialog((prev) => ({
+                ...prev,
+                changeStatus: open,
+              }))
+            }
+          />
           <LeaveDeleteDialog
             open={dialog.delete}
             leave={selectedLeave}

@@ -1,7 +1,7 @@
 
 import { eq, inArray, sql } from "drizzle-orm"
 import { db } from "../../database/connection"
-import { leaveStatusTable, leaveTable } from "./model"
+import { leaveStatusTable, leaveStatusType, leaveTable } from "./model"
 import { createLeaveSchema, getAllLeaveQuerySchema, selectLeaveSchema } from "./schema"
 import { userTable } from "../user/model"
 import { getUser } from "../user/service"
@@ -165,6 +165,25 @@ export const getAllMyEmployeeLeave = async (
     }
 }
 
+export const changeLeaveStatus = async (params: {
+    leaveId: number;
+    type: typeof leaveStatusType[number] ;
+    createdBy: number
+}
+) => {
+    let { leaveId, createdBy, type} = params
+    return await db.transaction(async (tx) => {
+        let ls = await tx.insert(
+            leaveStatusTable
+        )
+            .values({
+                leaveId,
+                createdBy,
+                type ,
+            })
+            return ls
+    })
+}
 export const updateLeave = async (
     validatedData: ReturnType<typeof createLeaveSchema.parse>,
     // validatedData: ReturnType<typeof selectLeaveSchema.parse>,
