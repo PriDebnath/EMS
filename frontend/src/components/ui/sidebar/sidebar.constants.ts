@@ -3,6 +3,10 @@
 import { Home, Users, GitBranch, UserIcon, type LucideIcon, Building2, TentTreeIcon } from "lucide-react";
 import type { Employee, User } from "@/types";
 import type { NavigationItem } from "./types";
+import { DiagramFlowVertical } from "@/components/custom-icon/DiagramFlowVertical";
+
+
+
 export const getNavigationItems = (user: User) => {
   let { organizationId } = user
   const NAVIGATION_ITEMS: NavigationItem[] = [
@@ -28,13 +32,13 @@ export const getNavigationItems = (user: User) => {
       label: "Leave Management",
       to: organizationId ? `/${organizationId}/leave` : "/leave",
       icon: TentTreeIcon,
-      roles: ["SUPER_ADMIN","ORGANIZATION_ADMIN", "HR_MANAGER", "EMPLOYEE"],
+      roles: ["ORGANIZATION_ADMIN", "HR_MANAGER", "EMPLOYEE"],
     },
     {
       label: "Organizational Hierarchy",
       to: organizationId ? `/${organizationId}/organization` : "/organization",
-      icon: GitBranch,
-      roles: ["ORGANIZATION_ADMIN", "HR_MANAGER"],
+      customIcon: DiagramFlowVertical,
+      roles: ["ORGANIZATION_ADMIN", "HR_MANAGER", "EMPLOYEE"],
     },
     {
       label: "Profile",

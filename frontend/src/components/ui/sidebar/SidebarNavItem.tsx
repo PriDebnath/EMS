@@ -18,6 +18,7 @@ export function SidebarNavItem({
   mobile,
  }: Props) {
   const Icon = item.icon;
+  const CustomIcon = item.customIcon;
 const isActive =
   pathname === item.to ||
   pathname.startsWith(`${item.to}/`);
@@ -40,7 +41,19 @@ const isActive =
         />
       )}
 
-      <Icon className="relative z-10 h-5 w-5 text-white" />
+{
+  Icon && (
+          <Icon className="relative z-10 h-5 w-5 text-white" />
+  )
+}
+{
+  CustomIcon && (
+          <CustomIcon 
+          className="relative z-10 h-5 w-5 text-white" 
+          />
+  )
+}
+
 
       {mobile ? (
         <span className="relative z-10 text-[8px] text-white">
