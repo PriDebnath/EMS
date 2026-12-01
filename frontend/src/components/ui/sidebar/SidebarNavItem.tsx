@@ -56,9 +56,11 @@ const isActive =
 
 
       {mobile ? (
-        <span className="relative z-10 text-[8px] text-white">
-          {item.label.split(" ")[0]}
-        </span>
+        // <span className="relative z-10 text-[8px] text-white">
+        //   {/* {item.label.split(" ")[0]} */}
+        // </span>
+        <>
+        </>
       ) : (
         expanded && (
           <span className="relative z-10 text-sm text-white text-nowrap">

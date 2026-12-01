@@ -18,6 +18,9 @@ import {
     Building2,
     Users,
 } from "lucide-react";
+import { useAuthStore } from "@/store/auth.store";
+import type { User } from "@/types";
+import { parseJwt } from "@/lib/utils";
 
 export type EmployeeNodeData = {
     id: number;
@@ -34,6 +37,9 @@ function EmployeeNode({
 }: {
     data: EmployeeNodeData;
 }) {
+        const { token } = useAuthStore();
+      const user: User = parseJwt(token);
+      
     const initials = data.name
         .split(" ")
         .map((x) => x[0])
@@ -64,6 +70,13 @@ function EmployeeNode({
                         <div>
                             <h3 className="font-semibold pb-2">
                                 {data.name}
+                                  {
+           data?.id! === user.id && <span className="p-2">
+              <Badge variant={'default'}>
+                Me
+              </Badge>
+            </span>
+          }
                             </h3>
 
                               <Badge>
