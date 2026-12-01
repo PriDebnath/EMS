@@ -7,6 +7,8 @@ Employee Management System (EMS) with secure authentication, role-based access c
 
 ### 🔴 ↗️ Link
 https://pridebnath.github.io/ems
+https://pridebnath.github.io/EMS
+
 
 
 ### 🔴 🖼️ Screenshot
