@@ -2,6 +2,47 @@
 
 Employee Management System (EMS) with secure authentication, role-based access control, employee management, organizational hierarchy, and a responsive dashboard created by Pritam Debnath.
 
+
+## 🔴 Demo
+
+### 🔴 ↗️ Link
+https://pridebnath.github.io/ems
+
+
+### 🔴 🖼️ Screenshot
+#### 🔴 🖼️ Dashboard Screenshot
+ <img src="frontend/public/images/dashboard.png"   style="height: 480px;"/>
+
+#### 🔴 🖼️ Employees Screenshot
+ <img src="frontend/public/images/employees.png"   style="height: 480px;"/>
+
+#### 🔴 🖼️ Organization Screenshot
+ <img src="frontend/public/images/organization.png"   style="height: 480px;"/>
+
+#### 🔴 🖼️ Profile Screenshot
+ <img src="frontend/public/images/profile.png"   style="height: 480px;"/>
+
+
+
+### 🔴 🎥 Video
+
+##### HR Login workflow
+- HR sign up
+- HR sign in
+- created an employee
+- get restricted by policy
+  - unable to change manager of employee
+  - unable to delete employee
+
+⬇️ <a href="frontend/public/videos/hr-login.mp4" download="frontend/public/videos/hr-login.mp4">
+  Download Demo Video(HR login)
+</a>
+
+https://github.com/user-attachments/assets/b22698d0-9d68-46f8-8161-c16ea4f238e3
+
+---
+
+
 ## Features
 
 - Authentication
@@ -42,45 +83,6 @@ Employee Management System (EMS) with secure authentication, role-based access c
   - RESTful API
   - PostgreSQL
   - Drizzle ORM
-
----
-
-## 🔴 Demo
-
-### 🔴 ↗️ Link
-https://pridebnath.github.io/ems
-
-
-### 🔴 🖼️ Screenshot
-#### 🔴 🖼️ Dashboard Screenshot
- <img src="frontend/public/images/dashboard.png"   style="height: 480px;"/>
-
-#### 🔴 🖼️ Employees Screenshot
- <img src="frontend/public/images/employees.png"   style="height: 480px;"/>
-
-#### 🔴 🖼️ Organization Screenshot
- <img src="frontend/public/images/organization.png"   style="height: 480px;"/>
-
-#### 🔴 🖼️ Profile Screenshot
- <img src="frontend/public/images/profile.png"   style="height: 480px;"/>
-
-
-
-### 🔴 🎥 Video
-
-##### HR Login workflow
-- HR sign up
-- HR sign in
-- created an employee
-- get restricted by policy
-  - unable to change manager of employee
-  - unable to delete employee
-
-⬇️ <a href="frontend/public/videos/hr-login.mp4" download="frontend/public/videos/hr-login.mp4">
-  Download Demo Video(HR login)
-</a>
-
-https://github.com/user-attachments/assets/b22698d0-9d68-46f8-8161-c16ea4f238e3
 
 ---
 
