@@ -35,7 +35,7 @@ export function SidebarMobile({
 
       </header>
 
-      <nav className="fixed bottom-0 left-0 right-0 z-50 flex justify-around border-t border-neutral-800 bg-neutral-900 py-3 md:hidden">
+      <nav className="fixed overflow-x-auto bottom-0 left-0 right-0 z-50 flex justify-around border-t border-neutral-800 bg-neutral-900 py-3 md:hidden">
         <SidebarNav
           items={items}
           pathname={pathname}

@@ -17,10 +17,16 @@ export const getNavigationItems = (user: User) => {
       roles: ["SUPER_ADMIN","ORGANIZATION_ADMIN" ,"HR_MANAGER"],
     },
         {
-      label: "Organization",
+      label: "Organizations",
       to: "/organization",
       icon: Building2,
       roles: ["SUPER_ADMIN", ],
+    },
+            {
+      label: "Organization",
+      to: "/organization",
+      icon: Building2,
+      roles: ["ORGANIZATION_ADMIN", "HR_MANAGER", "EMPLOYEE"],
     },
     {
       label: "Employee Management",
