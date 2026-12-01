@@ -1,6 +1,6 @@
-import { integer, serial, pgTable, AnyPgColumn, pgEnum, text, time, timestamp } from "drizzle-orm/pg-core";
 import { } from "drizzle-orm/pg-core";
 import { userTable } from "../user/model";
+import { integer, serial, pgTable, AnyPgColumn, pgEnum, text, time, timestamp } from "drizzle-orm/pg-core";
 
 export const leaveType = [
     'Earned Leave',

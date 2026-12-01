@@ -11,6 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import type { User } from "@/types";
 import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from "@/components/ui/navigation-menu";
 import type { Organization } from "../hook/use-get-all-organization.hook";
+import StatusBadge from "@/components/ui/badge/status-badge";
 
 type Props = {
   user: User;
@@ -47,7 +48,7 @@ export function OrganizationColumns({
       accessorKey: "Description",
       header: "Description",
       cell: ({ row }) => (
-        <span className="text-wrap text-ellipsis">
+        <span className="text-wrap text-muted-foreground">
           {row?.original?.description}
         </span>
       )
@@ -56,7 +57,8 @@ export function OrganizationColumns({
       header: "Type",
       cell: ({ row }) => (
         <span className="text-wrap text-ellipsis">
-          {row?.original?.status}
+          {/* {row?.original?.status} */}
+          <StatusBadge status={row?.original?.status?.toLowerCase()}/>
         </span>
       )
     },

@@ -17,14 +17,8 @@ export const getUsersController =
     res: Response
   ) => {
     try {
-      const query =
-        await getUserSchema.parseAsync(
-          req.query
-        );
-
-      const users =
-        await getUser(query);
-
+      const query =  await getUserSchema.parseAsync( req.query   );
+      const users =   await getUser(query);
       res.json(users);
     } catch (error) {
       errorHandler({
@@ -69,7 +63,6 @@ export const updateUserController = async (
       Number(req.params.id),
       body
     );
-
     res.status(200).json(user);
   } catch (error) {
     errorHandler({ response: res, error });
@@ -81,7 +74,6 @@ export const deleteUserController = async (
 ) => {
   try {
     await deleteUser(Number(req.params.id));
-
     res.status(200).json({
       message: "User deleted successfully",
     });

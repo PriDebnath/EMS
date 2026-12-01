@@ -11,6 +11,7 @@ export const statusStyles: Record<string, string> = {
   inactive: "bg-yellow-100 text-yellow-700 hover:bg-yellow-100",
   arrived: "bg-orange-100 text-orange-700 hover:bg-orange-100",
   rejected: "bg-orange-100 text-orange-700 hover:bg-orange-100",
+  review: "bg-orange-100 text-orange-700 hover:bg-orange-100",
   weighing: "bg-cyan-100 text-cyan-700 hover:bg-cyan-100",
   otp_pending: "bg-pink-100 text-pink-700 hover:bg-pink-100",
   collected: "bg-indigo-100 text-indigo-700 hover:bg-indigo-100",
@@ -29,7 +30,7 @@ export const statusStyles: Record<string, string> = {
 
 export function StatusBadge({ status }: { status: string}) {
   return (
-    <Badge className={statusStyles[status]}>
+    <Badge className={statusStyles[status] + " capitalize"}>
       { (status)}
     </Badge>
   );

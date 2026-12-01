@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { userRole, userStatus, userStatusEnum, userTable } from "./model";
 import { createInsertSchema, createSelectSchema } from "drizzle-zod";
+import { userRole, userStatus, userStatusEnum, userTable } from "./model";
 
 export const userFullSchema = createSelectSchema(userTable);
 
@@ -59,8 +59,5 @@ managerId: z.coerce.number().optional(),
 });
 
 export type User = typeof userTable.$inferSelect;
-export type CreateUser = z.infer<typeof createUserSchema>;
-export type UpdateUser = z.infer<typeof updateUserSchema>;
-export type UserSignIn = z.infer<typeof userSignInSchema>;
-export type UserDetail = z.infer<typeof userSchema>;
-export type GetUserSchema = z.infer<typeof getUserSchema>;
+export type UserDetail = ReturnType<typeof userSchema.parse>;
+export type GetUserSchema = ReturnType<typeof getUserSchema.parse>;

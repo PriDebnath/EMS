@@ -1,11 +1,13 @@
 import bcryptjs from "bcryptjs";
-import { CreateUser, GetUserSchema } from "./schema";
+import {  GetUserSchema, createUserSchema} from "./schema";
 import { table } from "../../database/model";
 import { and, asc, count, desc, eq, ilike, isNotNull, isNull, or, sql } from "drizzle-orm";
 import { db } from "../../database/connection";
 import { createOrganization } from "../organization/service";
 
-export const createUser = async (param: CreateUser) => {
+export const createUser = async (
+  param: ReturnType <typeof createUserSchema.parse>
+) => {
   const hashedPassword = await bcryptjs.hash(param.password, 8);
 
  return await db.transaction(async (tx) => {
@@ -192,7 +194,7 @@ export async function getUser({
 
 export const updateUser = async (
   id: number,
-  data: Partial<CreateUser>
+  data: Partial< ReturnType <typeof createUserSchema.parse>>
 ) => {
   if (data.password) {
     data.password = await bcryptjs.hash(data.password, 8);
