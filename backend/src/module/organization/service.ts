@@ -148,6 +148,18 @@ export async function updateOrganization(
   return o
 }
 
+export async function getOrganization(
+  id: number
+) {
+  let [o] = await db
+    .select()
+    .from(table.organizationTable)
+    .where(
+      eq(table.organizationTable.id, id)
+    )
+  return o
+}
+
 export async function getAllOrganization({
   page,
   limit,
@@ -226,17 +238,17 @@ export async function getOrganizationStats(
       organizationTable.status,
     )
 
-    let obj={
-       "ACTIVE" : 0, 
-       "INACTIVE" : 0, 
-       "REVIEW" : 0, 
-       "BLOCKED": 0,
-    };
-    for (const element of array) {
-      let { status, count}= element
-      if (status) {
-              obj[status] =  obj[status]  +  count
-      }
+  let obj = {
+    "ACTIVE": 0,
+    "INACTIVE": 0,
+    "REVIEW": 0,
+    "BLOCKED": 0,
+  };
+  for (const element of array) {
+    let { status, count } = element
+    if (status) {
+      obj[status] = obj[status] + count
     }
+  }
   return obj
 }

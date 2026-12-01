@@ -4,6 +4,7 @@ import {
   getOrganizationTreeController,
   updateOrganizationController,
   getOrganizationStatsController,
+  getOrganizationController,
 } from "./controller";
 
 const router = Router();
@@ -40,6 +41,7 @@ router.get(
 
 
 
+router.get('/:id', getOrganizationController)
 router.patch('/:id', updateOrganizationController)
 
 /**

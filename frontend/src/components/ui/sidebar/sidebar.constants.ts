@@ -14,18 +14,24 @@ export const getNavigationItems = (user: User) => {
       label: "Dashboard",
       to: organizationId ? `/${organizationId}/dashboard` : "/dashboard",
       icon: Home,
-      roles: ["SUPER_ADMIN","ORGANIZATION_ADMIN" ,"HR_MANAGER"],
+      roles: ["SUPER_ADMIN", "ORGANIZATION_ADMIN", "HR_MANAGER"],
     },
-        {
+    {
       label: "Organizations",
       to: "/organization",
       icon: Building2,
-      roles: ["SUPER_ADMIN", ],
+      roles: ["SUPER_ADMIN",],
     },
-            {
+    {
       label: "Organization",
-      to: "/organization",
+      to: organizationId ? `/${organizationId}/organization` : "/organization",
       icon: Building2,
+      roles: ["ORGANIZATION_ADMIN", "HR_MANAGER", "EMPLOYEE"],
+    },
+    {
+      label: "Organization Hierarchy",
+      to: organizationId ? `/${organizationId}/organization-hierarchy` : "/organization-hierarchy",
+      customIcon: DiagramFlowVertical,
       roles: ["ORGANIZATION_ADMIN", "HR_MANAGER", "EMPLOYEE"],
     },
     {
@@ -34,23 +40,17 @@ export const getNavigationItems = (user: User) => {
       icon: Users,
       roles: ["ORGANIZATION_ADMIN", "HR_MANAGER"],
     },
-        {
+    {
       label: "Leave Management",
       to: organizationId ? `/${organizationId}/leave` : "/leave",
       icon: TentTreeIcon,
       roles: ["ORGANIZATION_ADMIN", "HR_MANAGER", "EMPLOYEE"],
     },
     {
-      label: "Organizational Hierarchy",
-      to: organizationId ? `/${organizationId}/organization` : "/organization",
-      customIcon: DiagramFlowVertical,
-      roles: ["ORGANIZATION_ADMIN", "HR_MANAGER", "EMPLOYEE"],
-    },
-    {
       label: "Profile",
       to: organizationId ? `/${organizationId}/profile` : "/profile",
       icon: UserIcon,
-      roles: ["SUPER_ADMIN","ORGANIZATION_ADMIN", "HR_MANAGER", "EMPLOYEE"],
+      roles: ["SUPER_ADMIN", "ORGANIZATION_ADMIN", "HR_MANAGER", "EMPLOYEE"],
     },
   ]
 

@@ -15,6 +15,11 @@ import {
 } from "@/components/ui/card";
 import { useOrganizationTree } from "@/feature/organization/hook/use-organization-tree";
 import { OrganizationTree } from "@/feature/organization/component/organization-tree/organization-tree";
+import { EditOrganizationForm } from "@/feature/organization/component/edit-organization-form";
+import { useGetOrganization } from "@/feature/organization/hook/use-get-organization.hook";
+import type { User } from "@/types";
+import { parseJwt } from "@/lib/utils";
+import { useAuthStore } from "@/store/auth.store";
 
 // import { OrganizationTree } from "../component/organization-tree";
 
@@ -23,62 +28,27 @@ import { OrganizationTree } from "@/feature/organization/component/organization-
 // import { useOrganizationTree } from "../hook/use-organization-tree";
 
 export default function OrganizationPage() {
- 
+      const { token } = useAuthStore();
+    const user: User = parseJwt(token);
+  const { data,  isPending,  refetch,} = useGetOrganization(user?.organizationId! );
   
-
-  const {
-    nodes,
-    edges,
-    isPending,
-    refetch,
-  } = useOrganizationTree( );
-
- 
-
   return (
     <>
       <div className="mx-auto max-w-7xl space-y-4   py-16 md:py-4 px-6 bg-muted  ">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
             <h1 className="text-3xl font-bold">
-              Organization Hierarchy
+              Organization
             </h1>
 
             <p className="text-muted-foreground">
-              Visualize reporting
-              relationships across the
-              company.
+            Manage Organization details.
             </p>
           </div>
 
-          <div className="flex gap-2">
-            <Button
-              variant="outline"
-              onClick={() =>
-                refetch()
-              }
-            >
-              <RefreshCw className="mr-2 size-4" />
-
-              Refresh
-            </Button>
-          </div>
         </div>
 
-        <Card className="   p-0">
-          <CardContent className="p-0">
-            {isPending ? (
-              <div className="flex h-80 items-center justify-center">
-                Loading...
-              </div>
-            ) : (
-              <OrganizationTree
-                nodes={nodes}
-                edges={edges}
-              />
-            )}
-          </CardContent>
-        </Card>
+       <EditOrganizationForm organization={data!} disabled= {user?.role!='ORGANIZATION_ADMIN'} />
       </div>
  
     </>

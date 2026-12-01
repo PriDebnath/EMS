@@ -5,6 +5,7 @@ import {
   getOrganizationTree,
   updateOrganization,
   getOrganizationStats,
+  getOrganization,
 } from "./service";
 import { getAllOrganizationQuerySchema, organizationUpdateSchema } from "./schema";
 
@@ -73,6 +74,26 @@ export const getAllOrganizationController =
       }
       let valid = await getAllOrganizationQuerySchema.parseAsync(req.query)
       const r = await getAllOrganization(valid);
+      res.status(200).json(r);
+    } catch (error) {
+      errorHandler({
+        response: res,
+        error,
+      });
+    }
+  };
+
+export const getOrganizationController =
+  async (
+    req: Request,
+    res: Response
+  ) => {
+    try {
+      let userId = req?.user?.id
+      if (!userId) {
+        return res.status(401).json({ error: "User is required" })
+      }
+      const r = await getOrganization(parseInt(req.params.id  as string)as number);
       res.status(200).json(r);
     } catch (error) {
       errorHandler({
