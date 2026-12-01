@@ -7,6 +7,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
 import type { DashboardCard as DashboardCardType } from "./types";
+import { useCountUp } from "react-countup";
 
 type Props = {
   card: DashboardCardType;
@@ -44,6 +45,13 @@ export function DashboardCard({ card }: Props) {
 
   const styles = colorVariants[card.color ?? "blue"];
 
+    const counterId = "hero-counter"
+
+  const Counter = () => {
+    useCountUp({ ref: counterId, end: parseInt(card.value?.toString()), duration: 2 });
+    return <span id={counterId} />;
+  };
+
   return (
     <motion.div
       layout
@@ -78,7 +86,9 @@ export function DashboardCard({ card }: Props) {
                 layout
                 className="mt-3 text-4xl font-bold tracking-tight"
               >
-                {card.value}
+                {/* {card.value}
+                 */}
+                 <Counter/>
               </motion.h2>
             </div>
 

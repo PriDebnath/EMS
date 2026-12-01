@@ -1,8 +1,9 @@
 import { Router } from "express";
 import {
-getAllOrganizationController,
+  getAllOrganizationController,
   getOrganizationTreeController,
   updateOrganizationController,
+  getOrganizationStatsController,
 } from "./controller";
 
 const router = Router();
@@ -19,6 +20,21 @@ const router = Router();
 router.get(
   "/tree",
   getOrganizationTreeController
+);
+
+
+/**
+ * @swagger
+ * /api/organization/stats:
+ *   get:
+ *     summary: Get all organization stats
+ *     responses:
+ *       200:
+ *         description: Success
+ */
+router.get(
+  "/stats",
+  getOrganizationStatsController
 );
 
 

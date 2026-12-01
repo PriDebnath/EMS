@@ -1,4 +1,4 @@
-import { table } from "../../database/model";
+import { organizationTable, table } from "../../database/model";
 import { and, count, eq, ilike, isNotNull, isNull, or, sql } from "drizzle-orm";
 import { db } from "../../database/connection";
 import { getAllOrganizationQuerySchema, organizationInsertSchema, organizationSelectSchema, organizationUpdateSchema } from './schema'
@@ -121,7 +121,7 @@ export async function createOrganization(
   params: ReturnType<typeof organizationInsertSchema.parse>
 ) {
   let o = await db
-  .insert(table.organizationTable)
+    .insert(table.organizationTable)
     .values(
       {
         ...params
@@ -206,4 +206,37 @@ export async function getAllOrganization({
       ),
     },
   };
+}
+
+
+export async function getOrganizationStats(
+  //   {
+
+  // }
+) {
+
+  let array = await db.select(
+    {
+      status: organizationTable.status,
+      count: count(),
+    }
+  ).from(organizationTable)
+    .groupBy(
+      organizationTable.id,
+      organizationTable.status,
+    )
+
+    let obj={
+       "ACTIVE" : 0, 
+       "INACTIVE" : 0, 
+       "REVIEW" : 0, 
+       "BLOCKED": 0,
+    };
+    for (const element of array) {
+      let { status, count}= element
+      if (status) {
+              obj[status] =  obj[status]  +  count
+      }
+    }
+  return obj
 }
