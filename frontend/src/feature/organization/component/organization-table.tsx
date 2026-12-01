@@ -122,6 +122,7 @@ export function OrganizationTable<TData, TValue>({
                     (header) => (
                       <TableHead
                         key={header.id}
+                        className="p-4"
                       >
                         {header.isPlaceholder
                           ? null
@@ -145,12 +146,15 @@ export function OrganizationTable<TData, TValue>({
                     .rows[index];
 
                 return (
-                  <TableRow key={row.id}>
+                  <TableRow key={row.id}
+                  // className="p-8"
+                  >
                     {row
                       .getVisibleCells()
                       .map((cell) => (
                         <TableCell
                           key={cell.id}
+                            className="p-4"
                         >
                           {flexRender(
                             cell.column

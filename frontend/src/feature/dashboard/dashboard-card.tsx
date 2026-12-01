@@ -45,7 +45,7 @@ export function DashboardCard({ card }: Props) {
 
   const styles = colorVariants[card.color ?? "blue"];
 
-    const counterId = "hero-counter"
+    const counterId = "hero-counter" + card?.id
 
   const Counter = () => {
     useCountUp({ ref: counterId, end: parseInt(card.value?.toString()), duration: 2 });

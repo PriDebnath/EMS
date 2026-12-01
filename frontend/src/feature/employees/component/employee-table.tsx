@@ -122,6 +122,7 @@ export function EmployeeTable<TData, TValue>({
                     (header) => (
                       <TableHead
                         key={header.id}
+                         className="p-4"
                       >
                         {header.isPlaceholder
                           ? null
@@ -151,6 +152,7 @@ export function EmployeeTable<TData, TValue>({
                       .map((cell) => (
                         <TableCell
                           key={cell.id}
+                           className="p-4"
                         >
                           {flexRender(
                             cell.column

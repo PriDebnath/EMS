@@ -34,7 +34,7 @@ export function SidebarDesktop({
             damping: 25,
           }}
       className={`hidden lg:flex h-screen bg-neutral-900 border-r border-neutral-800 flex-col justify-between py-4 ${
-        expanded ? "w-56" : "w-16"
+        expanded ? "w-68" : "w-16"
       }`}
     >
       <div>

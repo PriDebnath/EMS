@@ -51,7 +51,7 @@ const cards: DashboardCard[] = [
 ];
 
   return (
-       <div className="mx-auto max-w-6xl space-y-6 py-12 px-6  bg-muted  ">
+       <div className="mx-auto max-w-6xl space-y-6 py-12 px-6   ">
       <div>
         <h1 className="text-3xl font-bold">Dashboard</h1>
         <p className="text-muted-foreground">

@@ -167,7 +167,7 @@ React.useEffect(() => {
   return isAuthRoute ? (
     <Outlet />
   ) : (
-    <div className="flex h-screen overflow-hidden bg-background">
+    <div className="flex h-screen overflow-hidden  bg-muted">
       <Sidebar />
 
       <main className="flex-1 overflow-y-auto">

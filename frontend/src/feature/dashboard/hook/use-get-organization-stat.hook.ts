@@ -14,7 +14,7 @@ export const getDashboardStats = () =>
 
 export const useDashboardStats = () => {
   const query = useQuery({
-    queryKey: ["dashboard", "stats"],
+    queryKey: ["dashboard", "stats","organization"],
     queryFn: getDashboardStats,
   });
 
