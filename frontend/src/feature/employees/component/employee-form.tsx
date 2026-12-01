@@ -45,7 +45,7 @@ export function EmployeeForm({
         resolver: zodResolver(employeeFormSchema),
 
         defaultValues: {
-            employeeId: "EMP-" + new Date().getTime(),
+            // employeeId: "EMP-" + new Date().getTime(),
             name: "",
             email: "",
             phone: "9876543210",
@@ -66,7 +66,7 @@ export function EmployeeForm({
         if (!employee) return;
 
         form.reset({
-            employeeId: employee.employeeId,
+            // employeeId: employee.employeeId,
             name: employee.name,
             email: employee.email,
             phone: employee.phone ?? "",
@@ -150,7 +150,7 @@ export function EmployeeForm({
                             </Field>
                         )}
                     />
-                    <Controller
+                    {/* <Controller
                         name="employeeId"
                         control={form.control}
                         render={({ field, fieldState }) => (
@@ -167,7 +167,7 @@ export function EmployeeForm({
                                 )}
                             </Field>
                         )}
-                    />
+                    /> */}
 
                     <Controller
                         name="name"

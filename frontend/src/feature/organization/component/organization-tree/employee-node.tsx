@@ -38,7 +38,6 @@ function EmployeeNode({
         .split(" ")
         .map((x) => x[0])
         .join("");
-console.log({data});
 
     return (
         <>
@@ -47,8 +46,8 @@ console.log({data});
                 position={Position.Top}
             />
 
-            <Card className="w-72 shadow-md p-4 border-primary border-2">
-                <CardContent className="space-y-4 px-5">
+            <Card className="w-68 shadow-md p-2 border-primary border-2">
+                <CardContent className="space-y-4 px-4">
                     <div className="flex items-center gap-3">
                        <Avatar className="size-12">
           {
@@ -63,13 +62,13 @@ console.log({data});
         </Avatar>
 
                         <div>
-                            <h3 className="font-semibold">
+                            <h3 className="font-semibold pb-2">
                                 {data.name}
                             </h3>
 
-                            <p className="text-muted-foreground text-sm">
-                                {data.role}
-                            </p>
+                              <Badge>
+                        {data.role.replaceAll("_", " ")}
+                    </Badge>
                         </div>
                     </div>
 
@@ -105,9 +104,7 @@ console.log({data});
 
                     </div>
 
-                    <Badge>
-                        {data.role.replaceAll("_", " ")}
-                    </Badge>
+               
 
                     {/* <Button
             className="w-full"

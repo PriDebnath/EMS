@@ -13,7 +13,7 @@ export type STATUS = (typeof status)[number];
 
 export type Employee = {
     id: number;
-    employeeId: string;
+    // employeeId: string;
     name: string;
     email: string;
     password: string;

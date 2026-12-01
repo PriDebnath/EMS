@@ -45,11 +45,11 @@ function Tree({
       >
         <Background />
 
-        <MiniMap 
+        {/* <MiniMap 
         zoomable
          pannable
          className="bg-background border-primary border-2 rounded-xl overflow-hidden"
-         />
+         /> */}
 
         <Controls
           showInteractive={false}

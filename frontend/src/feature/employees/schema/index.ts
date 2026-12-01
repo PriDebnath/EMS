@@ -2,10 +2,10 @@ import { roles, status } from "@/types";
 import { z } from "zod";
 
 export const employeeFormSchema = z.object({
-  employeeId: z
-    .string()
-    .trim()
-    .min(1, "Employee ID is required"),
+  // employeeId: z
+  //   .string()
+  //   .trim()
+  //   .min(1, "Employee ID is required"),
 
   name: z
     .string()

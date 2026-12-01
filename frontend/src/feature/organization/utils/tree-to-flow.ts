@@ -19,8 +19,8 @@ export type OrganizationEmployee = {
 type BuildOptions = {
 };
 
-const X_GAP = 320;
-const Y_GAP = 320;
+const X_GAP = 280;
+const Y_GAP = 220;
 
 export function treeToFlow(
   tree: OrganizationEmployee[],
