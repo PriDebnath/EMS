@@ -16,7 +16,7 @@ export default defineConfig(({ mode , }) => {
     // 🔑 BASE URL
     // Android → "./"
     // GitHub Pages → "/repo-name/"
-    base: isGithub ? '/playstack-assessment/' : './',
+    base: isGithub ? '/ems/' : './',
     plugins: [
       react({
         // babel: {

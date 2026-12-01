@@ -10,7 +10,7 @@ type Store = {
 
 const store = create<Store>()
 
-const key = "playstack-assessment-token"
+const key = "ems-token"
 
 export const useAuthStore = store(
     persist(

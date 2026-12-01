@@ -12,6 +12,16 @@ import type { Leave, LeaveResponse } from "../hook/use-get-all-leave.hook";
 import type { User } from "@/types";
 import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from "@/components/ui/navigation-menu";
 
+const formatDate = (date?: string | Date | null) => {
+  if (!date) return "-";
+
+  return new Date(date).toLocaleDateString("en-GB", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  });
+};
+
 type Props = {
   user: User;
   onEdit(leave: LeaveResponse): void;
@@ -43,7 +53,24 @@ export function leaveColumns({
         </span>
       )
     },
+{
+  header: "Duration",
+  cell: ({ row }) => {
+    const { startTime, endTime } = row.original.leave
 
+    return (
+      <div className="flex flex-col gap-1">
+        <span className="text-sm">
+          {formatDate(startTime)}
+        </span>
+
+        <span className="text-xs text-muted-foreground">
+          to {formatDate(endTime)}
+        </span>
+      </div>
+    );
+  },
+},
     {
       header: "Reason",
       cell: ({ row }) => (
@@ -59,14 +86,14 @@ export function leaveColumns({
           <p className="text-wrap text-ellipsis">
             {row?.original?.user?.name}
           </p>
-          <p className="text-wrap text-ellipsis">
+          <p className="text-wrap text-muted-foreground text-ellipsis">
             {row?.original?.user?.email}
           </p>
         </div>
 
       )
     },
-    {
+ {
       header: "Status",
       cell: ({ row }) => {
         let s = row?.original?.leaveStatus

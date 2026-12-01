@@ -48,7 +48,7 @@ Employee Management System (EMS) with secure authentication, role-based access c
 ## 🔴 Demo
 
 ### 🔴 ↗️ Link
-https://pridebnath.github.io/playstack-assessment
+https://pridebnath.github.io/ems
 
 
 ### 🔴 🖼️ Screenshot
@@ -124,7 +124,7 @@ https://github.com/user-attachments/assets/5c5c3136-6833-4006-b1fe-0137e24d271a
 # Project setup instructions.
 ## Steps to run the frontend.
 ```
-cd playstack-assessment
+cd ems
 ``` 
 ```
 pnpm install
@@ -144,7 +144,7 @@ http://localhost:5173/
 
 ## Steps to run the backend.
 ```
-cd playstack-assessment
+cd ems
 ``` 
 ```
 pnpm install
@@ -166,7 +166,7 @@ cd backend
 npm run dev
 ```
 #### Backend docs
-https://playstack-assessment-backend.onrender.com/docs/
+https://ems-backend.onrender.com/docs/
 
 ## Environment variables.
 
