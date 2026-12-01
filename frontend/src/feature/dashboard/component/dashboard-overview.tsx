@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 
 import { DashboardCard } from "./dashboard-card";
 import { DashboardSkeleton } from "./dashboard-skeleton";
-import type { DashboardOverviewProps } from "./types";
+import type { DashboardOverviewProps } from "../types";
 
 export function DashboardOverview({
   cards,

@@ -6,7 +6,7 @@ import {
 } from "lucide-react";
 import { memo } from "react";
 import type { DashboardCard } from "@/feature/dashboard/types";
-import { DashboardOverview } from "@/feature/dashboard/dashboard-overview";
+import { DashboardOverview } from "@/feature/dashboard/component/dashboard-overview";
 import { useDashboardStats } from "@/feature/dashboard/hook/use-get-employees-stat.hook";
 
 function DashboardPage() {

@@ -7,7 +7,7 @@ import {
     CardContent,
 } from "@/components/ui/card";
 
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 import { Badge } from "@/components/ui/badge";
 
@@ -25,6 +25,7 @@ export type EmployeeNodeData = {
     designation: string;
     department: string;
     role: string;
+    profileImage: string;
     directReports: number;
 };
 
@@ -37,6 +38,7 @@ function EmployeeNode({
         .split(" ")
         .map((x) => x[0])
         .join("");
+console.log({data});
 
     return (
         <>
@@ -45,14 +47,20 @@ function EmployeeNode({
                 position={Position.Top}
             />
 
-            <Card className="w-72 shadow-md">
+            <Card className="w-72 shadow-md p-4 border-primary border-2">
                 <CardContent className="space-y-4 px-5">
                     <div className="flex items-center gap-3">
-                        <Avatar className="size-12">
-                            <AvatarFallback>
-                                {initials}
-                            </AvatarFallback>
-                        </Avatar>
+                       <Avatar className="size-12">
+          {
+            data.profileImage && (
+              <AvatarImage
+                src={data.profileImage}
+                alt={data.name}
+              />
+            )
+          }
+          <AvatarFallback>{initials}</AvatarFallback>
+        </Avatar>
 
                         <div>
                             <h3 className="font-semibold">
@@ -66,17 +74,24 @@ function EmployeeNode({
                     </div>
 
                     <div className="space-y-2 text-sm">
-                        <div className="flex items-center gap-2">
-                            <Briefcase className="size-4" />
+                        {
+                           ( data.role !=  'ORGANIZATION_ADMIN')  && (
+                                <>
+                                    <div className="flex items-center gap-2">
+                                        <Briefcase className="size-4" />
 
-                            {data.designation}
-                        </div>
+                                        {data.designation}
+                                    </div>
 
-                        <div className="flex items-center gap-2">
-                            <Building2 className="size-4" />
+                                    <div className="flex items-center gap-2">
+                                        <Building2 className="size-4" />
 
-                            {data.department}
-                        </div>
+                                        {data.department}
+                                    </div>
+                                </>
+                            )
+                        }
+
 
                         {
                             data?.directReports != 0 && (

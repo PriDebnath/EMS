@@ -45,10 +45,21 @@ function Tree({
       >
         <Background />
 
-        <MiniMap zoomable pannable />
+        <MiniMap 
+        zoomable
+         pannable
+         className="bg-background border-primary border-2 rounded-xl overflow-hidden"
+         />
 
         <Controls
           showInteractive={false}
+            className="bg-background! border-primary! border-2 rounded-xl overflow-hidden shadow-md!"
+  style={{
+    color: "var(--primary)",
+    fill: "var(--primary)",
+    stroke: "var(--primary)",
+    strokeColor: "var(--primary)",
+  }}
         />
       </ReactFlow>
     </div>

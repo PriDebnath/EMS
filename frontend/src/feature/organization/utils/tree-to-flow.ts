@@ -1,4 +1,4 @@
-import type { Edge, Node } from "@xyflow/react";
+import { MarkerType, type Edge, type Node } from "@xyflow/react";
 
 import type { EmployeeNodeData } from "../component/organization-tree/employee-node";
 
@@ -11,6 +11,7 @@ export type OrganizationEmployee = {
   department: string;
 
   designation: string;
+  profileImage: string;
 
   children: OrganizationEmployee[];
 };
@@ -19,7 +20,7 @@ type BuildOptions = {
 };
 
 const X_GAP = 320;
-const Y_GAP = 220;
+const Y_GAP = 320;
 
 export function treeToFlow(
   tree: OrganizationEmployee[],
@@ -60,11 +61,7 @@ export function treeToFlow(
         },
 
         data: {
-          id: employee.id,
-          name: employee.name,
-          designation: employee.designation,
-          department: employee.department,
-          role: employee.role,
+          ...employee,
           directReports:
             employee.children.length,
         },
@@ -81,11 +78,7 @@ export function treeToFlow(
         },
 
         data: {
-          id: employee.id,
-          name: employee.name,
-          designation: employee.designation,
-          department: employee.department,
-          role: employee.role,
+          ...employee ,
           directReports:
             employee.children.length,
         },
@@ -102,7 +95,20 @@ export function treeToFlow(
 
         target: employee.id.toString(),
 
-        animated: false,
+        // animated: false,
+         type: "smoothstep",
+    animated: true,
+    style: {
+      stroke: "currentColor",
+      strokeWidth: 2,
+    },
+    markerEnd: {
+      type: MarkerType.ArrowClosed,
+      // color: "#6366f1",
+            color: "currentColor",
+      width: 20,
+      height: 20,
+    },
       });
     }
   }

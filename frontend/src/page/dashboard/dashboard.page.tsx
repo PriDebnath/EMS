@@ -8,7 +8,7 @@ import {
   Clock3,
 } from "lucide-react";
 import type { DashboardCard } from "@/feature/dashboard/types";
-import { DashboardOverview } from "@/feature/dashboard/dashboard-overview";
+import { DashboardOverview } from "@/feature/dashboard/component/dashboard-overview";
 import { useDashboardStats } from "@/feature/dashboard/hook/use-get-organization-stat.hook";
 
 function DashboardPage() {
