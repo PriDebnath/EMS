@@ -4,7 +4,7 @@ let BASE_API_URL: string;
 
 switch (import.meta.env.MODE) {
   case "github":
-    BASE_API_URL = "https://playstack-assessment-backend.onrender.com";
+    BASE_API_URL = "https://ems-l5t4.onrender.com";
     break;
 
   default:

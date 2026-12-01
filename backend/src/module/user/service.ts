@@ -35,10 +35,11 @@ export const createUser = async (
     }
 
 
-    let values = {
+    let values: any = {
       ...param,
+      organizationId: null,
       password: hashedPassword,
-    }
+    } 
     if (param.role != 'SUPER_ADMIN') {
       values = {
         ...values,
