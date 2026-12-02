@@ -19,6 +19,7 @@ import { parseJwt } from "@/lib/utils";
 import { useAuthStore } from "@/store/auth.store";
 
 import type { Employee } from "@/types";
+import UserChatDialog from "@/feature/chat/component/user-chat-dialog";
 
 const initialFilter: EmployeeFilters = {
   page: 1,
@@ -61,18 +62,24 @@ export default function EmployeesPage() {
     ...initialFilter,
     organizationId: user?.organizationId?? undefined,
   });
+  const { data, isPending } = useGetEmployees(filters);
   const [sorting, setSorting] = useState<SortingState>([]);
-
-  const [selectedEmployee, setSelectedEmployee] =
-    useState<Employee | null>(null);
+  const [selectedEmployee, setSelectedEmployee] =   useState<Employee | null>(null);
 
   const [dialog, setDialog] = useState({
+    chat: false,
     employee: false,
     delete: false,
   });
 
 
-  const { data, isPending } = useGetEmployees(filters);
+    function handleChat(employee: Employee) {
+    setSelectedEmployee(employee);
+    setDialog((prev) => ({
+      ...prev,
+      chat: true,
+    }));
+  }
 
   function handleEdit(employee: Employee) {
     setSelectedEmployee(employee);
@@ -109,6 +116,7 @@ export default function EmployeesPage() {
   const columns = employeeColumns({
     user,
     onEdit: handleEdit,
+    onChat: handleChat,
     onDelete: handleDelete,
   });
 
@@ -188,6 +196,8 @@ export default function EmployeesPage() {
               })
             }
           />
+
+
         </div>
 
         <EmployeeTable
@@ -242,6 +252,22 @@ export default function EmployeesPage() {
           }))
         }
       />
+
+        <UserChatDialog 
+        open={dialog.chat}
+  onOpenChange={(open) =>
+          setDialog((prev) => ({
+            ...prev,
+            chat: open,
+          }))
+        }
+        currentUser={user} 
+        user={selectedEmployee!}
+         key={selectedEmployee?.id}
+         />
+
+
+
     </>
   );
 }

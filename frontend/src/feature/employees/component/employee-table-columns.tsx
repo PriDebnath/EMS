@@ -1,5 +1,5 @@
 import { type ColumnDef } from "@tanstack/react-table";
-import { ArrowUpDown, Pencil, Trash2 } from "lucide-react";
+import { ArrowUpDown, MessageCircleCodeIcon, MessageCircleIcon, Pencil, Trash2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 
@@ -12,12 +12,14 @@ import { Badge } from "@/components/ui/badge";
 type Props = {
   user: Employee;
   onEdit(employee: Employee): void;
+  onChat(employee: Employee): void;
   onDelete(employee: Employee): void;
 };
 
 export function employeeColumns({
   user,
   onEdit,
+  onChat,
   onDelete,
 }: Props): ColumnDef<Employee>[] {
   return [
@@ -132,6 +134,13 @@ export function employeeColumns({
           header: "Actions",
           cell: ({ row }) => (
             <div className="flex justify-end gap-2 ">
+                 <Button
+                size="icon"
+                variant="outline"
+                onClick={() => onChat(row.original)}
+              >
+                <MessageCircleIcon className="size-4" />
+              </Button>
               <Button
                 size="icon"
                 variant="outline"
