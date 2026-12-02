@@ -24,6 +24,7 @@ export function useGetMessages(
 
   return {
     ...query,
+    enabled: userId,
     messages: query.data ?? [],
   };
 }

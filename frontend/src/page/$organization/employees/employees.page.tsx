@@ -55,16 +55,16 @@ const statusOptions = [
 ];
 
 export default function EmployeesPage() {
-    const { token } = useAuthStore();
+  const { token } = useAuthStore();
   const user: Employee = parseJwt(token);
 
   const [filters, setFilters] = useState({
     ...initialFilter,
-    organizationId: user?.organizationId?? undefined,
+    organizationId: user?.organizationId ?? undefined,
   });
   const { data, isPending } = useGetEmployees(filters);
   const [sorting, setSorting] = useState<SortingState>([]);
-  const [selectedEmployee, setSelectedEmployee] =   useState<Employee | null>(null);
+  const [selectedEmployee, setSelectedEmployee] = useState<Employee | null>(null);
 
   const [dialog, setDialog] = useState({
     chat: false,
@@ -73,7 +73,7 @@ export default function EmployeesPage() {
   });
 
 
-    function handleChat(employee: Employee) {
+  function handleChat(employee: Employee) {
     setSelectedEmployee(employee);
     setDialog((prev) => ({
       ...prev,
@@ -166,33 +166,33 @@ export default function EmployeesPage() {
 
           <EmployeeFilter
             label="Department"
-            value={filters.department??''}
+            value={filters.department ?? ''}
             options={departmentOptions}
             onChange={(department) =>
               updateFilters({
-                department: department?? undefined,
+                department: department ?? undefined,
               })
             }
           />
 
           <EmployeeFilter
             label="Role"
-            value={filters.role??''}
+            value={filters.role ?? ''}
             options={roleOptions}
             onChange={(role) =>
               updateFilters({
-                role: role??undefined,
+                role: role ?? undefined,
               })
             }
           />
 
           <EmployeeFilter
             label="Status"
-            value={filters.status??''}
+            value={filters.status ?? ''}
             options={statusOptions}
             onChange={(status) =>
               updateFilters({
-                status: status?? undefined,
+                status: status ?? undefined,
               })
             }
           />
@@ -223,48 +223,61 @@ export default function EmployeesPage() {
         />
       </div>
 
-      <EmployeeDialog
-        open={dialog.employee}
-        employee={selectedEmployee}
-        user={user}
-        managers={
-          data?.data?.filter(
-            (employee) =>
-              employee.role === "HR_MANAGER" &&
-              employee.id !== selectedEmployee?.id
-          ) ?? []
-        }
-        onOpenChange={(open) =>
-          setDialog((prev) => ({
-            ...prev,
-            employee: open,
-          }))
-        }
-      />
+      {
+        dialog?.employee && (
+          <EmployeeDialog
+            open={dialog.employee}
+            employee={selectedEmployee}
+            user={user}
+            managers={
+              data?.data?.filter(
+                (employee) =>
+                  employee.role === "HR_MANAGER" &&
+                  employee.id !== selectedEmployee?.id
+              ) ?? []
+            }
+            onOpenChange={(open) =>
+              setDialog((prev) => ({
+                ...prev,
+                employee: open,
+              }))
+            }
+          />
+        )
+      }
 
-      <EmployeeDeleteDialog
-        open={dialog.delete}
-        employee={selectedEmployee}
-        onOpenChange={(open) =>
-          setDialog((prev) => ({
-            ...prev,
-            delete: open,
-          }))
-        }
-      />
+      {
+        dialog?.delete && (
+          <EmployeeDeleteDialog
+            open={dialog.delete}
+            employee={selectedEmployee}
+            onOpenChange={(open) =>
+              setDialog((prev) => ({
+                ...prev,
+                delete: open,
+              }))
+            }
+          />
+        )
+      }
 
-        <UserChatDialog 
-        open={dialog.chat}
-  onOpenChange={(open) =>
-          setDialog((prev) => ({
-            ...prev,
-            chat: open,
-          }))
-        }
-        currentUser={user} 
-        user={selectedEmployee!}
-         key={selectedEmployee?.id}
-         />
+      {
+        dialog?.chat && (
+          <UserChatDialog
+            open={dialog.chat}
+            onOpenChange={(open) =>
+              setDialog((prev) => ({
+                ...prev,
+                chat: open,
+              }))
+            }
+            currentUser={user}
+            user={selectedEmployee!}
+            key={selectedEmployee?.id}
+          />
+        )
+      }
+
 
 
 
