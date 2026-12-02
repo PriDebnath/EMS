@@ -17,6 +17,7 @@ import {
   leaveTable,
 leaveTypeEnum,
 } from "../../module/leave/model"
+import { messagesTable } from "../../module/message/model";
 
 export const table = {
   userTable,  
@@ -25,6 +26,8 @@ export const table = {
 leaveStatusTable,
 
   organizationTable,
+
+  messagesTable,
 
 } as const;
 
@@ -42,4 +45,6 @@ export {
 
   organizationTable,
   organizationStatusEnum,
+
+  messagesTable,
 };// drizzle look at it to maintain migration

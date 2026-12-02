@@ -105,13 +105,16 @@ https://github.com/user-attachments/assets/5c5c3136-6833-4006-b1fe-0137e24d271a
   - Protected routes
 
 - Authorization
-  - Role-based access control
-  - Admin, Manager & Employee roles
+  - Role-based access control 
+  - Super Admin, Organization Admin, Manager & Employee roles
 
 - Employee Management
   - Create, update, delete & view employees
   - Employee profile management
   - Soft delete support
+
+- Leave Management
+  - Create, update, approve & view leave
 
 - Organization
   - Department management
@@ -124,12 +127,9 @@ https://github.com/user-attachments/assets/5c5c3136-6833-4006-b1fe-0137e24d271a
   - Server-side sorting
   - Server-side pagination
 
-- Dashboard
-  - Responsive layout
-  - Loading & error states
-
 - UI/UX
   - Dark & light theme
+  - Multi color theme
   - Mobile-friendly design
   - Form validation
 

@@ -1,0 +1,86 @@
+import jwt from "jsonwebtoken";
+import { Server } from "socket.io";
+// import { JWT_KEY } from "../utils/jwt";
+import http from "http";
+import { JWT_KEY } from "../../utils/jwt";
+import { env } from "../../utils/load-env";
+import { db } from "../../database/connection";
+import { table } from "../../database/model";
+import { logger } from "../../utils/config/logger.config";
+import { createMessageShema } from "../../module/message/schema";
+
+type HttpServer = http.Server<typeof http.IncomingMessage, typeof http.ServerResponse>
+
+export const onlineUsers = new Map<number, string>();
+
+let {
+     VITE_SOCKET_STATUS_EVENT_NAME,
+    VITE_SOCKET_MESSAGE_EVENT_NAME,
+} = env
+
+export const connectSocket = (server: HttpServer) => {
+    let io = new Server(server, {
+        cors: {
+            origin: "*",
+        },
+    });
+
+    io.use((socket, next) => {
+        try {
+            const token = socket.handshake.auth.token;
+            const user = jwt.verify(token, JWT_KEY);
+
+            socket.data.user = user;
+            next();
+        } catch {
+            next(new Error("Unauthorized"));
+        }
+    });
+
+    io.on("connection", (socket) => {
+
+        const user = socket.data.user;
+
+        console.debug("new connection ", user?.email)
+        onlineUsers.set(user.id, socket.id);
+
+        setTimeout(() => { // send status after some time
+            io.emit(VITE_SOCKET_STATUS_EVENT_NAME, [...onlineUsers.keys()]);
+        }, 500);
+
+     socket.on(VITE_SOCKET_MESSAGE_EVENT_NAME, async (data) => {
+    const parsed = await createMessageShema.parseAsync(data);
+// console.log({parsed});
+
+    const [savedMessage] = await db
+        .insert(table.messagesTable)
+        .values(parsed)
+        .returning();
+        console.debug( {parsed, savedMessage})
+
+    // sender
+    socket.emit(
+        VITE_SOCKET_MESSAGE_EVENT_NAME,
+        savedMessage,
+    );
+
+    // receiver
+    const receiverSocket = onlineUsers.get(savedMessage.receiverId);
+
+    if (receiverSocket) {
+        io.to(receiverSocket).emit(
+            VITE_SOCKET_MESSAGE_EVENT_NAME,
+            savedMessage,
+        );
+    }
+});
+
+
+
+        socket.on("disconnect", () => {
+            onlineUsers.delete(user.id);
+            io.emit(VITE_SOCKET_STATUS_EVENT_NAME, [...onlineUsers.keys()]);
+        });
+
+    })
+}

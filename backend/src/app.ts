@@ -5,6 +5,7 @@ import { logger } from "./utils/config/logger.config";
 import { router as routerUser} from "./module/user/router";
 import { router as routerAuth } from "./module/auth/router";
 import { router as routerLeave } from "./module/leave/router";
+import { router as routerMessage } from "./module/message/router";
 import { swaggerUiApp } from "./utils/config/swagger.config";
 import {  rateLimit } from "./utils/config/rate-limiter.config";
 import { router as routerOrganization} from "./module/organization/router";
@@ -24,6 +25,7 @@ app.use("/docs", swaggerUi.serve, swaggerUiApp);
 app.use("/api/auth",routerAuth);
 app.use("/api/user",validateJwt, routerUser);
 app.use("/api/leave",validateJwt, routerLeave);
+app.use("/api/messages",validateJwt, routerMessage);
 app.use("/api/organization",validateJwt, routerOrganization);
 
 
