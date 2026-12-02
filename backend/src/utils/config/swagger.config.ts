@@ -6,7 +6,7 @@ const options: Options = {
   definition: {
     openapi: "3.0.0",
     info: {
-      title: "Notes API",
+      title: "API",
       version: ""
     },
     components: {

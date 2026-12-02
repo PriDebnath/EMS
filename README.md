@@ -1,12 +1,17 @@
 # Employee Management System
 
-Employee Management System (EMS) with secure authentication, role-based access control, employee management, organizational hierarchy, and a responsive dashboard created by Pritam Debnath.
+Production grade Employee Management System (EMS) with 
+- secure authentication, 
+- role-based access control, 
+- employee management, 
+- leave management, 
+- organizational hierarchy, 
+- and a responsive dashboard 
 
 
 ## 🔴 Demo
 
 ### 🔴 ↗️ Link
-https://pridebnath.github.io/ems
 https://pridebnath.github.io/EMS
 
 
@@ -18,8 +23,17 @@ https://pridebnath.github.io/EMS
 #### 🔴 🖼️ Employees Screenshot
  <img src="frontend/public/images/employees.png"   style="height: 480px;"/>
 
-#### 🔴 🖼️ Organization Screenshot
- <img src="frontend/public/images/organization.png"   style="height: 480px;"/>
+<!-- #### 🔴 🖼️ Organization Screenshot
+ <img src="frontend/public/images/organization-hierarchy.png"   style="height: 480px;"/> -->
+
+#### 🔴 🖼️ Organization Hierarchy Screenshot
+ <img src="frontend/public/images/organization-hierarchy.png"   style="height: 480px;"/>
+
+
+#### 🔴 🖼️ Leave Management Screenshot
+ <img src="frontend/public/images/leave-management.png"   style="height: 480px;"/>
+
+
 
 #### 🔴 🖼️ Profile Screenshot
  <img src="frontend/public/images/profile.png"   style="height: 480px;"/>
@@ -44,6 +58,44 @@ https://github.com/user-attachments/assets/b22698d0-9d68-46f8-8161-c16ea4f238e3
 
 ---
 
+
+---
+
+##### Employee Login workflow
+- Employee sign up
+- Employee sign in
+- sees only profile page
+- updates profile picture
+- toggle sidebar
+- toggle theme  (dark/light)
+- sees the webpage in tablet, desktop and modile view
+
+⬇️ <a href="frontend/public/videos/employee-login.mp4" download="frontend/public/videos/employee-login.mp4">
+  Download Demo Video(employee login)
+</a>
+
+https://github.com/user-attachments/assets/bd6e9b5d-6604-4b5f-bf3b-ce51d0bb192a
+  
+
+
+
+---
+##### Admin Login workflow
+- Admin sign up
+- Admin sign in
+- created a employee (employee 7)
+- created a employee (employee 8)
+- adds a manager(employee-4) to a employee(employee 8)
+- sees 'Organizational Hierarchy' and verify the linking
+- updates profile picture
+
+⬇️ <a href="frontend/public/videos/admin-login.mp4" download="frontend/public/videos/admin-login.mp4">
+  Download Demo Video(Admin login)
+</a>
+
+https://github.com/user-attachments/assets/5c5c3136-6833-4006-b1fe-0137e24d271a
+
+---
 
 ## Features
 
@@ -85,44 +137,6 @@ https://github.com/user-attachments/assets/b22698d0-9d68-46f8-8161-c16ea4f238e3
   - RESTful API
   - PostgreSQL
   - Drizzle ORM
-
----
-
-##### Employee Login workflow
-- Employee sign up
-- Employee sign in
-- sees only profile page
-- updates profile picture
-- toggle sidebar
-- toggle theme  (dark/light)
-- sees the webpage in tablet, desktop and modile view
-
-⬇️ <a href="frontend/public/videos/employee-login.mp4" download="frontend/public/videos/employee-login.mp4">
-  Download Demo Video(employee login)
-</a>
-
-https://github.com/user-attachments/assets/bd6e9b5d-6604-4b5f-bf3b-ce51d0bb192a
-  
-
-
-
----
-##### Admin Login workflow
-- Admin sign up
-- Admin sign in
-- created a employee (employee 7)
-- created a employee (employee 8)
-- adds a manager(employee-4) to a employee(employee 8)
-- sees 'Organizational Hierarchy' and verify the linking
-- updates profile picture
-
-⬇️ <a href="frontend/public/videos/admin-login.mp4" download="frontend/public/videos/admin-login.mp4">
-  Download Demo Video(Admin login)
-</a>
-
-https://github.com/user-attachments/assets/5c5c3136-6833-4006-b1fe-0137e24d271a
-
----
 
 ---
 # Project setup instructions.
@@ -170,7 +184,7 @@ cd backend
 npm run dev
 ```
 #### Backend docs
-https://ems-backend.onrender.com/docs/
+https://ems-l5t4.onrender.com/docs/
 
 ## Environment variables.
 

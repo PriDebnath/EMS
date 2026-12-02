@@ -2,8 +2,16 @@ import { Moon, PaletteIcon, Sun, TextInitialIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 
 const types = [
+ "theme-paper",
   "theme-blue" ,
  "theme-rose",
+ "theme-neutral",
+ "theme-green",
+ "theme-default",
+ "theme-orange",
+ "theme-red",
+ "theme-violet",
+ "theme-yellow",
 ] as const
 
 type Types = typeof types[number]

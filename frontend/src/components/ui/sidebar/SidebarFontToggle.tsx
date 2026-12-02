@@ -1,14 +1,23 @@
 import { Moon, Sun, TextInitialIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 
-type Types = "font-normal" | "font-playwrite-de-grund" | 'font-merienda' |'font-gabriela'| "font-jetbrains";
+const types = [
+ "font-normal" ,
+ "font-playwrite-de-grund" ,
+ 'font-merienda' ,
+'font-gabriela',
+ "font-jetbrains",
+"font-cormorant-garamond"
+] as const
+
+type Types = typeof types[number]
 
 const getInitial = (): Types => {
-  if (typeof document === "undefined") return "font-normal";
+  if (typeof document === "undefined") return types[0];
 
   const html = document.documentElement;
-  if (html.classList.contains("font-normal")) return "font-normal";
-  return "font-normal";
+  if (html.classList.contains(types[0])) return types[0];
+  return types[0];
 };
 
 
@@ -35,19 +44,12 @@ export function SidebarFontToggle({
 
   const toggleTheme = () => {
     const html = document.documentElement;
+    const next = types[(types.indexOf(font) + 1) % types.length];
 
-    const all: Types[] = [
-      'font-gabriela','font-merienda',
-      'font-normal',
-      "font-jetbrains",
-      // 'font-playwrite-de-grund'
-    ];
-    const next = all[(all.indexOf(font) + 1) % all.length];
-
-    html.classList.remove(...all );
+    html.classList.remove(...types );
     html.classList.add(next);
 
-   document.body.classList.remove(...all );
+   document.body.classList.remove(...types );
     document.body.classList.add(next);
     setFont(next);
   };
