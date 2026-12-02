@@ -38,7 +38,7 @@ export const getNavigationItems = (user: User) => {
       label: "Employee Management",
       to: organizationId ? `/${organizationId}/employees` : "/employees",
       icon: Users,
-      roles: ["ORGANIZATION_ADMIN", "HR_MANAGER"],
+      roles: ["ORGANIZATION_ADMIN", "HR_MANAGER","EMPLOYEE"],
     },
     {
       label: "Leave Management",
