@@ -6,6 +6,7 @@ import { useChat } from "../hook/use-chat";
 import { useGetMessages } from "../hook/use-get-messages.hook";
 import type { Message } from "../types";
 import type { User } from "@/types";
+import { EmployeeAvatar } from "@/feature/employees/component/employee-avatar";
 
 interface Props {
   user?: User;
@@ -53,8 +54,8 @@ export default function Chat({
     <div className="flex h-[75vh] flex-col">
       {/* Header */}
       <div className="border-b px-5 py-4">
-        <div className="flex items-center gap-3">
-          <div className="relative">
+        {/* <div className="flex items-center gap-3"> */}
+          {/* <div className="relative">
             <div className="flex h-11 w-11 items-center justify-center rounded-full bg-primary font-semibold text-primary-foreground">
               {user?.name}
             </div>
@@ -66,16 +67,17 @@ export default function Chat({
                   : "bg-gray-400"
               }`}
             />
-          </div>
+          </div> */}
 
-          <div>
+          {/* <div>
             <h2 className="font-semibold">{user?.name}</h2>
 
             <p className="text-sm text-muted-foreground">
               {user?.active ? "Online" : "Offline"}
             </p>
-          </div>
-        </div>
+          </div> */}
+        {/* </div> */}
+        <EmployeeAvatar employee={user!} />
       </div>
 
       {/* Messages */}
