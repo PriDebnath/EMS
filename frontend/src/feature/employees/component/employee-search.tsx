@@ -15,7 +15,7 @@ export function EmployeeSearch({
       <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
 
       <Input
-        className="pl-9"
+        className="pl-9 bg-background"
         placeholder="Search employees..."
         value={value}
         onChange={(e) => onChange(e.target.value)}

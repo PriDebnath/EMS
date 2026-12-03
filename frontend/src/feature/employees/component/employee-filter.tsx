@@ -25,7 +25,7 @@ export function EmployeeFilter({
 }: Props) {
   return (
     <Select value={value} onValueChange={onChange}>
-      <SelectTrigger className="w-44">
+      <SelectTrigger className="w-44  bg-background">
         <SelectValue placeholder="Select..." />
       </SelectTrigger>
 

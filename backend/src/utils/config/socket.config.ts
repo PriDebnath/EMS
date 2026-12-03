@@ -25,6 +25,7 @@ export const connectSocket = (server: HttpServer) => {
         },
     });
 
+
     io.use((socket, next) => {
         try {
             const token = socket.handshake.auth.token;
@@ -36,6 +37,11 @@ export const connectSocket = (server: HttpServer) => {
             next(new Error("Unauthorized"));
         }
     });
+
+    server.on('listening',()=>{
+    console.log("🟩 Web socket is listening");
+    console.log ({VITE_SOCKET_STATUS_EVENT_NAME, VITE_SOCKET_MESSAGE_EVENT_NAME});
+    })
 
     io.on("connection", (socket) => {
 
