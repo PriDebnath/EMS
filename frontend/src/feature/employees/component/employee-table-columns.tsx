@@ -51,15 +51,16 @@ export function employeeColumns({
       ),
 
       cell: ({ row }) => (
-        <div className="flex items-center">
-          <EmployeeAvatar employee={row.original} />
-          {
+        <div className="flex items-center relative  flex-wrap">  
+                {
            row.original?.id! === user.id && <span className="p-2">
-              <Badge variant={'default'}>
-                Me
+              <Badge variant={'default'} className="absolute z-50 -left-2 top-4 w-5 h-5">
+               <span className="text-[8px]">Me</span> 
               </Badge>
             </span>
           }
+          <EmployeeAvatar employee={row.original} />
+
         </div>
       ),
     },
@@ -77,11 +78,13 @@ export function employeeColumns({
         />
       ),
     },
+    
     {
       // accessorKey: "designation/department",
       header: "Designation/Department",
+     
         cell: ({ row }) => (
-        <div className="flex items-center">
+        <div className="flex text-xs items-center">
            { 
            row.original.designation
           }
@@ -133,7 +136,7 @@ export function employeeColumns({
           id: "actions",
           header: "Actions",
           cell: ({ row }) => (
-            <div className="flex justify-end gap-2 ">
+            <div className="flex justify-end gap-1 ">
                  <Button
                 size="icon"
                 variant="outline"

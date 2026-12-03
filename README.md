@@ -1,11 +1,12 @@
 # Employee Management System
 
 Production grade Employee Management System (EMS) with 
-- secure authentication, 
-- role-based access control, 
-- employee management, 
 - leave management, 
+- employee management, 
+- secure authentication, 
 - organizational hierarchy, 
+- role-based access control, 
+- real time communication between user, 
 - and a responsive dashboard 
 
 
@@ -115,6 +116,9 @@ https://github.com/user-attachments/assets/5c5c3136-6833-4006-b1fe-0137e24d271a
 
 - Leave Management
   - Create, update, approve & view leave
+
+- Real time communication 
+  - Communication between user 
 
 - Organization
   - Department management
