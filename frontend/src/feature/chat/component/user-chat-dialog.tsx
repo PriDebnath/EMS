@@ -1,15 +1,17 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
 import Chat from "./chat";
-
-import type { User } from "../hook/use-get-users.hook";
 
 import {
   Dialog,
   DialogContent,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import type { User } from "@/types";
+import { socket } from "@/lib/socket-io";
+import { parseJwt } from "@/lib/utils";
+import { useAuthStore } from "@/store/auth.store";
 
 interface Props {
 
@@ -23,10 +25,22 @@ function UserChatDialog({
     open,
   onOpenChange,
   user,
-  currentUser,
+  // currentUser,
   
 }: Props) {
-console.log({user,currentUser});
+ const { token } = useAuthStore()
+  const currentUser: User = parseJwt(token);
+
+  useEffect(() => {
+    if (!token) return;
+
+    socket.auth = { token };
+    socket.connect();
+
+    return () => {
+      socket.disconnect();
+    };
+  }, [token]);
 
   return (
     <Dialog
@@ -76,4 +90,5 @@ console.log({user,currentUser});
   );
 }
 
-export default React.memo(UserChatDialog);
+// export default React.memo(UserChatDialog);
+export default UserChatDialog

@@ -56,7 +56,7 @@ export const connectSocket = (server: HttpServer) => {
         .insert(table.messagesTable)
         .values(parsed)
         .returning();
-        console.debug( {parsed, savedMessage})
+        // console.debug( {parsed, savedMessage})
 
     // sender
     socket.emit(

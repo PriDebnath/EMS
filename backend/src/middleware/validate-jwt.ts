@@ -4,7 +4,7 @@ import {  UserDetail, userRequestSchema } from "../module/user/schema"
 import { JWT_KEY } from "../utils/jwt"
 
 export const validateJwt =async (req: Request, res: Response, nextFunction:NextFunction)=>{
-    console.log(req.url,req.route);
+    // console.log(req.url,req.route);
     
     try {
         const fullValue =req.headers.authorization // Bearer pri
