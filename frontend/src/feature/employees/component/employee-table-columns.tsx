@@ -51,10 +51,10 @@ export function employeeColumns({
       ),
 
       cell: ({ row }) => (
-        <div className="flex items-center relative  flex-wrap">  
+        <div className="flex items-center relative  flex-wrap text-wrap text-ellipsis">  
                 {
-           row.original?.id! === user.id && <span className="p-2">
-              <Badge variant={'default'} className="absolute z-50 -left-2 top-4 w-5 h-5">
+           row.original?.id! === user.id && <span className="p-2 absolute z-50  -top-4 -left-2">
+              <Badge variant={'default'} className=" w-5 h-5">
                <span className="text-[8px]">Me</span> 
               </Badge>
             </span>

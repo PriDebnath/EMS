@@ -38,15 +38,14 @@ export function EmployeeAvatar({ employee: user }: Props) {
             />
             <AvatarFallback>{initials}</AvatarFallback>
           </Avatar>
-<div className="w-24 min-w-0 space-y-1">
-  <p className="break-all font-medium leading-tight">
-    {user?.name}
-  </p>
-
-  <p className="w-full break-all whitespace-normal text-xs text-muted-foreground">
-    {user?.email}
-  </p>
-</div>
+      <div className="min-w-0 space-y-1">
+            <p className="truncate font-medium leading-none">
+              {user?.name}
+            </p>
+            <p className="truncate text-xs text-muted-foreground">
+              {user?.email}
+            </p>
+          </div>
         </button>
       }>
      
