@@ -13,6 +13,7 @@ import { useAuthStore } from "@/store/auth.store";
 import Sidebar from "@/components/ui/sidebar/sidebar";
 import { canAccessRoute, getDefaultRoute } from "@/lib/permissions";
 import type { User } from "@/types";
+import { AIChatWidget } from "@/feature/ai-chat/component/ai-chat-widget";
 
 export const Route = createRootRoute({
   component: RootComponent,
@@ -173,6 +174,9 @@ React.useEffect(() => {
       <main className="flex-1 overflow-y-auto">
         <Outlet />
       </main>
+
+        <AIChatWidget />
+
     </div>
   );
 }
