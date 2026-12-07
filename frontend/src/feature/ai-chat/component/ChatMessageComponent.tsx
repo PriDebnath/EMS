@@ -2,6 +2,24 @@ import React from "react";
 import { cn } from "@/lib/utils";
 import { BotMessageSquare } from "lucide-react";
 
+const LinkToChatSetting = React.memo(() => {
+  return <a
+    href="#"
+    onClick={(e) => {
+      e.preventDefault();
+      const chatSettingButton = document.getElementById('chat-setting-button')
+      const styles = ["ring-2", "ring-primary", "animate-pulse"]
+      chatSettingButton?.classList.add(...styles)
+      setTimeout(() => {
+        chatSettingButton?.classList.remove(...styles)
+      }, 5000);
+    }}
+    className="text-blue-500 underline cursor-pointer"
+  >
+    Open chat setting
+  </a>
+})
+
 export type ContentChatMessage = {
     role: "user" | "assistant";
     content: string;
@@ -48,7 +66,15 @@ const ChatMessageComponent = (props: Props) => {
                 }
                 {
                     (
-                        message?.role == 'assistant'&& <>{message.content}</>
+                      <>
+                      {message.content}
+                     {message?.content?.includes("Invalid API Key") &&(
+                        <>
+                        <br/>
+                        <LinkToChatSetting />
+                        </>
+                     ) }
+                      </>
                     )
                 }
             </div>

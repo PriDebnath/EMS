@@ -27,14 +27,14 @@ import ChatMessage from "./ChatMessageComponent"
 
 interface Props {
     query?: string;
-    text: string;
+    knowledge: string;
     open: boolean;
    setOpen: React.Dispatch<React.SetStateAction<boolean>>
 
 }
 
 export default function ChatSheetComponent(props: Props) {
-    const { text, query,open,setOpen } = props
+    const { knowledge, query,open,setOpen } = props
     const [userQuery, setUserQuery] = useState(query ? query : "")
     const bottomRef = useRef<HTMLDivElement>(null)
     // const [open, setOpen] = useState(false)
@@ -47,8 +47,8 @@ export default function ChatSheetComponent(props: Props) {
 
     const handleSummrise = async () => {
         if (!userQuery) return;
-        if (!text) return;
-        const data = { userQuery, content: text }
+        if (!knowledge) return;
+        const data = { userQuery, knowledge }
 
         // 1️⃣ Add user message (right side)
         setMessages((prev) => {
@@ -67,6 +67,7 @@ export default function ChatSheetComponent(props: Props) {
         });
 
         clearUserQuery()
+console.log({messages});
 
         //// 3️⃣ Stream into last assistant message
         await startStream(data, (chunk) => {
@@ -89,9 +90,9 @@ export default function ChatSheetComponent(props: Props) {
     }, [messages]);
 
     return (
-        <div className="flex flex-wrap gap-2">
-            <Sheet key={'right'} open={open} onOpenChange={setOpen} >
-                <SheetTrigger render={
+        // <div className="flex flex-wrap gap-2">
+            <Sheet key={'right'} open={open} onOpenChange={setOpen}  >
+                {/* <SheetTrigger render={
                       <Button
                         aria-label="chat-button"
                         title="chat-button"
@@ -106,7 +107,7 @@ export default function ChatSheetComponent(props: Props) {
                     </Button> 
                 }>
                  
-                </SheetTrigger>
+                </SheetTrigger> */}
                 <SheetContent
                     showCloseButton={false}
                     side={'right'}
@@ -136,11 +137,11 @@ export default function ChatSheetComponent(props: Props) {
                         </SheetTitle>
                         <SheetDescription>
                             <div className="flex gap-1  flex-row">
-                                <div>
+                                {/* <div>
                                     <span className="font-bold">Content:</span>
-                                </div>
-                                <div className="line-clamp-1 text-ellipsis"
-                                    dangerouslySetInnerHTML={{ __html:text! }}></div>
+                                </div> */}
+                                {/* <div className="line-clamp-1 text-ellipsis"
+                                    dangerouslySetInnerHTML={{ __html:text! }}></div> */}
                             </div>
                         </SheetDescription>
                     </SheetHeader>
@@ -172,7 +173,7 @@ export default function ChatSheetComponent(props: Props) {
                                 <Input
                                     autoFocus
                                     type="text"
-                                    placeholder="Summrize the conent..."
+                                    placeholder="Tell me about the organization..."
                                     value={userQuery}
                                     onChange={(event: ChangeEvent<HTMLInputElement>) => {
                                         setUserQuery(event.target.value)
@@ -190,6 +191,6 @@ export default function ChatSheetComponent(props: Props) {
                     </SheetFooter>
                 </SheetContent>
             </Sheet>
-        </div>
+        // </div>
     )
 }
