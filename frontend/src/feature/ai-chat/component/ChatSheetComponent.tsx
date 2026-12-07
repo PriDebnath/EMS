@@ -19,11 +19,10 @@ import { BotMessageSquare, Send, X } from "lucide-react"
 // import type { ContentChatMessage } from "@/model/index.model"
 import { useEffect, useRef, useState, type ChangeEvent } from "react"
 import { useAiContentStream } from "../hook/ai-content-stream.hook"
-import type { ContentChatMessage } from "./ChatMessageComponent"
 import ChatSettingComponent from "./ChatSettingComponent"
 // import { useAiContentStream } from "@/feature/note/hook/ai-content-stream.hook"
 // import ChatSettingComponent from "@/feature/note/component/ChatSheetComponent/component/ChatSettingComponent"
-import ChatMessage from "./ChatMessageComponent"
+import ChatMessage, { type ContentChatMessage } from "./ChatMessageComponent"
 
 interface Props {
     query?: string;

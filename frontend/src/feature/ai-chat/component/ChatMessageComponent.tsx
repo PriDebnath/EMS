@@ -1,30 +1,12 @@
 import React from "react";
 import { cn } from "@/lib/utils";
 import { BotMessageSquare } from "lucide-react";
-
-const LinkToChatSetting = React.memo(() => {
-  return <a
-    href="#"
-    onClick={(e) => {
-      e.preventDefault();
-      const chatSettingButton = document.getElementById('chat-setting-button')
-      const styles = ["ring-2", "ring-primary", "animate-pulse"]
-      chatSettingButton?.classList.add(...styles)
-      setTimeout(() => {
-        chatSettingButton?.classList.remove(...styles)
-      }, 5000);
-    }}
-    className="text-blue-500 underline cursor-pointer"
-  >
-    Open chat setting
-  </a>
-})
-
+// import { CopyTextButton } from "./copy-text-button";
+import { MarkdownRenderer } from "./markdown-renderer";
 export type ContentChatMessage = {
     role: "user" | "assistant";
     content: string;
 }
-
 interface Props {
     message: ContentChatMessage;
     loadingContent?: boolean;
@@ -32,6 +14,7 @@ interface Props {
 
 const ChatMessageComponent = (props: Props) => {
     const { message, loadingContent } = props
+    console.log({message});
     
     return (
         <div
@@ -66,19 +49,18 @@ const ChatMessageComponent = (props: Props) => {
                 }
                 {
                     (
-                      <>
-                      {message.content}
-                     {message?.content?.includes("Invalid API Key") &&(
-                        <>
-                        <br/>
-                        <LinkToChatSetting />
-                        </>
-                     ) }
-                      </>
+                        message?.role == 'assistant'
+                            ? <MarkdownRenderer content={message.content} />
+                            : <>{message.content}</>
                     )
                 }
             </div>
-         
+            {/* <div className="flex justify-end  m-1">
+                <CopyTextButton
+                    text={message.content}
+                    isLoaderText={false}
+                    buttonClassName="scale-75" />
+            </div> */}
 
         </div>)
 }
