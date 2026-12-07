@@ -7,6 +7,7 @@ Production grade Employee Management System (EMS) with
 - organizational hierarchy, 
 - role-based access control, 
 - real time communication between user, 
+- AI chat support, 
 - and a responsive dashboard 
 
 
@@ -38,6 +39,9 @@ https://pridebnath.github.io/EMS
 
 #### 🔴 🖼️ Profile Screenshot
  <img src="frontend/public/images/profile.png"   style="height: 480px;"/>
+
+#### 🔴 🖼️ AI chat Screenshot
+ <img src="frontend/public/images/ai-chat.png"   style="height: 480px;"/>
 
 
 

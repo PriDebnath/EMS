@@ -36,7 +36,7 @@ console.log({organization});
                     <>
                         <Button
                             size="icon"
-                            className="fixed bottom-6 right-6 z-50 size-14 rounded-full shadow-xl"
+                            className="fixed bottom-20 animate-bounce right-6 z-50 size-12 rounded-full shadow-xl"
                             onClick={() => setOpen(true)}
                         >
                             <Bot className="size-6" />
